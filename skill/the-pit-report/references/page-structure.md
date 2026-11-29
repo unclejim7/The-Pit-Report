@@ -117,6 +117,38 @@ Everything from the lead story to the sign-off sits in `<div class="pit-body">`.
 </div>
 ```
 
+### Comp block (Last Night's Finals and Today's Live Board)
+
+One block per competition. Put all the finished ones under one
+`<h3 class="section-head">Last Night's Finals</h3>` and all the live ones under
+one `<h3 class="section-head">Today's Live Board</h3>`.
+
+```html
+<h4 class="comp-head">
+  NFL Sunday
+  <span class="comp-tag">🏈 NFL</span><span class="comp-tag">Weekly</span><span class="comp-tag comp-tag-final">Final</span>
+</h4>
+<p class="section-sub">212 entered. [One-line roast.]</p>
+<div class="table-wrap">
+  <table class="pit-table">
+    <thead><tr><th>#</th><th>Trader</th><th>Equity</th><th>P&amp;L</th><th>Booth says</th></tr></thead>
+    <tbody>
+      <tr class="leader"><td class="rank">1</td><td class="who">[winner]</td>...</tr>
+      <tr><td class="rank">2</td>...</tr>
+      <tr><td class="rank">3</td>...</tr>
+      <tr class="gap"><td colspan="5">⋯</td></tr>
+      <tr class="crew"><td class="rank">14</td><td class="who">Uncle_Jim</td>...</tr>
+      <tr class="crew"><td class="rank">88</td><td class="who">SlowPonies</td>...</tr>
+    </tbody>
+  </table>
+</div>
+```
+
+Tags: `₿ Crypto`, `🏈 NFL`, `🏈 College Football`, or the comp's own market;
+then `Daily`, `Nightly` or `Weekly`; then status `comp-tag-final` ("Final") or
+`comp-tag-live` ("Live"). Crew comps (Bone Daddy Crypto Daily) list the full
+field and skip the gap row. In public fields, crew members get `class="crew"`.
+
 Hall of Fame table uses the same markup with columns
 `Member · Entered · Won · Comp profit · Scouting report` (no rank column).
 
