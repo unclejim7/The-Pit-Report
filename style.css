@@ -315,6 +315,34 @@ a { color: var(--primary); }
 .chg-up { color: var(--up); font-weight: 600; }
 .chg-dn { color: var(--dn); font-weight: 600; }
 
+/* ---------- Comp blocks ---------- */
+.comp-head {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--headline-color);
+  margin: 26px 0 6px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.comp-tag {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  background: var(--inset);
+  border-radius: var(--r-pill);
+  padding: 2px 9px;
+}
+.comp-tag-final { color: var(--primary); background: var(--primary-tint); }
+.comp-tag-live { color: var(--up); background: var(--up-tint); }
+.pit-table tr.gap td { text-align: center; color: var(--faint); padding: 4px; }
+.pit-table tr.crew td.who::after { content: " · Bone Daddy"; font-weight: 400; font-size: 12px; color: var(--dim); }
+
 /* ---------- Lists ---------- */
 .pit-list { padding-left: 20px; margin: 8px 0; }
 .pit-list li { margin: 8px 0; }

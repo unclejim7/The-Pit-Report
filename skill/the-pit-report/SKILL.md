@@ -1,6 +1,6 @@
 ---
 name: the-pit-report
-description: Produce a new edition of The Pit Report, a ruthless ESPN-booth-style daily roast column on the Bone Daddy crew's PitViper sim trading competitions, published to GitHub Pages at unclejim7/The-Pit-Report (unclejim7.github.io/The-Pit-Report). Use whenever the user types "run tpr", "run the pit report", "new pit report", or the Daily Pit Report scheduled task fires. Governs the full sequence: read PitViper (read-only), write the edition HTML, update editions.json, run the build script, and push.
+description: Produce a new edition of The Pit Report, a ruthless ESPN-booth-style daily roast column on ALL of the Bone Daddy crew's daily and nightly PitViper sim trading competitions (Crypto Daily, Late Night Crypto, NFL, College Football and any others), published to GitHub Pages at unclejim7/The-Pit-Report (unclejim7.github.io/The-Pit-Report). Use whenever the user types "run tpr", "run the pit report", "new pit report", or the Daily Pit Report scheduled task fires. Governs the full sequence: read PitViper (read-only), write the edition HTML, update editions.json, run the build script, and push.
 ---
 
 # The Pit Report · Production Skill
@@ -47,17 +47,33 @@ Never hand-edit `index.html`, `archive.html` or `feed.xml`.
 
 NEVER place bets, click trade buttons, or send jabs. Read only.
 
+**Coverage rule: EVERY daily and nightly competition, not just the Crypto Daily.**
+That means the Bone Daddy Crypto Daily plus every other comp Uncle_Jim or any
+Bone Daddy member entered: Late Night Crypto, NFL (Sunday, Monday, Thursday,
+Wednesday slates), College Football, and anything new that shows up. If a crew
+member was in it, it gets covered.
+
 1. `pitviper_status`: confirm signed in, list current competitions.
 2. `pitviper_open /groups/369a398b-7825-4c43-b736-52022e8c8b46`: Bone Daddy crew
    page (past results, streaks, competition record table, crew leaderboard).
-3. `pitviper_open /competitions/<id>`: YESTERDAY's finalized Crypto Daily (it
-   finalizes at midnight) and TODAY's live one (field, equity, P&L, open
-   positions, jabs).
-4. `pitviper_open /leaderboard`: global all-time board.
-5. Discover page: upcoming comps and BTC price.
+3. `pitviper_open /discover` (toggle "Show finished") plus `pitviper_status` and
+   `pitviper_portfolio`: build the **comp list**:
+   - **Finished**: every comp that went Final since the previous edition was
+     written. Check the previous edition's `stats.comps` in editions.json: any
+     comp it listed as `live` or `upcoming` that is now Final MUST be recapped
+     today, even if it finished two days ago. Nothing falls through the cracks.
+   - **Live**: every comp in progress right now.
+   - **Upcoming**: every comp opening in the next ~36 hours.
+4. `pitviper_open /competitions/<id>` (or `pitviper_competition_book`) for EVERY
+   finished and live comp on the list: field size, rank, equity, P&L, open
+   positions, jabs. For big public fields (NFL, Late Night Crypto), capture the
+   winner and top 3 plus EVERY Bone Daddy member's rank out of the field.
+5. `pitviper_open /leaderboard`: global all-time board.
+6. BTC price from the discover page.
 
 Every number in the edition comes from these pages. Compute differences
-exactly. If a page fails to load, say so in the edition rather than guessing.
+exactly. If a comp's page fails to load, say so in that comp's block rather
+than guessing, and keep it on the list so tomorrow's edition retries it.
 
 ---
 
@@ -72,24 +88,38 @@ Update:
 - Nav: `← [Prev Mon D]` links to the previous file; forward arrow is
   `<span class="nav-disabled">[Next Mon D] →</span>` (build.py turns it live
   tomorrow).
-- Ticker: 6 to 9 ALL CAPS items, then the exact same items again (seamless loop).
+- Ticker: 6 to 10 ALL CAPS items covering every comp (winners, wipeouts, crew
+  ranks in public fields), then the exact same items again (seamless loop).
 - Masthead vol line: `Vol. I · No. [N] · Est. November 2026 · Bone Daddy Crew`;
   dateline: `From the PitViper Trenches · [Weekday], [Month D, YYYY]`.
-- Scoreboard: 4 tiles (yesterday's winner, active streak, crew comps
-  finished, BTC). Mono subline under each.
+- Scoreboard: 4 tiles: Crypto Daily winner, best crew finish in any other comp
+  (or "Comps Recapped: N" on a Crypto-only day), active streak, BTC.
 - Footer: `The Pit Report · Vol. I, No. [N] · [Month D, YYYY]`.
 
-Sections, in order (this is the morning-recap format J chose):
-1. **Headline story** (`.lead-story`): yesterday's FINAL result is the main story.
-2. **Yesterday's Final**: winner crowned, full final table (`.pit-table`).
-3. **Today's Live Standings**: table with a one-line "Booth says" roast per trader.
-4. **Streak Watch**: streaks and the jab war. Quote jabs and dunk on them.
-   Use `.story-card`, `.story-card.gold` (streaks) and `.story-card.hot` (wipeouts,
-   jab wars), plus an optional `.pull-quote`.
-5. **Crew Hall of Fame (and Mostly Shame)**: record table with brutal scouting reports.
+Sections, in order (morning-recap format):
+1. **Headline story** (`.lead-story`): the single best story from ANY comp. The
+   Crypto Daily is the default, but an NFL bad beat or a Late Night Crypto
+   wipeout takes the headline if it's funnier or bigger. Kicker names the comp.
+2. **Last Night's Finals**: one block per finished comp, Crypto Daily first,
+   then the rest in the order they finished. Each block: an `h4.comp-head` with
+   `.comp-tag` chips (sport/market and Daily/Nightly/Weekly), a one-line
+   `.section-sub` roast, and a `.pit-table` final. Crew comps show the whole
+   field. Public comps show the winner and top 3, then every Bone Daddy member
+   with their real rank (`#14 of 212`).
+3. **Today's Live Board**: same block format for every comp in progress, with a
+   one-line "Booth says" roast per crew trader. Crypto Daily always; others if
+   they've started.
+4. **Streak Watch**: streaks and the jab war across ALL comps. Quote jabs and
+   dunk on them. Use `.story-card`, `.story-card.gold` (streaks) and
+   `.story-card.hot` (wipeouts, jab wars), plus an optional `.pull-quote`.
+5. **Crew Hall of Fame (and Mostly Shame)**: record table with brutal scouting
+   reports. Mention how each member is doing outside the crew comp when it's
+   notable (e.g. "won the Crypto Daily, finished 180th in NFL Sunday").
 6. **Global Board Check-In** (`.pit-list`).
-7. **On Deck** (`.pit-list`) plus BTC line.
-8. **The Booth's Prediction** (`.prediction`).
+7. **On Deck** (`.pit-list`): every upcoming comp, with who from the crew is
+   entered, plus the BTC line.
+8. **The Booth's Prediction** (`.prediction`): call results across multiple
+   comps, and score yesterday's calls (keep the running average).
 9. Sign-off (`.sign-off`): `That's the Pit Report. Trade responsibly. Jab irresponsibly.`
 
 Table conventions: money cells get `class="num"`, plus `chg-up` / `chg-dn`.
@@ -134,12 +164,21 @@ Prepend (newest first) and set `latest_edition` to N:
     "uncle_jim_pnl": 1284.39,
     "uncle_jim_rank": 3,
     "streak": "Uncle_Jim W4",
-    "crew_comps_finished": 29
+    "crew_comps_finished": 29,
+    "comps": [
+      {"name": "Crypto Daily, Wed Nov 25", "id": "<competition id>", "status": "final", "winner": "Uncle_Jim", "winner_pnl": 10964.94, "field": 5, "uncle_jim_rank": 1},
+      {"name": "Late Night Crypto, Wed Nov 25", "id": "<competition id>", "status": "final", "winner": "<handle>", "winner_pnl": 0, "field": 140, "uncle_jim_rank": 37},
+      {"name": "Crypto Daily, Thu Nov 26", "id": "<competition id>", "status": "live"},
+      {"name": "NFL Thursday", "id": "<competition id>", "status": "upcoming"}
+    ]
   }
 }
 ```
 
-Include whatever stats you gathered; omit any you could not get.
+Include whatever stats you gathered; omit any you could not get. `stats.comps`
+is REQUIRED: list every comp you recapped (`final`), showed live (`live`), or
+put On Deck (`upcoming`), with its competition id. Tomorrow's run uses it to
+make sure every `live`/`upcoming` comp gets its final recap.
 
 ---
 
