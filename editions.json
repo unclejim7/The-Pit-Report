@@ -1,8 +1,26 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 4,
+  "latest_edition": 5,
   "editions": [
+    {
+      "edition": 5,
+      "date": "2026-11-29",
+      "day_of_week": "Sunday",
+      "filename": "2026-11-29.html",
+      "headline": "Uncle_Jim Lost Ten Grand Again and Kept $2.89 for His Trouble as XgonGivIt2ya Makes It Three Straight",
+      "teaser": "Uncle_Jim cashes at least $6,526.25 in winning tickets and still finishes last at −$9,997.11 with $2.89 left, dropping his crew comp profit to −$4,533.51. XgonGivIt2ya wins Saturday at +$4,661.64, 100% in cash again, for W3 and ties the accountant at 12 crew wins. SlowPonies goes from wiped to second, and CrucialTaunt finally crosses into the green.",
+      "stats": {
+        "btc": 59519,
+        "winner": "XgonGivIt2ya",
+        "winner_pnl": 4661.64,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0.0,
+        "uncle_jim_rank": 1,
+        "streak": "XgonGivIt2ya W3",
+        "crew_comps_finished": 32
+      }
+    },
     {
       "edition": 4,
       "date": "2026-11-28",
