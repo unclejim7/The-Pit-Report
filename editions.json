@@ -1,8 +1,89 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 5,
+  "latest_edition": 6,
   "editions": [
+    {
+      "edition": 6,
+      "date": "2026-11-30",
+      "day_of_week": "Monday",
+      "filename": "2026-11-30.html",
+      "headline": "Uncle_Jim Won Three Public Comps and $7,500 in Prizes, Then Lost the Only One His Friends Care About by $734.62",
+      "teaser": "Uncle_Jim sweeps Late Night Crypto Saturday, NFL Sunday and Late Night Crypto Sunday for $7,500 in prizes and +$22,749.14 across four comps, then finishes second in the Crypto Daily, $734.62 behind XgonGivIt2ya. Xgon goes W4 and takes the outright crew wins lead at 13. SlowPonies goes green twice by day and wipes to $0.00 by night.",
+      "stats": {
+        "btc": 60013,
+        "winner": "XgonGivIt2ya",
+        "winner_pnl": 9719.14,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0.0,
+        "uncle_jim_rank": 1,
+        "streak": "XgonGivIt2ya W4",
+        "crew_comps_finished": 33,
+        "comps": [
+          {
+            "name": "Crypto Daily, Sun Nov 29",
+            "id": "10afd666-3013-4837-a949-04d48a7d3be4",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 9719.14,
+            "field": 4,
+            "uncle_jim_rank": 2
+          },
+          {
+            "name": "Late Night Crypto, Sat Nov 28",
+            "id": "933f87c5-ef95-4f6e-8d00-37f309014e5b",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 1953.87,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "NFL Sunday, Nov 29",
+            "id": "6e3eea71-38e9-4a95-823a-6b2e291f12b0",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 8988.88,
+            "field": 5,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Sun Nov 29",
+            "id": "5c6aaf57-1e7e-4eb8-bd18-37944a9bfcf4",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 2821.87,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Mon Nov 30",
+            "id": "120cc79f-551e-4e38-b899-60f241039674",
+            "status": "live"
+          },
+          {
+            "name": "NFL Monday, Nov 30",
+            "id": "59fa7357-a6db-4598-a6fb-b4eed0912194",
+            "status": "upcoming"
+          },
+          {
+            "name": "Late Night Crypto, Mon Nov 30",
+            "id": "06a50787-bc40-441d-b9a3-e9a7274a5dca",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 1",
+            "id": "e3f0423d-b254-434e-b306-e546c4255f3c",
+            "status": "upcoming"
+          },
+          {
+            "name": "College Football Saturday, Dec 5",
+            "id": "025b3797-733e-4cc0-ac84-3e7dc0b77c43",
+            "status": "upcoming"
+          }
+        ]
+      }
+    },
     {
       "edition": 5,
       "date": "2026-11-29",
