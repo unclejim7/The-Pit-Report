@@ -1,8 +1,80 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 6,
+  "latest_edition": 7,
   "editions": [
+    {
+      "edition": 7,
+      "date": "2026-12-01",
+      "day_of_week": "Tuesday",
+      "filename": "2026-12-01.html",
+      "headline": "Uncle_Jim Told SlowPonies to \"Look Over Your Shoulder,\" Then Finished Last at −$10,000 While SlowPonies Snapped Xgon's Streak",
+      "teaser": "SlowPonies wins the Crypto Daily at +$3,353.47 and ends XgonGivIt2ya's W4, while Uncle_Jim goes from first at 5:45 PM to sixth of six at −$10,000. Xgon takes NFL Monday as the accountant finishes last at −$3,000, then Uncle_Jim three-peats Late Night Crypto at +$1,247.",
+      "stats": {
+        "btc": 60451,
+        "winner": "SlowPonies",
+        "winner_pnl": 3353.47,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0.0,
+        "uncle_jim_rank": 1,
+        "streak": "SlowPonies W1",
+        "crew_comps_finished": 34,
+        "comps": [
+          {
+            "name": "Crypto Daily, Mon Nov 30",
+            "id": "120cc79f-551e-4e38-b899-60f241039674",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 3353.47,
+            "field": 6,
+            "uncle_jim_rank": 6
+          },
+          {
+            "name": "NFL Monday, Nov 30",
+            "id": "59fa7357-a6db-4598-a6fb-b4eed0912194",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 1433,
+            "field": 5,
+            "uncle_jim_rank": 5
+          },
+          {
+            "name": "Late Night Crypto, Mon Nov 30",
+            "id": "06a50787-bc40-441d-b9a3-e9a7274a5dca",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 1247,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 1",
+            "id": "e3f0423d-b254-434e-b306-e546c4255f3c",
+            "status": "live"
+          },
+          {
+            "name": "Late Night Crypto, Tue Dec 1",
+            "id": "7046eb5b-e16e-40ac-9840-312907ddfef9",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Wed Dec 2",
+            "id": "f1e72186-0289-45f1-b591-b42dc83efcf5",
+            "status": "upcoming"
+          },
+          {
+            "name": "NFL Thursday, Dec 3",
+            "id": "dcc29ce4-7582-4638-891d-5460cfd3b87b",
+            "status": "upcoming"
+          },
+          {
+            "name": "College Football Saturday, Dec 5",
+            "id": "025b3797-733e-4cc0-ac84-3e7dc0b77c43",
+            "status": "upcoming"
+          }
+        ]
+      }
+    },
     {
       "edition": 6,
       "date": "2026-11-30",
