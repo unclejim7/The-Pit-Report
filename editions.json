@@ -1,8 +1,75 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 12,
+  "latest_edition": 13,
   "editions": [
+    {
+      "edition": 13,
+      "date": "2026-12-07",
+      "day_of_week": "Monday",
+      "filename": "2026-12-07.html",
+      "headline": "SlowPonies Wins the Crew Comp by One Penny After Both Men Go Broke, So Uncle_Jim Goes Out and Wins NFL Sunday by $14,083 and Late Night Just to Make a Point",
+      "teaser": "SlowPonies wins the Sunday Bone Daddy Crypto Daily at −$9,999.99, beating a broke Uncle_Jim by about a penny and snapping his crew W2. Uncle_Jim answers by winning NFL Sunday at +$14,083 and Late Night Crypto at +$1,268, while SlowPonies finishes dead last in NFL Sunday at −$9,244.",
+      "stats": {
+        "btc": 48061,
+        "winner": "SlowPonies",
+        "winner_pnl": -9999.99,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "SlowPonies W1",
+        "crew_comps_finished": 40,
+        "comps": [
+          {
+            "name": "Crypto Daily, Sun Dec 6",
+            "id": "111df10b-ea0d-456f-9069-862b13dee44c",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": -9999.99,
+            "field": 2,
+            "uncle_jim_rank": 2
+          },
+          {
+            "name": "NFL Sunday, Dec 6",
+            "id": "8985d4b4-5e80-41a5-ac3b-cf1293fde70f",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 14083,
+            "field": 5,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Sun Dec 6",
+            "id": "45642aa9-0124-4f37-a835-10f03052f95d",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 1268,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Mon Dec 7",
+            "id": "5aff63e5-79bb-4f7f-a0b1-c8d167820a22",
+            "status": "live"
+          },
+          {
+            "name": "NFL Monday, Dec 7",
+            "id": "317d3ff7-f8de-442d-9a87-4496351fe24d",
+            "status": "upcoming"
+          },
+          {
+            "name": "Late Night Crypto, Mon Dec 7",
+            "id": "80fe4521-cd00-4a9d-8708-13468384009e",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 8",
+            "id": "f4bc2111-db7b-4eaf-92e4-2913849fa801",
+            "status": "upcoming"
+          }
+        ]
+      }
+    },
     {
       "edition": 12,
       "date": "2026-12-06",
