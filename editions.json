@@ -1,8 +1,69 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 14,
+  "latest_edition": 15,
   "editions": [
+    {
+      "edition": 15,
+      "date": "2026-12-09",
+      "day_of_week": "Wednesday",
+      "filename": "2026-12-09.html",
+      "headline": "Uncle_Jim Torches $9,860 in the Crew Comp and Finishes Dead Last of Four, Declares \"I Am in the Arena!\", Then Wins Late Night Anyway Because He Only Makes Money After 9 PM",
+      "teaser": "Uncle_Jim loses $9,860 in the Tuesday Bone Daddy Crypto Daily on a flat Bitcoin day and finishes last of four, while SlowPonies wins at +$2,654.65 with stolen jabs and nagurski returns at +$2,623. Uncle_Jim still wins Late Night Crypto at +$511 for title No. 9 and a Late Night W3.",
+      "stats": {
+        "btc": 47594,
+        "winner": "SlowPonies",
+        "winner_pnl": 2654.65,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "SlowPonies W1",
+        "crew_comps_finished": 42,
+        "comps": [
+          {
+            "name": "Crypto Daily, Tue Dec 8",
+            "id": "f4bc2111-db7b-4eaf-92e4-2913849fa801",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 2654.65,
+            "field": 4,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Late Night Crypto, Tue Dec 8",
+            "id": "6ca08ad6-1d81-488d-b024-d797ed167601",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 511,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Wed Dec 9",
+            "id": "1acd5573-6a7f-44c2-a8a2-5fb19681ac5c",
+            "status": "live"
+          },
+          {
+            "name": "Late Night Crypto, Wed Dec 9",
+            "id": "206e7f22-391e-4d00-8b52-e1f8f63e3ac6",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Thu Dec 10",
+            "id": "17f87898-56bb-49c4-abe7-4f59fd303957",
+            "status": "upcoming"
+          },
+          {
+            "name": "NFL Thursday, Dec 10",
+            "status": "upcoming"
+          },
+          {
+            "name": "College Football Saturday, Dec 12",
+            "status": "upcoming"
+          }
+        ]
+      }
+    },
     {
       "edition": 14,
       "date": "2026-12-08",
