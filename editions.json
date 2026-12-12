@@ -1,8 +1,94 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 16,
+  "latest_edition": 17,
   "editions": [
+    {
+      "edition": 17,
+      "date": "2026-12-12",
+      "day_of_week": "Saturday",
+      "filename": "2026-12-12.html",
+      "headline": "Uncle_Jim Tells SlowPonies \"Check the Board Tomorrow,\" Then Goes to −$10,000 and Finishes Last; CrucialTaunt Wins the Friday Crew Comp at Exactly $0.00",
+      "teaser": "Uncle_Jim steals the Thursday Bone Daddy Crypto Daily at +$11,687 with a lead taken at 11:57 PM, then sends SlowPonies \"Check the board tomorrow\" on Friday and gets wiped to −$10,000, fourth of four. CrucialTaunt wins the Friday crew comp at exactly $0.00 while rookie PindaV69er goes from +$1,810 to one dollar. SlowPonies wins NFL Thursday back-to-back and Uncle_Jim runs his Late Night streak to W6.",
+      "stats": {
+        "btc": 47461,
+        "winner": "CrucialTaunt",
+        "winner_pnl": 0,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "CrucialTaunt W1 (crew) · Uncle_Jim Late Night W6",
+        "crew_comps_finished": 45,
+        "comps": [
+          {
+            "name": "Crypto Daily, Thu Dec 10",
+            "id": "17f87898-56bb-49c4-abe7-4f59fd303957",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 11687,
+            "field": 5,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "NFL Thursday, Dec 10",
+            "id": "02f7652a-4546-4b3e-a857-f5c91531db2d",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 5341,
+            "field": 5,
+            "uncle_jim_rank": 2
+          },
+          {
+            "name": "Late Night Crypto, Thu Dec 10",
+            "id": "be0a0d77-06f0-439e-8440-e117b2ccc885",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 323,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Fri Dec 11",
+            "id": "9c2eb933-d730-41b5-b59b-2facd2ddde39",
+            "status": "final",
+            "winner": "CrucialTaunt",
+            "winner_pnl": 0,
+            "field": 4,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Late Night Crypto, Fri Dec 11",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Sat Dec 12",
+            "id": "185bb4d3-b112-41ff-8235-2a3b89db9be8",
+            "status": "live"
+          },
+          {
+            "name": "College Football Saturday, Dec 12",
+            "id": "350ba0ee-f322-49e3-9749-8a8012c48910",
+            "status": "upcoming"
+          },
+          {
+            "name": "Late Night Crypto, Sat Dec 12",
+            "id": "a42675c4-442e-4220-be10-9a1f55a15e16",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Sun Dec 13",
+            "id": "4d90fb2a-0128-4fa1-9110-d0113ea25d45",
+            "status": "upcoming"
+          },
+          {
+            "name": "NFL Sunday, Dec 13",
+            "status": "upcoming"
+          }
+        ]
+      }
+    },
     {
       "edition": 16,
       "date": "2026-12-10",
