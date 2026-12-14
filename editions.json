@@ -1,8 +1,75 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 18,
+  "latest_edition": 19,
   "editions": [
+    {
+      "edition": 19,
+      "date": "2026-12-14",
+      "day_of_week": "Monday",
+      "filename": "2026-12-14.html",
+      "headline": "Uncle_Jim Torches $7,000 on NFL Sunday, Wins Two Comps Anyway, and SlowPonies Fires His Own Jab Right Back at Him",
+      "teaser": "Uncle_Jim finishes last in NFL Sunday at −$7,000, then wins the Bone Daddy Crypto Daily at +$1,878 for crew win No. 20 and Late Night Crypto for W8. SlowPonies answers his chirps with \"Is that all you've got?\", the exact jab Uncle_Jim sent him Saturday. XgonGivIt2ya wins NFL Sunday, and the rookie PindaV69er posts $0 in both comps and jumps to #2 in the world.",
+      "stats": {
+        "btc": 47455,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 1877.92,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "Uncle_Jim W2 (crew) · Uncle_Jim Late Night W8",
+        "crew_comps_finished": 47,
+        "comps": [
+          {
+            "name": "Crypto Daily, Sun Dec 13",
+            "id": "4d90fb2a-0128-4fa1-9110-d0113ea25d45",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 1877.92,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "NFL Sunday, Dec 13",
+            "id": "be16b02e-fe47-4507-8f84-301686c617d9",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 1335,
+            "field": 6,
+            "uncle_jim_rank": 6
+          },
+          {
+            "name": "Late Night Crypto, Sun Dec 13",
+            "id": "d79880b6-8c1e-4bef-810a-523c1b566dbe",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 223,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Mon Dec 14",
+            "id": "7ec0b4fc-9ba2-44f8-87b2-8d7dce79dea9",
+            "status": "live"
+          },
+          {
+            "name": "NFL Monday, Dec 14",
+            "id": "78e07341-d6f4-46ff-aeca-3639ecd5e839",
+            "status": "upcoming"
+          },
+          {
+            "name": "Late Night Crypto, Mon Dec 14",
+            "id": "a43dad31-705f-49ff-9612-8f107adbad6c",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 15",
+            "id": "bb9fcb12-c33e-4904-a0df-4bbb25f31fcf",
+            "status": "upcoming"
+          }
+        ]
+      }
+    },
     {
       "edition": 18,
       "date": "2026-12-13",
