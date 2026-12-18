@@ -1,12 +1,16 @@
-# The Pit Report · Page Structure Reference
+# The Pit Report · Page Structure Reference (v2, condensed)
 
-The newest `YYYY-MM-DD.html` in the repo is the canonical template. Copy it and
-change content only. This file documents each block so you know what goes where.
+The newest edition with `<main class="pit2">` is the canonical template (first:
+`2026-12-17.html`, No. 22). Copy it and change content only. Editions before
+No. 22 use the retired v1 layout (`.pit-body`, `.lead-story`, `.pit-table`);
+they still render, but never copy them.
 
 Design follows the PitViper app's tokens (all in `style.css`): light "paper"
-default, cobalt `#0a21c0`, green `#1f7a4d` up, red `#b3202c` down, obsidian
-`#07080f` dark mode. Fonts: Kaushan Script (wordmark, sign-off), Bricolage
-Grotesque (headlines), Archivo (body), IBM Plex Mono (numbers, meta lines).
+default, cobalt `#0a21c0`, green up, red down, obsidian dark mode. Each comp
+type has its own color: Crypto Daily cobalt, Late Night teal, NFL green,
+College Football amber, Crew gray.
+
+Budget: 600 to 800 visible words, hard cap 850 (build.py enforces it).
 
 ## `<head>` (copy verbatim, change title and description)
 
@@ -23,7 +27,7 @@ Grotesque (headlines), Archivo (body), IBM Plex Mono (numbers, meta lines).
 <link rel="alternate" type="application/rss+xml" title="The Pit Report RSS Feed" href="feed.xml">
 ```
 
-## Nav
+## Nav and ticker
 
 ```html
 <nav class="edition-nav">
@@ -34,156 +38,157 @@ Grotesque (headlines), Archivo (body), IBM Plex Mono (numbers, meta lines).
     <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
   </span>
 </nav>
-```
 
-## Ticker
-
-```html
 <div class="ticker-wrap" aria-hidden="true">
   <div class="ticker-track">
-    <span>[ALL CAPS ITEM]</span><span class="ticker-dot">◆</span>
-    <!-- 6 to 9 items, then the SAME items again for a seamless loop -->
+    <span>[SHORT ALL CAPS ITEM]</span><span class="ticker-dot">◆</span>
+    <!-- 5 to 7 items, then the SAME items again for a seamless loop -->
   </div>
 </div>
 ```
 
-## Masthead
+## Masthead and jump bar
 
 ```html
-<header class="masthead">
-  <div class="masthead-vol">Vol. I · No. [N] · Est. November 2026 · Bone Daddy Crew</div>
+<header class="mast2">
   <h1 class="masthead-title">The Pit Report</h1>
-  <div>
-    <span class="masthead-diamond">◆</span>
-    <span class="masthead-tagline">[Daily tagline, fresh each day]</span>
-    <span class="masthead-diamond">◆</span>
+  <div class="mast2-meta">
+    <span>No. [N]</span><span>[Weekday], [Month D, YYYY]</span><span>Bone Daddy Crew</span><span class="readtime">[X] min read</span>
   </div>
   <hr class="masthead-rule">
-  <div class="masthead-dateline">From the PitViper Trenches · [Weekday], [Month D, YYYY]</div>
-  <div class="masthead-url">unclejim7.github.io/The-Pit-Report</div>
 </header>
-```
 
-## Scoreboard (4 tiles)
-
-```html
-<div class="scoreboard">
-  <div class="scoreboard-inner">
-    <div class="sb-item">
-      <div class="sb-label">Yesterday's Winner</div>
-      <div class="sb-value">[Trader]</div>
-      <div class="sb-sub">+$X,XXX.XX final</div>
-    </div>
-    <!-- Active Streak · Crew Comps Finished · Bitcoin -->
+<nav class="jumpbar" aria-label="Jump to a competition">
+  <div class="jumpbar-inner">
+    <a href="#crypto-daily"><span class="dot crypto"></span>Crypto Daily</a>
+    <a href="#late-night"><span class="dot night"></span>Late Night</a>
+    <a href="#nfl"><span class="dot nfl"></span>NFL</a>
+    <a href="#cfb"><span class="dot cfb"></span>College FB</a>
+    <a href="#crew"><span class="dot crew"></span>Crew Board</a>
+    <a href="#call"><span class="dot call"></span>The Call</a>
   </div>
-</div>
+</nav>
 ```
 
-## Body wrapper
+Only include chips for sections that exist on the page today.
 
-Everything from the lead story to the sign-off sits in `<div class="pit-body">`.
+## Main column
 
-### Lead story
+Everything below lives in `<main class="pit2">`.
+
+### Top story, 30-second version, strip
 
 ```html
-<section class="lead-story">
-  <div class="lead-kicker">Headline · [Comp] · [Angle]</div>
-  <h2 class="lead-headline">[Headline]</h2>
-  <div class="lead-body">
-    <p>...</p>
-    <p>...</p>
+<section class="top-story">
+  <div class="lead-kicker">[Comp(s)] · [Day Mon D]</div>
+  <h2 class="lead-headline">[Headline, ~14 words max]</h2>
+  <p class="dek">[One sentence.]</p>
+
+  <div class="tldr">
+    <div class="tldr-label">The 30-second version</div>
+    <ul>
+      <li><strong>[Who did what]</strong> at <span class="chg-up">+$X</span>. [Short kicker.]</li>
+      <!-- 3 or 4 bullets total; last one is usually "Tonight: ..." -->
+    </ul>
+  </div>
+
+  <div class="strip">
+    <div class="strip-item"><div class="strip-label">Crypto Daily</div><div class="strip-value">[Winner]</div><div class="strip-sub chg-up">+$X</div></div>
+    <!-- 4 tiles: comp winners first, then a crew stat or streak, then Bitcoin -->
   </div>
 </section>
 ```
 
-### Section heading + subline
+### Comp section (one per competition)
+
+Classes and ids: `comp crypto` / `#crypto-daily`, `comp night` / `#late-night`,
+`comp nfl` / `#nfl`, `comp cfb` / `#cfb`. A new comp type gets its own id and
+the closest color class.
 
 ```html
-<h3 class="section-head">Yesterday's Final: Crypto Daily, [Day Mon D]</h3>
-<p class="section-sub">Finalized at midnight. [One-line roast.]</p>
+<section class="comp night" id="late-night">
+  <div class="comp-top">
+    <h2>🌙 Late Night Crypto</h2>
+    <div class="comp-sub">Public · 9:00 PM · $2,500</div>
+  </div>
+  <div class="comp-body">
+
+    <div class="phase">
+      <div class="phase-head"><span class="pill final">Final</span> Wed Dec 16 <span class="phase-meta">4 entered</span></div>
+      <ol class="board">
+        <li class="win"><span class="rk">1</span><span class="nm">[Winner]</span><span class="pl chg-up">+$X</span><span class="roast">[≤15 words]</span></li>
+        <li><span class="rk">2</span><span class="nm">[Trader]</span><span class="pl">$0</span><span class="roast">[≤15 words]</span></li>
+        <!-- public field: after top 3, every Bone Daddy member with real rank, e.g. <span class="rk">14</span> -->
+        <li class="bust"><span class="rk">4</span><span class="nm">[Wiped]</span><span class="pl chg-dn">−$9,786</span><span class="roast">[≤15 words]</span></li>
+      </ol>
+      <p class="take"><b>Booth's take:</b> [≤35 words]</p>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="pill live">Live</span> Thu Dec 17 <span class="phase-meta">1 entered</span></div>
+      <ol class="board">...</ol>
+    </div>
+
+    <div class="phase">
+      <div class="phase-head"><span class="pill next">Tonight</span> Thu Dec 17, 9:00 PM <span class="phase-meta">4 entered</span></div>
+      <p class="entered">Entered: <span class="who-list">[names]</span>. [Optional short kicker.]</p>
+    </div>
+
+    <p class="fine">[Optional: carryover or missing-data note]</p>
+  </div>
+</section>
 ```
 
-### Standings table
+Pills: `final` (Final), `live` (Live), `next` (Tonight, or a date like `Sat Dec 19`).
+Skip any phase that has nothing in it.
+
+### Storylines (exactly 2 cards)
 
 ```html
-<div class="table-wrap">
-  <table class="pit-table">
-    <thead><tr><th>#</th><th>Trader</th><th>Equity</th><th>P&amp;L</th><th>Booth says</th></tr></thead>
-    <tbody>
-      <tr class="leader"><td class="rank">1</td><td class="who">[Trader]</td><td class="num">$16,068.13</td><td class="num chg-up">+$6,068.13</td><td class="booth">[roast]</td></tr>
-      <tr class="wiped"><td class="rank">5</td><td class="who">[Trader]</td><td class="num">$0.00</td><td class="num chg-dn">−$10,000.00</td><td class="booth">[roast]</td></tr>
-    </tbody>
-  </table>
-</div>
+<section id="storylines">
+  <h3 class="section-head">Storylines</h3>
+  <div class="stories">
+    <article class="story-card gold"><h4 class="card-head">Streaks</h4><p>[≤45 words]</p></article>
+    <article class="story-card hot"><h4 class="card-head">Jab of the Day</h4><p>[quote the jab, ≤45 words]</p></article>
+  </div>
+</section>
 ```
 
-### Comp block (Last Night's Finals and Today's Live Board)
-
-One block per competition. Put all the finished ones under one
-`<h3 class="section-head">Last Night's Finals</h3>` and all the live ones under
-one `<h3 class="section-head">Today's Live Board</h3>`.
+### Crew Board with folded Global board
 
 ```html
-<h4 class="comp-head">
-  NFL Sunday
-  <span class="comp-tag">🏈 NFL</span><span class="comp-tag">Weekly</span><span class="comp-tag comp-tag-final">Final</span>
-</h4>
-<p class="section-sub">212 entered. [One-line roast.]</p>
-<div class="table-wrap">
-  <table class="pit-table">
-    <thead><tr><th>#</th><th>Trader</th><th>Equity</th><th>P&amp;L</th><th>Booth says</th></tr></thead>
-    <tbody>
-      <tr class="leader"><td class="rank">1</td><td class="who">[winner]</td>...</tr>
-      <tr><td class="rank">2</td>...</tr>
-      <tr><td class="rank">3</td>...</tr>
-      <tr class="gap"><td colspan="5">⋯</td></tr>
-      <tr class="crew"><td class="rank">14</td><td class="who">Uncle_Jim</td>...</tr>
-      <tr class="crew"><td class="rank">88</td><td class="who">SlowPonies</td>...</tr>
-    </tbody>
-  </table>
-</div>
+<section class="comp crew" id="crew">
+  <div class="comp-top">
+    <h2>Crew Board</h2>
+    <div class="comp-sub">Crew comp profit · [N] finished</div>
+  </div>
+  <div class="comp-body">
+    <ol class="board">
+      <li><span class="rk">1</span><span class="nm">[Member]</span><span class="pl chg-up">+$X</span><span class="roast">[≤12 words]</span></li>
+    </ol>
+    <details class="more">
+      <summary>Global board</summary>
+      <div class="more-body"><ul><li><strong>[Name]</strong> [one line]</li></ul></div>
+    </details>
+  </div>
+</section>
 ```
 
-Tags: `₿ Crypto`, `🏈 NFL`, `🏈 College Football`, or the comp's own market;
-then `Daily`, `Nightly` or `Weekly`; then status `comp-tag-final` ("Final") or
-`comp-tag-live` ("Live"). Crew comps (Bone Daddy Crypto Daily) list the full
-field and skip the gap row. In public fields, crew members get `class="crew"`.
-
-Hall of Fame table uses the same markup with columns
-`Member · Entered · Won · Comp profit · Scouting report` (no rank column).
-
-### Cards and quote
+### The Call and sign-off
 
 ```html
-<article class="story-card gold">   <!-- streaks / trophies -->
-  <h4 class="card-head">[Title]</h4>
-  <p>...</p>
-</article>
-<article class="story-card hot">    <!-- wipeouts / jab wars -->
-  ...
-</article>
-<blockquote class="pull-quote">
-  "[Jab text, quoted exactly]"
-  <cite>[Who, context]</cite>
-</blockquote>
-```
+<section id="call">
+  <h3 class="section-head">The Call</h3>
+  <div class="prediction">
+    <p class="scorecard">Yesterday X for Y · Season A for B (.CCC)</p>
+    <ol class="call-list"><li>[One-line call]</li></ol>
+  </div>
+</section>
 
-### Lists
-
-```html
-<ul class="pit-list">
-  <li><strong>[Name]</strong> is #1 all-time at <span class="chg-up">+$19,130.23</span>. [roast]</li>
-</ul>
-```
-
-### Prediction and sign-off
-
-```html
-<div class="prediction"><p>[Prediction]</p></div>
 <div class="sign-off">That's the Pit Report. Trade responsibly. Jab irresponsibly.</div>
 ```
 
-## Footer
+## Footer and theme script
 
 ```html
 <footer class="page-footer">
@@ -192,8 +197,6 @@ Hall of Fame table uses the same markup with columns
   <p><a href="archive.html">📁 Archive</a> · <a href="feed.xml">RSS Feed</a></p>
 </footer>
 ```
-
-## Theme script
 
 Copy the `<script>` block before `</body>` from the previous edition exactly. It
 toggles `body.dark-mode` and remembers the choice in localStorage (key `pit-theme`).

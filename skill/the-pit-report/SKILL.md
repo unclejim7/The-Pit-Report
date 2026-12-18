@@ -77,59 +77,70 @@ than guessing, and keep it on the list so tomorrow's edition retries it.
 
 ---
 
-## Step 3 · Write `YYYY-MM-DD.html`
+## Step 3 · Write `YYYY-MM-DD.html` (v2 condensed format)
 
-Start from the previous edition's file and keep its exact structure, class
-names, `<head>`, fonts and theme script. Read `references/page-structure.md`
-for each block's markup.
+**Readers skim. The whole edition must read in about 3 minutes: 600 to 800
+visible words, hard cap 850 (ticker not counted).** Count before you publish.
+If you're over, cut roasts and storylines, never numbers in the result rows.
+
+Start from the newest edition that uses `<main class="pit2">` (No. 22, Dec 17,
+2026 is the first). Copy it and change content only: same `<head>`, nav,
+ticker, `.mast2` masthead, `.jumpbar`, comp sections, footer and theme script.
+Older editions use the retired v1 layout; never copy them. Read
+`references/page-structure.md` for every block's markup.
 
 Update:
 - `<title>`: `The Pit Report · No. [N] · [Month D, YYYY]`
 - Nav: `← [Prev Mon D]` links to the previous file; forward arrow is
   `<span class="nav-disabled">[Next Mon D] →</span>` (build.py turns it live
   tomorrow).
-- Ticker: 6 to 10 ALL CAPS items covering every comp (winners, wipeouts, crew
-  ranks in public fields), then the exact same items again (seamless loop).
-- Masthead vol line: `Vol. I · No. [N] · Est. November 2026 · Bone Daddy Crew`;
-  dateline: `From the PitViper Trenches · [Weekday], [Month D, YYYY]`.
-- Scoreboard: 4 tiles: Crypto Daily winner, best crew finish in any other comp
-  (or "Comps Recapped: N" on a Crypto-only day), active streak, BTC.
+- Ticker: 5 to 7 short ALL CAPS items, then the exact same items again.
+- `.mast2-meta`: `No. [N]`, `[Weekday], [Month D, YYYY]`, `Bone Daddy Crew`,
+  and the read time (`[words ÷ 250, rounded to nearest] min read`; build.py prints the number).
+- `.jumpbar`: one chip per comp section on the page, then Crew Board and The
+  Call. Only link sections that exist today.
 - Footer: `The Pit Report · Vol. I, No. [N] · [Month D, YYYY]`.
 
-Sections, in order (morning-recap format):
-1. **Headline story** (`.lead-story`): the single best story from ANY comp. The
-   Crypto Daily is the default, but an NFL bad beat or a Late Night Crypto
-   wipeout takes the headline if it's funnier or bigger. Kicker names the comp.
-2. **Last Night's Finals**: one block per finished comp, Crypto Daily first,
-   then the rest in the order they finished. Each block: an `h4.comp-head` with
-   `.comp-tag` chips (sport/market and Daily/Nightly/Weekly), a one-line
-   `.section-sub` roast, and a `.pit-table` final. Crew comps show the whole
-   field. Public comps show the winner and top 3, then every Bone Daddy member
-   with their real rank (`#14 of 212`).
-3. **Today's Live Board**: same block format for every comp in progress, with a
-   one-line "Booth says" roast per crew trader. Crypto Daily always; others if
-   they've started.
-4. **Streak Watch**: streaks and the jab war across ALL comps. Quote jabs and
-   dunk on them. Use `.story-card`, `.story-card.gold` (streaks) and
-   `.story-card.hot` (wipeouts, jab wars), plus an optional `.pull-quote`.
-5. **Crew Hall of Fame (and Mostly Shame)**: record table with brutal scouting
-   reports. Mention how each member is doing outside the crew comp when it's
-   notable (e.g. "won the Crypto Daily, finished 180th in NFL Sunday").
-6. **Global Board Check-In** (`.pit-list`).
-7. **On Deck** (`.pit-list`): every upcoming comp, with who from the crew is
-   entered, plus the BTC line.
-8. **The Booth's Prediction** (`.prediction`): call results across multiple
-   comps, and score yesterday's calls (keep the running average).
-9. Sign-off (`.sign-off`): `That's the Pit Report. Trade responsibly. Jab irresponsibly.`
+Page order:
+1. **Top story** (`.top-story`): kicker naming the comp(s), headline (max ~14
+   words, from ANY comp), one-sentence dek, then:
+   - **The 30-second version** (`.tldr`): exactly 3 or 4 bullets, each one line
+     on a phone where possible. Whole story here; someone who reads only this
+     box knows what happened and what's on tonight.
+   - **Strip** (`.strip`): 4 tiles: each finished comp's winner (Crypto Daily
+     first), crew comps finished or a streak, and BTC.
+2. **One `<section class="comp ...">` per competition**, in this order: Crypto
+   Daily (`crypto`), Late Night Crypto (`night`), NFL (`nfl`), College Football
+   (`cfb`), then any other comp (`crypto` for crypto markets, otherwise pick
+   the closest). Each comp section holds its own timeline, in order:
+   - `Final` phase: last night's result as a `.board` (rank, name, P&L, one
+     roast line of 15 words max). Crew comps: full field. Public comps: top 3,
+     then every Bone Daddy member with their real rank. Winner row gets
+     `class="win"`, a wipeout ($0 or near it) `class="bust"`.
+   - Optional `.take`: one "Booth's take" line, 35 words max.
+   - `Live` phase: today's board if it's running.
+   - `Tonight` / upcoming phase: time, matchup, who from the crew is entered.
+   - Optional `.fine` line for carryovers or missing data.
+   A comp with nothing finished, live or upcoming today does not get a section.
+3. **Storylines** (`.stories`): exactly 2 cards, 45 words max each. Usually
+   streaks (`gold`) and Jab of the Day (`hot`, quote the jab).
+4. **Crew Board** (`.comp.crew`): crew comp profit, best to worst, one roast
+   line per member (12 words max), members with a real record only. Global
+   board goes inside `<details class="more">` as 3 to 4 bullets max.
+5. **The Call** (`.prediction`): one scorecard line (yesterday X for Y, season
+   record and average), then 3 or 4 numbered calls, one line each.
+6. Sign-off (`.sign-off`): `That's the Pit Report. Trade responsibly. Jab irresponsibly.`
 
-Table conventions: money cells get `class="num"`, plus `chg-up` / `chg-dn`.
-Leader row gets `class="leader"`; a trader at $0.00 gets `class="wiped"`.
-Negative money uses the true minus sign `−` (U+2212), e.g. `−$2,614.46`.
+Number conventions: `.pl` gets `chg-up` / `chg-dn`; negatives use the true
+minus sign `−` (U+2212), e.g. `−$2,614.46`. Inline money in prose gets a
+`<span class="chg-up">` / `chg-dn` too.
 
 ---
 
 ## Step 4 · Style Rules (non-negotiable)
 
+- SHORT beats long. One great line, not three good ones. If a joke needs a
+  setup paragraph, cut it.
 - RUTHLESS roast-comic energy. Everyone gets roasted, Uncle_Jim included (he's an
   accountant, use it).
 - Absurd comparisons. Call out all-in bets, tiny profit on huge risk, wipeouts,

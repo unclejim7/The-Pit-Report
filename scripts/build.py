@@ -12,7 +12,8 @@ It does four things, and nothing else:
   3. feed.xml     <- regenerated from editions.json (newest first)
   4. previous edition: its disabled forward arrow becomes a live link to today
 
-It also fails loudly if any edition HTML contains an em dash.
+It also fails loudly if any edition HTML contains an em dash, or if the newest
+edition uses the v2 layout (<main class="pit2">) and runs over WORD_CAP words.
 """
 import html
 import json
@@ -26,6 +27,7 @@ from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 CENTRAL = ZoneInfo("America/Chicago")
+WORD_CAP = 850
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800"
          "&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600"
          "&family=Kaushan+Script&display=swap")
@@ -212,6 +214,25 @@ def check_no_em_dashes(data: dict) -> None:
         sys.exit("ERROR: em dash found in: " + ", ".join(bad))
 
 
+def visible_words(text: str) -> int:
+    text = re.sub(r"<head>.*?</head>", " ", text, flags=re.S)
+    text = re.sub(r"<script.*?</script>", " ", text, flags=re.S)
+    text = re.sub(r'<div class="ticker-wrap".*?</div>\s*</div>', " ", text, flags=re.S)
+    text = re.sub(r"<[^>]+>", " ", text)
+    return len(html.unescape(text).split())
+
+
+def check_length(data: dict) -> str | None:
+    newest = data["editions"][0]
+    text = (ROOT / newest["filename"]).read_text(encoding="utf-8")
+    if 'class="pit2"' not in text:
+        return None
+    n = visible_words(text)
+    if n > WORD_CAP:
+        sys.exit(f"ERROR: {newest['filename']} is {n} words; the cap is {WORD_CAP}. Cut roasts and storylines.")
+    return f"length: {n} words (cap {WORD_CAP}), about {max(1, round(n / 250))} min read"
+
+
 def main() -> None:
     data = json.loads((ROOT / "editions.json").read_text(encoding="utf-8"))
     eds = data["editions"]
@@ -222,6 +243,7 @@ def main() -> None:
         if not (ROOT / ed["filename"]).exists():
             sys.exit(f"ERROR: missing {ed['filename']}")
     check_no_em_dashes(data)
+    length_msg = check_length(data)
 
     msg = patch_previous(data)
     shutil.copyfile(ROOT / eds[0]["filename"], ROOT / "index.html")
@@ -233,6 +255,8 @@ def main() -> None:
     print(f"feed.xml     <- {len(eds)} item(s)")
     if msg:
         print(msg)
+    if length_msg:
+        print(length_msg)
 
 
 if __name__ == "__main__":
