@@ -668,3 +668,101 @@ details.more .more-body li { margin: 6px 0; }
 .call-list { margin: 10px 0 0; padding-left: 20px; }
 .call-list li { margin: 6px 0; }
 .scorecard { font-family: var(--font-mono); font-size: 12.5px; opacity: .85; margin: 0 0 4px; }
+
+/* =========================================================
+   Season page, trader cards, copy button, awards
+   ========================================================= */
+
+/* trader names in v2 boards are links to their card */
+.board a.nm { color: var(--headline-color); text-decoration: none; }
+.board a.nm:hover { color: var(--c, var(--primary)); text-decoration: underline; }
+
+/* 30-second version header with copy button */
+.tldr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.copy-tldr {
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--primary);
+  background: var(--primary-tint);
+  border: 0;
+  border-radius: var(--r-pill);
+  padding: 5px 12px;
+  cursor: pointer;
+}
+.copy-tldr:hover { filter: brightness(.96); }
+.copy-tldr.copied { color: var(--up); background: var(--up-tint); }
+
+/* sparklines and charts */
+.spark { display: block; margin-top: 8px; overflow: visible; }
+.spark.big { width: 100%; height: auto; }
+.spark-zero { stroke: var(--border); stroke-width: 1; stroke-dasharray: 3 3; }
+.spark-line { fill: none; stroke: var(--primary); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.spark-end.up { fill: var(--up); } .spark-end.dn { fill: var(--dn); }
+.tcard-spark-big { margin-top: 14px; background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 12px 14px 8px; }
+
+.chart-wrap { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-lg); padding: 12px; }
+.chart { width: 100%; height: auto; display: block; }
+.chart .grid { stroke: var(--border); stroke-width: 1; }
+.chart .ref { stroke: var(--faint); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.chart .axis { font-family: var(--font-mono); font-size: 11px; fill: var(--dim); }
+.chart .chart-line { fill: none; stroke: var(--primary); stroke-width: 2.5; stroke-linejoin: round; }
+.chart .chart-end { fill: var(--primary); }
+.chart .chart-label { font-family: var(--font-mono); font-size: 13px; font-weight: 600; fill: var(--primary); }
+
+/* trader cards grid (season page) */
+.tcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 12px; }
+@media (max-width: 560px) { .tcards { grid-template-columns: 1fr; } }
+.tcard {
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-md);
+  padding: 10px 12px;
+}
+.tcard:hover { border-color: var(--primary); }
+.tcard-top { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+.tcard-name { font-weight: 700; color: var(--headline-color); overflow-wrap: anywhere; }
+.tcard-pl { font-family: var(--font-mono); font-weight: 600; font-size: 14px; white-space: nowrap; }
+.tcard-meta { font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
+
+/* compact titles table */
+.table-wrap.flat { border: 0; background: none; margin: 8px 0 0; }
+.pit-table.compact { min-width: 0; }
+.pit-table.compact td, .pit-table.compact th { padding: 8px 10px; }
+.pit-table.compact td.num { text-align: center; }
+.pit-table.compact th:not(:first-child) { text-align: center; }
+.pit-table td.who a { color: var(--headline-color); text-decoration: none; }
+.pit-table td.who a:hover { color: var(--primary); text-decoration: underline; }
+.strip-value a { color: inherit; text-decoration: none; }
+
+/* trader page results log */
+.board.log li { grid-template-columns: 30px minmax(0, 1fr) auto; }
+.board.log .nm a { color: var(--headline-color); text-decoration: none; font-weight: 600; }
+.board.log .nm a:hover { text-decoration: underline; }
+.board.log .of { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--dim); }
+.board.log li.win .nm::after { content: " 🏆"; }
+
+.roast-list { list-style: none; padding: 0; margin: 0; }
+.roast-list li { background: var(--card-bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: 10px 14px; margin: 8px 0; }
+.roast-list p { margin: 4px 0 0; font-size: 15px; }
+.roast-date { font-family: var(--font-mono); font-size: 12px; color: var(--dim); text-decoration: none; }
+.roast-date:hover { color: var(--primary); }
+
+/* Sunday Awards (in editions) */
+.awards { margin: 22px 0; }
+.award-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+@media (max-width: 560px) { .award-grid { grid-template-columns: 1fr; } }
+.award {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px 14px;
+}
+.award-name { font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--amber-text); }
+.award-who { font-family: var(--font-display); font-weight: 800; font-size: 19px; color: var(--headline-color); margin: 2px 0; }
+.award-who a { color: inherit; text-decoration: none; }
+.award p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.dot.awards { background: var(--amber); }

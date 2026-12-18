@@ -6,14 +6,18 @@ entry to the top of editions.json:
 
     python3 scripts/build.py
 
-It does four things, and nothing else:
-  1. index.html   <- exact copy of the newest edition's file
-  2. archive.html <- regenerated from editions.json (newest first, by month)
-  3. feed.xml     <- regenerated from editions.json (newest first)
-  4. previous edition: its disabled forward arrow becomes a live link to today
+It does these things, and nothing else:
+  1. previous edition: its disabled forward arrow becomes a live link to today
+  2. link previews: og/YYYY-MM-DD.png for the newest edition (and any missing),
+     plus Open Graph tags in every edition's <head>
+  3. v2 editions: trader names link to their card, copy button, Season nav link
+  4. index.html   <- exact copy of the newest edition's file
+  5. archive.html, feed.xml, season.html and trader-<name>.html, all
+     regenerated from editions.json
 
 It also fails loudly if any edition HTML contains an em dash, or if the newest
-edition uses the v2 layout (<main class="pit2">) and runs over WORD_CAP words.
+edition uses the v2 layout (<main class="pit2">) and runs over WORD_CAP words
+(SUNDAY_CAP on a Sunday, which carries the weekly awards).
 """
 import html
 import json
@@ -25,9 +29,12 @@ from email.utils import format_datetime
 from pathlib import Path
 from zoneinfo import ZoneInfo
 
+import pit_extras
+
 ROOT = Path(__file__).resolve().parent.parent
 CENTRAL = ZoneInfo("America/Chicago")
 WORD_CAP = 850
+SUNDAY_CAP = 950
 FONTS = ("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800"
          "&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600"
          "&family=Kaushan+Script&display=swap")
@@ -120,6 +127,7 @@ def build_archive(data: dict) -> str:
   <a href="index.html">← Latest Edition</a>
   <span class="nav-right">
     <span class="nav-archive-label">📁 Archive</span>
+    <a href="season.html" class="nav-archive">📊 Season</a>
     <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
   </span>
 </nav>
@@ -228,9 +236,10 @@ def check_length(data: dict) -> str | None:
     if 'class="pit2"' not in text:
         return None
     n = visible_words(text)
-    if n > WORD_CAP:
-        sys.exit(f"ERROR: {newest['filename']} is {n} words; the cap is {WORD_CAP}. Cut roasts and storylines.")
-    return f"length: {n} words (cap {WORD_CAP}), about {max(1, round(n / 250))} min read"
+    cap = SUNDAY_CAP if date.fromisoformat(newest["date"]).weekday() == 6 else WORD_CAP
+    if n > cap:
+        sys.exit(f"ERROR: {newest['filename']} is {n} words; the cap is {cap}. Cut roasts and storylines.")
+    return f"length: {n} words (cap {cap}), about {max(1, round(n / 250))} min read"
 
 
 def main() -> None:
@@ -246,13 +255,32 @@ def main() -> None:
     length_msg = check_length(data)
 
     msg = patch_previous(data)
+
+    og_msg = pit_extras.build_og_images(data)
+    traders = set(pit_extras.trader_names(data))
+    for ed in eds:
+        path = ROOT / ed["filename"]
+        text = path.read_text(encoding="utf-8")
+        new = pit_extras.inject_og(text, ed, data["site_url"], pit_extras.og_image_for(ed))
+        new = pit_extras.patch_v2(new, traders)
+        if new != text:
+            path.write_text(new, encoding="utf-8")
+
     shutil.copyfile(ROOT / eds[0]["filename"], ROOT / "index.html")
     (ROOT / "archive.html").write_text(build_archive(data), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_feed(data), encoding="utf-8")
+    (ROOT / "season.html").write_text(pit_extras.build_season(data, FONTS, THEME_SCRIPT), encoding="utf-8")
+    for old in ROOT.glob("trader-*.html"):
+        old.unlink()
+    for name in sorted(traders):
+        (ROOT / pit_extras.trader_href(name)).write_text(
+            pit_extras.build_trader(name, data, FONTS, THEME_SCRIPT), encoding="utf-8")
 
     print(f"index.html   <- {eds[0]['filename']} (No. {eds[0]['edition']})")
     print(f"archive.html <- {len(eds)} edition(s)")
     print(f"feed.xml     <- {len(eds)} item(s)")
+    print(f"season.html  <- {len(pit_extras.all_results(data))} comps; {len(traders)} trader cards")
+    print(og_msg)
     if msg:
         print(msg)
     if length_msg:

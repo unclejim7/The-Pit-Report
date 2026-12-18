@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShaBoomBoom · The Pit Report</title>
+  <meta name="description" content="ShaBoomBoom&#x27;s Pit Report trader card: record, best and worst comps, and every roast.">
+  <meta name="theme-color" content="#f2f3f7">
+  <!-- og:start -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The Pit Report">
+  <meta property="og:title" content="ShaBoomBoom · The Pit Report">
+  <meta property="og:description" content="ShaBoomBoom&#x27;s Pit Report trader card: record, best and worst comps, and every roast.">
+  <meta property="og:url" content="https://unclejim7.github.io/The-Pit-Report/trader-shaboomboom.html">
+  <meta property="og:image" content="https://unclejim7.github.io/The-Pit-Report/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="ShaBoomBoom · The Pit Report">
+  <meta name="twitter:description" content="ShaBoomBoom&#x27;s Pit Report trader card: record, best and worst comps, and every roast.">
+  <meta name="twitter:image" content="https://unclejim7.github.io/The-Pit-Report/og/default.png">
+  <!-- og:end -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="The Pit Report RSS Feed" href="feed.xml">
+</head>
+<body>
+
+<nav class="edition-nav">
+  <a href="season.html">← Season</a>
+  <span class="nav-right">
+    <a href="archive.html" class="nav-archive">📁 Archive</a>
+    <a href="season.html" class="nav-archive">📊 Season</a>
+    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
+  </span>
+</nav>
+
+<header class="mast2">
+  <h1 class="masthead-title">The Pit Report</h1>
+  <div class="mast2-meta"><span>Trader card</span><span>ShaBoomBoom</span><span>Season 1</span></div>
+  <hr class="masthead-rule">
+</header>
+
+<main class="pit2">
+
+  <section class="top-story">
+    <div class="lead-kicker">Trader card</div>
+    <h2 class="lead-headline">ShaBoomBoom</h2>
+    <p class="dek">1 comps recapped · net <span class="chg-dn">−$10,000</span> across them.</p>
+    <div class="strip"><div class="strip-item"><div class="strip-label">Titles here</div><div class="strip-value ">0</div><div class="strip-sub">none yet</div></div><div class="strip-item"><div class="strip-label">Best comp</div><div class="strip-value chg-dn">−$10,000</div><div class="strip-sub">Crypto Daily, Wed Nov 25</div></div><div class="strip-item"><div class="strip-label">Worst comp</div><div class="strip-value chg-dn">−$10,000</div><div class="strip-sub">Crypto Daily, Wed Nov 25</div></div></div>
+    
+  </section>
+
+  <section class="comp crypto" id="log">
+    <div class="comp-top"><h2>Results</h2><div class="comp-sub">Newest first · tap a comp for that edition</div></div>
+    <div class="comp-body"><ol class="board log"><li class=""><span class="rk">6</span><span class="nm"><a href="2026-11-26.html">Crypto Daily, Wed Nov 25</a><span class="of"> of 6</span></span><span class="pl chg-dn">−$10,000</span></li></ol></div>
+  </section>
+
+  <section id="roasts">
+    <h3 class="section-head">Roast History</h3>
+    <ol class="roast-list"><li><a class="roast-date" href="2026-11-26.html">Crypto Daily, Wed Nov 25</a><p>Zero at lunch, zero at midnight. Most consistent trader in the crew. A flatline is technically a trend.</p></li></ol>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>The Pit Report · Season 1</p>
+  <p>A Bone Daddy crew column. All money simulated. Not affiliated with PitViper. Roasts are friendly fire.</p>
+  <p><a href="index.html">Latest Edition</a> · <a href="archive.html">📁 Archive</a> · <a href="season.html">📊 Season</a> · <a href="feed.xml">RSS Feed</a></p>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('modeToggle');
+    function apply(dark) {
+      document.body.classList.toggle('dark-mode', dark);
+      btn.textContent = dark ? '☀️' : '🌙';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('pit-theme'); } catch (e) {}
+    apply(saved === 'dark');
+    btn.addEventListener('click', function () {
+      var dark = !document.body.classList.contains('dark-mode');
+      apply(dark);
+      try { localStorage.setItem('pit-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>

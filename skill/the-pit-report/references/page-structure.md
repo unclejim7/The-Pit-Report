@@ -99,6 +99,22 @@ Everything below lives in `<main class="pit2">`.
 </section>
 ```
 
+### Sunday Awards (Sundays only, right after the top story)
+
+```html
+<section class="awards" id="awards">
+  <h3 class="section-head">Sunday Awards</h3>
+  <div class="award-grid">
+    <div class="award"><div class="award-name">MVP</div><div class="award-who">[Trader]</div><p>[≤25 words]</p></div>
+    <div class="award"><div class="award-name">Bust of the Week</div><div class="award-who">[Trader]</div><p>[≤25 words]</p></div>
+    <div class="award"><div class="award-name">Jab of the Week</div><div class="award-who">[Trader]</div><p>"[jab]" [≤25 words]</p></div>
+    <div class="award"><div class="award-name">Biggest Choke</div><div class="award-who">[Trader]</div><p>[≤25 words]</p></div>
+  </div>
+</section>
+```
+
+Jump bar chip, first: `<a href="#awards"><span class="dot awards"></span>Awards</a>`.
+
 ### Comp section (one per competition)
 
 Classes and ids: `comp crypto` / `#crypto-daily`, `comp night` / `#late-night`,
@@ -187,6 +203,16 @@ Skip any phase that has nothing in it.
 
 <div class="sign-off">That's the Pit Report. Trade responsibly. Jab irresponsibly.</div>
 ```
+
+## Added by build.py (don't write these yourself)
+
+- Open Graph / Twitter preview tags between `<!-- og:start -->` and `<!-- og:end -->` in `<head>`
+- `<a class="nm" href="trader-<name>.html">` links around trader names in `.board` rows
+- The "Copy for the group chat" button in `.tldr` and `<script src="pit.js" defer>`
+- The `📊 Season` link in the nav
+
+Copying yesterday's file already brings these along. That's fine: build.py
+re-checks them every run.
 
 ## Footer and theme script
 
