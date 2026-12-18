@@ -14,8 +14,14 @@ PitViper sim trading competitions. All money is simulated.
 | `archive.html` | Searchable list of every edition |
 | `editions.json` | Edition index: number, date, headline, teaser, stats |
 | `feed.xml` | RSS feed |
+| `season.html` | Season standings: titles, crew profit, records, awards, Booth scorecard |
+| `trader-<name>.html` | One card per trader: record, best and worst comp, results, roasts |
+| `og/` | Link-preview images (one per edition, plus `default.png`) |
 | `style.css` | Shared styles, matched to the PitViper app's colors and fonts |
-| `scripts/build.py` | Regenerates index, archive, feed and the previous edition's forward link |
+| `pit.js` | "Copy for the group chat" button |
+| `scripts/build.py` | Regenerates everything generated (index, archive, feed, season, trader cards, previews) |
+| `scripts/pit_extras.py` | Season page, trader cards, preview images and tags |
+| `assets/fonts/` | Open-license fonts used to draw the preview images |
 | `skill/the-pit-report/` | The "run tpr" production skill |
 
 ## Daily run

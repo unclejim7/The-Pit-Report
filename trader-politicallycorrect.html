@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PoliticallyCorrect · The Pit Report</title>
+  <meta name="description" content="PoliticallyCorrect&#x27;s Pit Report trader card: record, best and worst comps, and every roast.">
+  <meta name="theme-color" content="#f2f3f7">
+  <!-- og:start -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="The Pit Report">
+  <meta property="og:title" content="PoliticallyCorrect · The Pit Report">
+  <meta property="og:description" content="PoliticallyCorrect&#x27;s Pit Report trader card: record, best and worst comps, and every roast.">
+  <meta property="og:url" content="https://unclejim7.github.io/The-Pit-Report/trader-politicallycorrect.html">
+  <meta property="og:image" content="https://unclejim7.github.io/The-Pit-Report/og/default.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="PoliticallyCorrect · The Pit Report">
+  <meta name="twitter:description" content="PoliticallyCorrect&#x27;s Pit Report trader card: record, best and worst comps, and every roast.">
+  <meta name="twitter:image" content="https://unclejim7.github.io/The-Pit-Report/og/default.png">
+  <!-- og:end -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&family=Kaushan+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="The Pit Report RSS Feed" href="feed.xml">
+</head>
+<body>
+
+<nav class="edition-nav">
+  <a href="season.html">← Season</a>
+  <span class="nav-right">
+    <a href="archive.html" class="nav-archive">📁 Archive</a>
+    <a href="season.html" class="nav-archive">📊 Season</a>
+    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
+  </span>
+</nav>
+
+<header class="mast2">
+  <h1 class="masthead-title">The Pit Report</h1>
+  <div class="mast2-meta"><span>Trader card</span><span>PoliticallyCorrect</span><span>Season 1</span></div>
+  <hr class="masthead-rule">
+</header>
+
+<main class="pit2">
+
+  <section class="top-story">
+    <div class="lead-kicker">Trader card</div>
+    <h2 class="lead-headline">PoliticallyCorrect</h2>
+    <p class="dek">0 comps recapped · net <span class="">$0</span> across them.</p>
+    <div class="strip"><div class="strip-item"><div class="strip-label">Crew comp profit</div><div class="strip-value chg-up">+$2,188</div><div class="strip-sub">0W in 5 as of No. 22</div></div><div class="strip-item"><div class="strip-label">Titles here</div><div class="strip-value ">0</div><div class="strip-sub">none yet</div></div></div>
+    <div class="tcard-spark-big"><svg class="spark big" viewBox="0 0 640 90" width="640" height="90" role="img" aria-label="Crew comp profit over time, now +$2,188"><line class="spark-zero" x1="0" y1="87.0" x2="640" y2="87.0"/><polyline class="spark-line" points="0.0,3.0 29.1,3.0 58.2,3.0 87.3,3.0 116.4,3.0 145.5,3.0 174.5,3.0 203.6,3.0 232.7,3.0 261.8,3.0 290.9,3.0 320.0,3.0 349.1,3.0 378.2,3.0 407.3,3.0 436.4,3.0 465.5,3.0 494.5,3.0 523.6,3.0 552.7,3.0 581.8,3.0 610.9,3.0 640.0,3.0"/><circle class="spark-end up" cx="640.0" cy="3.0" r="3"/></svg><p class="fine">Crew comp profit, No. 1 to No. 23.</p></div>
+  </section>
+
+  <section class="comp crypto" id="log">
+    <div class="comp-top"><h2>Results</h2><div class="comp-sub">Newest first · tap a comp for that edition</div></div>
+    <div class="comp-body"><ol class="board log"></ol></div>
+  </section>
+
+  <section id="roasts">
+    <h3 class="section-head">Roast History</h3>
+    <ol class="roast-list"><li><p>Somehow unroasted. Give it time.</p></li></ol>
+  </section>
+
+</main>
+
+<footer class="page-footer">
+  <p>The Pit Report · Season 1</p>
+  <p>A Bone Daddy crew column. All money simulated. Not affiliated with PitViper. Roasts are friendly fire.</p>
+  <p><a href="index.html">Latest Edition</a> · <a href="archive.html">📁 Archive</a> · <a href="season.html">📊 Season</a> · <a href="feed.xml">RSS Feed</a></p>
+</footer>
+
+<script>
+  (function () {
+    var btn = document.getElementById('modeToggle');
+    function apply(dark) {
+      document.body.classList.toggle('dark-mode', dark);
+      btn.textContent = dark ? '☀️' : '🌙';
+    }
+    var saved = null;
+    try { saved = localStorage.getItem('pit-theme'); } catch (e) {}
+    apply(saved === 'dark');
+    btn.addEventListener('click', function () {
+      var dark = !document.body.classList.contains('dark-mode');
+      apply(dark);
+      try { localStorage.setItem('pit-theme', dark ? 'dark' : 'light'); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
