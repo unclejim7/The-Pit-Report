@@ -14,13 +14,15 @@ PitViper sim trading competitions. All money is simulated.
 | `archive.html` | Searchable list of every edition |
 | `editions.json` | Edition index: number, date, headline, teaser, stats |
 | `feed.xml` | RSS feed |
-| `season.html` | Season standings: titles, crew profit, records, awards, Booth scorecard |
-| `trader-<name>.html` | One card per trader: record, best and worst comp, results, roasts |
+| `season.html` | Season standings: Power Rankings, rivalries, titles, crew profit, records, awards, Booth scorecard |
+| `trader-<name>.html` | One card per trader: badges, power rank, head to head, record, results, roasts |
+| `wrapped.html` | Pit Wrapped: year-in-review story cards per trader, saved as images (tab goes live Dec 31) |
 | `og/` | Link-preview images (one per edition, plus `default.png`) |
 | `style.css` | Shared styles, matched to the PitViper app's colors and fonts |
-| `pit.js` | "Copy for the group chat" button |
+| `pit.js` | "Copy for the group chat" button, Next up countdown, Wrapped card saving |
 | `scripts/build.py` | Regenerates everything generated (index, archive, feed, season, trader cards, previews) |
-| `scripts/pit_extras.py` | Season page, trader cards, preview images and tags |
+| `scripts/pit_extras.py` | Season page, trader cards, preview images and tags, nav ribbon |
+| `scripts/pit_more.py` | Power Rankings, rivalries, badges, Next up countdown, Pit Wrapped |
 | `assets/fonts/` | Open-license fonts used to draw the preview images |
 | `skill/the-pit-report/` | The "run tpr" production skill |
 

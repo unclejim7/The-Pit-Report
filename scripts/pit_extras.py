@@ -298,7 +298,8 @@ def build_season(data: dict, fonts: str, theme_script: str) -> str:
         rec = crew_rec.get(n, {})
         won, ent = rec.get("won"), rec.get("entered")
         pct = f"{won / ent:.0%}" if won is not None and ent else "n/a"
-        rec_line = f"{won}W in {ent} · {pct}" if won is not None and ent is not None else "record n/a"
+        rec_line = (f"{won}W in {ent} · {pct}" if won is not None and ent is not None
+                    else f"{won} crew wins" if won is not None else "record n/a")
         pts = [p for _, _, p in hist.get(n, [])]
         cards.append(
             f'<a class="tcard" href="{trader_href(n)}">'
@@ -364,6 +365,8 @@ def build_season(data: dict, fonts: str, theme_script: str) -> str:
 
     n_comps = len(results)
     first = min(ed["date"] for ed in eds)
+    import pit_more
+    more_sections = pit_more.season_sections(data)
     body = f"""
   <section class="top-story">
     <div class="lead-kicker">Season 1 · since {nice_date(first)}</div>
@@ -372,6 +375,7 @@ def build_season(data: dict, fonts: str, theme_script: str) -> str:
     <div class="strip">{''.join(records)}</div>
   </section>
 
+{more_sections}
   <section class="comp crew" id="crew-record">
     <div class="comp-top"><h2>Crew Comp Profit</h2><div class="comp-sub">Bone Daddy all-time{f" · record as of No. {rec_ed}" if rec_ed else ""}</div></div>
     <div class="comp-body"><div class="tcards">{''.join(cards)}</div></div>
@@ -430,9 +434,13 @@ def build_trader(name: str, data: dict, fonts: str, theme_script: str) -> str:
     rec = crew_rec.get(name, {})
     tiles = []
     if name in profit_now:
-        tiles.append(("Crew comp profit", fmt_money(profit_now[name]), chg(profit_now[name]),
-                      (f'{rec.get("won")}W in {rec.get("entered")} as of No. {rec_ed}' if rec_ed != data["editions"][0]["edition"]
-                       else f'{rec.get("won")}W in {rec.get("entered")}') if rec.get("won") is not None else "crew record n/a"))
+        if rec.get("won") is None:
+            rec_txt = "crew record n/a"
+        else:
+            rec_txt = f'{rec["won"]}W in {rec["entered"]}' if rec.get("entered") is not None else f'{rec["won"]} crew wins'
+            if rec_ed != data["editions"][0]["edition"]:
+                rec_txt += f" as of No. {rec_ed}"
+        tiles.append(("Crew comp profit", fmt_money(profit_now[name]), chg(profit_now[name]), rec_txt))
     tiles.append(("Titles here", str(sum(titles.values())),
                   "", " · ".join(f"{TYPE_LABEL[t]} {titles[t]}" for t in TYPE_ORDER if t in titles) or "none yet"))
     if best:
@@ -465,15 +473,18 @@ def build_trader(name: str, data: dict, fonts: str, theme_script: str) -> str:
     roast_html = "\n".join(
         f'<li><a class="roast-date" href="{r["ed_file"]}">{e(r["comp"])}</a><p>{e(x["roast"])}</p></li>' for r, x in roasts)
 
+    import pit_more
+    head_extra, rivals_sec = pit_more.trader_sections(name, data)
     body = f"""
   <section class="top-story">
     <div class="lead-kicker">Trader card</div>
     <h2 class="lead-headline">{e(name)}</h2>
     <p class="dek">{len(mine)} comps recapped · net <span class="{chg(net)}">{fmt_money(net)}</span> across them.</p>
+    {head_extra}
     <div class="strip">{strip}</div>
     {spark}
   </section>
-
+{rivals_sec}
   <section class="comp crypto" id="log">
     <div class="comp-top"><h2>Results</h2><div class="comp-sub">Newest first · tap a comp for that edition</div></div>
     <div class="comp-body"><ol class="board log">{log}</ol>{log_more}</div>
@@ -525,6 +536,7 @@ def patch_v2(text: str, traders: set[str]) -> str:
 # ---------------------------------------------------------------- nav ribbon
 
 NAV_RE = re.compile(r'<nav class="edition-nav"[^>]*>.*?</nav>', re.S)
+SHOW_WRAPPED = False   # build.py turns this on once Pit Wrapped goes live
 TOGGLE = '<button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>'
 
 
@@ -545,8 +557,10 @@ def nav_html(here: str = "", prev: dict | None = None, cur: dict | None = None, 
         out.append("    " + arrow(nxt, "next", "›", "Next"))
         out.append("  </div>")
     out.append('  <div class="nav-tabs">')
-    for key, href, label in (("latest", "index.html", "Latest"), ("archive", "archive.html", "Archive"),
-                             ("season", "season.html", "Season")):
+    tabs = [("latest", "index.html", "Latest"), ("archive", "archive.html", "Archive"), ("season", "season.html", "Season")]
+    if SHOW_WRAPPED or here == "wrapped":
+        tabs.append(("wrapped", "wrapped.html", "Wrapped"))
+    for key, href, label in tabs:
         on = key == here or (key == "latest" and is_latest)
         attrs = ' is-here" aria-current="page' if on else ""
         out.append(f'    <a class="nav-tab{attrs}" href="{href}">{label}</a>')
