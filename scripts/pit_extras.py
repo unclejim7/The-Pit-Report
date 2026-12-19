@@ -218,6 +218,9 @@ def og_tags(title: str, desc: str, url: str, image: str) -> str:
         "  <!-- og:end -->")
 
 
+APP_HEAD = ""   # set by build.py (pit_booth.APP_HEAD) so generated pages get the home-screen tags
+
+
 def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: str,
          heading: str, meta: list[str], body: str, back: str = "index.html", back_label: str = "← Latest Edition",
          here: str = "") -> str:
@@ -230,6 +233,7 @@ def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: 
   <meta name="description" content="{e(desc)}">
   <meta name="theme-color" content="#f2f3f7">
   {og_tags(title, desc, url, image)}
+  {APP_HEAD}
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="{fonts}" rel="stylesheet">
@@ -253,7 +257,7 @@ def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: 
 <footer class="page-footer">
   <p>The Pit Report · Season 1</p>
   <p>A Bone Daddy crew column. All money simulated. Not affiliated with PitViper. Roasts are friendly fire.</p>
-  <p><a href="index.html">Latest Edition</a> · <a href="archive.html">📁 Archive</a> · <a href="season.html">📊 Season</a> · <a href="feed.xml">RSS Feed</a></p>
+  <p><a href="index.html">Latest Edition</a> · <a href="archive.html">Archive</a> · <a href="season.html">Season</a> · <a href="receipts.html">The Receipts</a> · <a href="jabs.html">Jab Hall of Fame</a> · <a href="feed.xml">RSS Feed</a></p>
 </footer>
 
 {theme_script}
@@ -460,7 +464,7 @@ def build_trader(name: str, data: dict, fonts: str, theme_script: str) -> str:
     def log_li(r, x):
         return (f'<li class="{"win" if x.get("rank") == 1 else ""}"><span class="rk">{x.get("rank") or "?"}</span>'
                 f'<span class="nm"><a href="{r["ed_file"]}">{e(r["comp"])}</a>'
-                f'<span class="of">{f" of {r["field"]}" if r.get("field") else ""}</span></span>'
+                f'<span class="of">{(" of " + str(r["field"])) if r.get("field") else ""}</span></span>'
                 f'<span class="pl {chg(x.get("pnl"))}">{fmt_money(x.get("pnl"))}</span></li>')
     newest_first = list(reversed(mine))
     log = "\n".join(log_li(r, x) for r, x in newest_first[:10])

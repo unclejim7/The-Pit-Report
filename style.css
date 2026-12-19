@@ -988,3 +988,51 @@ body.dark-mode .nextup { background: #0c1240; color: #e8eaf2; }
 .wcard .chg-dn { color: #ffd0cc; }
 .wcard.c3 .wc-big.chg-up, .wcard.c4 .wc-big.chg-dn { color: var(--ink); }
 .board.h2h li { grid-template-columns: minmax(0, 1fr) auto; }
+
+/* ================================================================
+   Milestone watch, Tale of the Tape, The Receipts, Jab Hall of Fame
+   ================================================================ */
+.watch { margin: 10px 0 0; padding: 10px 14px; border-radius: var(--r-md); border: 1px dashed var(--amber); background: #fff8e6; }
+body.dark-mode .watch { background: #241c08; }
+.watch-label { font-family: var(--font-mono); font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--amber-text); }
+.watch ul { margin: 4px 0 0; padding-left: 18px; display: grid; gap: 3px; font-size: 14.5px; line-height: 1.45; }
+.watch a { color: var(--headline-color); font-weight: 700; text-decoration: none; }
+.watch a:hover { text-decoration: underline; }
+
+.comp.tape { --c: #b3202c; --c-tint: #fdeceb; }
+body.dark-mode .comp.tape { --c: #ff7b7f; --c-tint: #2c1216; }
+.dot.tape { background: #b3202c; }
+.board.tape li { grid-template-columns: minmax(0, 1fr) auto; }
+.board.tape .roast { grid-column: 1 / -1; font-size: 13.5px; }
+.board.tape .pl { color: var(--headline-color); }
+.comp.tape .phase + .phase { margin-top: 14px; }
+
+.more-links { margin: 18px 0 0; }
+
+.receipts { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 6px; }
+.receipts li { display: grid; grid-template-columns: 26px minmax(0, 1fr) auto; gap: 8px; align-items: baseline;
+  padding: 8px 12px; border-radius: var(--r-md); background: var(--card-bg); border: 1px solid var(--border); font-size: 14.5px; }
+.rc-mark { font-weight: 800; text-align: center; }
+.receipts li.hit .rc-mark { color: var(--up); }
+.receipts li.miss .rc-mark { color: var(--dn); }
+.receipts li.miss .rc-call { color: var(--muted); }
+.rc-ed { font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); text-decoration: none; white-space: nowrap; }
+
+.jabs { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
+.jab { padding: 12px 14px; border-radius: var(--r-md); background: var(--card-bg); border: 1px solid var(--border); }
+.comp .jab { background: var(--bg); }
+.jab blockquote { margin: 0; font-family: var(--font-display); font-weight: 700; font-size: 19px; line-height: 1.25; color: var(--headline-color); }
+.jab-who { margin-top: 6px; font-weight: 600; font-size: 14px; }
+.jab-who a { color: var(--headline-color); text-decoration: none; }
+.jab-arrow { color: var(--dim); margin: 0 2px; }
+.jab-meta { font-family: var(--font-mono); font-size: 11.5px; color: var(--dim); margin-top: 2px; }
+.jab-meta a { color: inherit; }
+.jab-out { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.jab-verdict { font-size: 10.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: var(--r-pill); margin-right: 4px; }
+.jab-verdict.dn { background: var(--dn-tint); color: var(--dn); }
+.jab-verdict.up { background: var(--up-tint); color: var(--up); }
+.board.reused li { grid-template-columns: minmax(0, 1fr) auto; }
+.board.reused .nm { font-weight: 600; }
+.board.norank li { grid-template-columns: minmax(0, 1fr) auto; }
+.board.norank .roast { grid-column: 1 / -1; }
+.nw { white-space: nowrap; }

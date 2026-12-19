@@ -47,13 +47,27 @@
             "name": "College Football Saturday, Dec 19",
             "id": "f4e53741-a0e4-4b76-82d8-4c6d12e263c0",
             "status": "upcoming",
-            "starts": "2026-12-19T11:00:00-06:00"
+            "starts": "2026-12-19T11:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
           },
           {
             "name": "NFL Saturday, Dec 19",
             "id": "7652508b-b02c-47dd-b529-469e4cfd3235",
             "status": "upcoming",
-            "starts": "2026-12-19T16:00:00-06:00"
+            "starts": "2026-12-19T16:00:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er",
+              "XgonGivIt2ya"
+            ]
           },
           {
             "name": "Crypto Daily, Sun Dec 20",
@@ -172,7 +186,16 @@
           "day_calls": 3,
           "season_hits": 47,
           "season_calls": 88
-        }
+        },
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "CrucialTaunt",
+            "text": "You gonna trade, or just watch?",
+            "comp": "Crypto Daily, Fri Dec 18",
+            "time": "12:40 PM"
+          }
+        ]
       }
     },
     {
@@ -385,7 +408,16 @@
           "season_calls": 85,
           "day_hits": 1,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "I see you got your move. Broken clock is right twice a day.",
+            "comp": "Crypto Daily, Thu Dec 17",
+            "time": "4:11 PM"
+          }
+        ]
       }
     },
     {
@@ -555,7 +587,16 @@
           "season_calls": 81,
           "day_hits": 3,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "you like that",
+            "comp": "Crypto Daily, Wed Dec 16",
+            "time": "6:30 PM"
+          }
+        ]
       }
     },
     {
@@ -742,7 +783,53 @@
           "season_calls": 76,
           "day_hits": 4,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Check the board tomorrow.",
+            "comp": "Crypto Daily, Tue Dec 15",
+            "time": "10:14 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Tuesday crew comp for W4. He finished last at −$9,860",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "XgonGivIt2ya finishes the crew comp red. −$422",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes Late Night green, \"because even he can't torch two stacks in a row.\" +$1,069,",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors does not trade, comp No. 27. $0",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "PindaV69er is still #2 in the world",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -971,7 +1058,53 @@
           "season_calls": 71,
           "day_hits": 4,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Shake it off. Plenty of windows left.",
+            "comp": "Late Night Crypto, Mon Dec 14"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Monday crew comp for W3 and crew win No. 21. +$2,654 at 11:59 PM",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes NFL Monday red anyway. −$3,000",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies finishes NFL Monday ahead of Uncle_Jim. He won it",
+            "about": [
+              "SlowPonies",
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors does not trade, for comps No. 25 and No. 26. $0 and $0",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night for W9. −$9,876",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -1195,7 +1328,54 @@
           "season_calls": 66,
           "day_hits": 2,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "Is that all you've got?",
+            "comp": "Crypto Daily, Sun Dec 13",
+            "time": "12:25 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "SlowPonies wins NFL Sunday. He finished second, $711 behind XgonGivIt2ya",
+            "about": [
+              "SlowPonies",
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim finishes NFL Sunday green, \"due exactly one non-catastrophic football day.\" −$7,000",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors does not trade, for comps No. 23 and No. 24. $0 and $0",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "PindaV69er finishes red in at least one of his two comps. $0 and $0, while he made ten grand elsewhere",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night for W8. +$223",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -1438,7 +1618,46 @@
           "season_calls": 61,
           "day_hits": 4,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "you like that",
+            "comp": "Crypto Daily, Sat Dec 12",
+            "time": "10:51 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Saturday crew comp and finishes green. +$4,074",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "somebody in the College Football Saturday field finishes below −$5,000, with our money on the rookie. Somebody did: Uncle_Jim, at −$10,000. The rookie finished at $0",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors does not trade, for comps No. 21 and No. 22. $0 and $0",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night for W7. +$562",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -1725,7 +1944,53 @@
           "season_calls": 57,
           "day_hits": 4,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Check the board tomorrow.",
+            "comp": "Crypto Daily, Fri Dec 11",
+            "time": "8:21 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Thursday crew comp for W2 and finishes above +$1,000 without first going below −$5,000. +$11,687, race chart never below $0",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies wins NFL Thursday for back-to-back Thursday titles. +$5,341",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "StankGravy trades and finishes green. $0",
+            "about": [
+              "StankGravy"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors does not trade, for comps No. 19 and No. 20. $0 and $0",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night for W5. +$323",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -1889,7 +2154,38 @@
           "season_calls": 52,
           "day_hits": 1,
           "day_calls": 3
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "You were saying?",
+            "comp": "Crypto Daily, Wed Dec 9"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "SlowPonies wins the Wednesday crew comp for W2. He finished second at +$655",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "nagurski enters and finishes top two. He did not enter",
+            "about": [
+              "nagurski"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night for W4 and title No. 10. +$2,648",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -2058,7 +2354,47 @@
           "season_calls": 49,
           "day_hits": 1,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "I am in the arena!",
+            "comp": "Crypto Daily, Tue Dec 8",
+            "time": "8:47 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Tuesday crew comp for W2 and seventeen crew wins. He finished fourth of four at −$9,860",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies enters before noon and finishes green. Entered at 2:44 AM, won at +$2,654.65",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Xgon wins Late Night with a profit. $0, second",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors doesn't trade and finishes ahead of Uncle_Jim in Late Night. He didn't trade, and finished last",
+            "about": [
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -2267,7 +2603,45 @@
           "season_calls": 45,
           "day_hits": 2,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "I can fill that $141 gap in my sleep.",
+            "comp": "Crypto Daily, Mon Dec 7"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "SlowPonies enters the Monday crew comp after dark and beats Uncle_Jim. He entered at 8:41 AM and lost by $1,141.35",
+            "about": [
+              "SlowPonies",
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "nobody goes to zero in the crew comp. Nobody did",
+            "about": [],
+            "result": "hit"
+          },
+          {
+            "call": "Xgon wins NFL Monday. $0, second place, lost to a $144 profit",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors does not trade in Late Night and still beats somebody. Didn't trade, beat Xgon by $3,302",
+            "about": [
+              "MmmmFlavorfulFlavors",
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -2467,7 +2841,45 @@
           "season_calls": 41,
           "day_hits": 1,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "you like that",
+            "comp": "Crypto Daily, Sun Dec 6"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Sunday crew comp for W3. Lost by a penny",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies wins NFL Sunday for a third straight public sports title. Dead last",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "StankGravy finishes NFL Sunday in the green. $0, second place",
+            "about": [
+              "StankGravy"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim does NOT finish last in Late Night. He WON it",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -2667,7 +3079,47 @@
           "season_calls": 37,
           "day_hits": 2,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "+$2,047 says hi.",
+            "comp": "Crypto Daily, Sat Dec 5",
+            "time": "11:45 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Mmmm doesn't trade in CFB Saturday and finishes no better than second. $0, third",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Xgon's pre-game ticket finishes green and he wins CFB. −$1,980, dead last",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim wins the Saturday crew comp \"because nobody else has entered it.\" He won it, but only after SlowPonies entered and dragged him through 29 lead changes",
+            "about": [
+              "SlowPonies",
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Late Night goes back to Uncle_Jim. −$10,000",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -2843,7 +3295,46 @@
           "season_calls": 33,
           "day_hits": 2,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "Talk to me at the close.",
+            "comp": "Crypto Daily, Fri Dec 4",
+            "time": "4:04 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim holds on and wins the Friday crew comp. +$876.16",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies' $6,000 ticket loses and he finishes last, snapping the green streak. −$10,000, last on the board",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim makes it SEVEN in Late Night. −$9,999",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Xgon doesn't enter the crew comp and ends with a $0 Late Night. He entered, went to zero, and lost $850 in Late Night",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -3067,7 +3558,54 @@
           "season_calls": 29,
           "day_hits": 3,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "We miss you on the board.",
+            "comp": "Crypto Daily, Thu Dec 3"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim six-peats Late Night. +$7,186",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors finishes second at exactly $0. He was at $0, but third, on a tiebreak to Xgon",
+            "about": [
+              "MmmmFlavorfulFlavors",
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies wins the Thursday crew comp and ends the accountant's streak at one. +$8,083.17",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "StankGravy trades NFL Thursday and finishes ahead of Uncle_Jim. He did not trade",
+            "about": [
+              "StankGravy",
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Xgon finishes green in at least one comp. Green in two",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -3238,7 +3776,52 @@
           "season_calls": 24,
           "day_hits": 2,
           "day_calls": 5
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Fair. I earned that.",
+            "comp": "Late Night Crypto, Wed Dec 2"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim five-peats Late Night Crypto. +$516",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Xgon finishes last in it again. −$5,000, third of three",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Xgon enters the Wed crew comp late and makes it W2. He entered late, all right, and finished last at −$9,820",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies goes red. +$1,870",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim stays winless in the crew comp the day after a Late Night title. He WON it",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -3415,7 +3998,46 @@
           "season_calls": 19,
           "day_hits": 4,
           "day_calls": 4
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Wave when I go by.",
+            "comp": "Crypto Daily, Tue Dec 1",
+            "time": "11:41 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins Late Night Crypto for the fourth straight night. +$2,984",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim does NOT win the Crypto Daily. Second, by $3,110.35",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies enters the crew comp and finishes green. +$6,849",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "XgonGivIt2ya takes it back. +$13,357.35",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -3644,7 +4266,39 @@
           "season_calls": 15,
           "day_hits": 0,
           "day_calls": 3
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Look over your shoulder.",
+            "comp": "Crypto Daily, Mon Nov 30",
+            "time": "5:03 PM"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins NFL Monday",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "XgonGivIt2ya enters late, closes all cash, and makes it W5",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies enters Late Night Crypto and goes to $0.00",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -3901,7 +4555,38 @@
           "season_calls": 12,
           "day_hits": 2,
           "day_calls": 3
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "you like that",
+            "comp": "NFL Sunday, Nov 29"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "XgonGivIt2ya goes all cash again and makes it W4",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes the Crypto Daily green for the first time since Wednesday",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "StankGravy shows up",
+            "about": [
+              "StankGravy"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -4002,7 +4687,38 @@
           "season_calls": 9,
           "day_hits": 1,
           "day_calls": 3
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Catch me if you can.",
+            "comp": "Crypto Daily, Sat Nov 28"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "XgonGivIt2ya makes it W3",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim claws into the green and finishes second",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies touches something and it goes to zero",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -4109,7 +4825,31 @@
           "season_calls": 6,
           "day_hits": 0,
           "day_calls": 2
-        }
+        },
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "XgonGivIt2ya",
+            "text": "Look over your shoulder.",
+            "comp": "Crypto Daily, Fri Nov 27"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins with at least $1,000 in cash at the bell",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "XgonGivIt2ya goes all-in and keeps only the 97 cents",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          }
+        ]
       }
     },
     {
@@ -4216,7 +4956,32 @@
           "season_calls": 4,
           "day_hits": 1,
           "day_calls": 2
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "XgonGivIt2ya you like that",
+            "comp": "Crypto Daily, Thu Nov 26"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim makes it W6 unless StankGravy late-enters",
+            "about": [
+              "Uncle_Jim",
+              "StankGravy"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "XgonGivIt2ya chirps again regardless of the scoreboard",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -4327,7 +5092,32 @@
         "booth": {
           "season_hits": 1,
           "season_calls": 2
-        }
+        },
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Look over your shoulder.",
+            "comp": "Crypto Daily, Wed Nov 25"
+          }
+        ],
+        "calls_graded": [
+          {
+            "call": "StankGravy ends Uncle_Jim's streak",
+            "about": [
+              "StankGravy",
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "SlowPonies goes all-in on something dumb before dinner",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          }
+        ]
       }
     },
     {
@@ -4382,6 +5172,14 @@
             "entered": 10,
             "won": 0,
             "profit": -8919.62
+          }
+        ],
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "I'm coming for you",
+            "comp": "Crypto Daily, Tue Nov 24"
           }
         ]
       }

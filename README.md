@@ -17,12 +17,16 @@ PitViper sim trading competitions. All money is simulated.
 | `season.html` | Season standings: Power Rankings, rivalries, titles, crew profit, records, awards, Booth scorecard |
 | `trader-<name>.html` | One card per trader: badges, power rank, head to head, record, results, roasts |
 | `wrapped.html` | Pit Wrapped: year-in-review story cards per trader, saved as images (tab goes live Dec 31) |
+| `receipts.html` | The Receipts: every graded call, the Booth's record by trader |
+| `jabs.html` | Jab Hall of Fame: every Jab of the Day, scored against the result |
+| `manifest.webmanifest`, `assets/icon-*.png` | Add to Home Screen app icon and settings |
 | `og/` | Link-preview images (one per edition, plus `default.png`) |
 | `style.css` | Shared styles, matched to the PitViper app's colors and fonts |
 | `pit.js` | "Copy for the group chat" button, Next up countdown, Wrapped card saving |
 | `scripts/build.py` | Regenerates everything generated (index, archive, feed, season, trader cards, previews) |
 | `scripts/pit_extras.py` | Season page, trader cards, preview images and tags, nav ribbon |
 | `scripts/pit_more.py` | Power Rankings, rivalries, badges, Next up countdown, Pit Wrapped |
+| `scripts/pit_booth.py` | Milestone watch, Tale of the Tape, The Receipts, Jab Hall of Fame, app icons |
 | `assets/fonts/` | Open-license fonts used to draw the preview images |
 | `skill/the-pit-report/` | The "run tpr" production skill |
 
