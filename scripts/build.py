@@ -10,9 +10,10 @@ It does these things, and nothing else:
   1. previous edition: its disabled forward arrow becomes a live link to today
   2. link previews: og/YYYY-MM-DD.png for the newest edition (and any missing),
      plus Open Graph tags in every edition's <head>
-  3. v2 editions: trader names link to their card, copy button, Season nav link
+  3. v2 editions: trader names link to their card (with badges), copy button,
+     Sunday Power Rankings block, next-up countdown, and the nav ribbon
   4. index.html   <- exact copy of the newest edition's file
-  5. archive.html, feed.xml, season.html and trader-<name>.html, all
+  5. archive.html, feed.xml, season.html, wrapped.html and trader-<name>.html, all
      regenerated from editions.json
 
 It also fails loudly if any edition HTML contains an em dash, or if the newest
@@ -30,6 +31,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 import pit_extras
+import pit_more
 
 ROOT = Path(__file__).resolve().parent.parent
 CENTRAL = ZoneInfo("America/Chicago")
@@ -199,6 +201,8 @@ def check_no_em_dashes(data: dict) -> None:
 
 def visible_words(text: str) -> int:
     text = re.sub(r"<head>.*?</head>", " ", text, flags=re.S)
+    text = re.sub(r"<!-- auto:([\w-]+):start -->.*?<!-- auto:\1:end -->", " ", text, flags=re.S)
+    text = pit_more.BDG_RE.sub("", text)
     text = re.sub(r"<script.*?</script>", " ", text, flags=re.S)
     text = re.sub(r'<div class="ticker-wrap".*?</div>\s*</div>', " ", text, flags=re.S)
     text = re.sub(r"<[^>]+>", " ", text)
@@ -229,6 +233,7 @@ def main() -> None:
     check_no_em_dashes(data)
     length_msg = check_length(data)
 
+    pit_extras.SHOW_WRAPPED = pit_more.wrapped_live(data)
     og_msg = pit_extras.build_og_images(data)
     traders = set(pit_extras.trader_names(data))
     navs = pit_extras.edition_navs(data)
@@ -237,6 +242,10 @@ def main() -> None:
         text = path.read_text(encoding="utf-8")
         new = pit_extras.inject_og(text, ed, data["site_url"], pit_extras.og_image_for(ed))
         new = pit_extras.patch_v2(new, traders)
+        if 'class="pit2"' in new:
+            new = pit_more.patch_badges(new, pit_more.badges(data, ed["date"]))
+            new = pit_more.patch_power(new, data, ed)
+            new = pit_more.patch_nextup(new, ed)
         new = pit_extras.set_nav(new, navs[ed["filename"]])
         if new != text:
             path.write_text(new, encoding="utf-8")
@@ -245,6 +254,7 @@ def main() -> None:
     (ROOT / "archive.html").write_text(build_archive(data), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_feed(data), encoding="utf-8")
     (ROOT / "season.html").write_text(pit_extras.build_season(data, FONTS, THEME_SCRIPT), encoding="utf-8")
+    (ROOT / "wrapped.html").write_text(pit_more.build_wrapped(data, FONTS, THEME_SCRIPT), encoding="utf-8")
     for old in ROOT.glob("trader-*.html"):
         old.unlink()
     for name in sorted(traders):
@@ -255,6 +265,7 @@ def main() -> None:
     print(f"archive.html <- {len(eds)} edition(s)")
     print(f"feed.xml     <- {len(eds)} item(s)")
     print(f"season.html  <- {len(pit_extras.all_results(data))} comps; {len(traders)} trader cards")
+    print(f"wrapped.html <- {'live' if pit_extras.SHOW_WRAPPED else 'preview (unlisted until Dec 31)'}")
     print(og_msg)
     if length_msg:
         print(length_msg)

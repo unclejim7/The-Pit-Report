@@ -133,6 +133,11 @@ the closest color class.
         <li class="bust"><span class="rk">4</span><span class="nm">[Wiped]</span><span class="pl chg-dn">−$9,786</span><span class="roast">[≤15 words]</span></li>
       </ol>
       <p class="take"><b>Booth's take:</b> [≤35 words]</p>
+      <!-- or, in 1 or 2 comps per edition, the two-voice booth instead of .take: -->
+      <div class="booth2">
+        <p class="pbp"><b>Chip</b>[play-by-play, hype, ALL CAPS energy, ≤20 words]</p>
+        <p class="color"><b>The Professor</b>[color, dry, cites one exact number, ≤20 words]</p>
+      </div>
     </div>
 
     <div class="phase">
@@ -206,6 +211,16 @@ Skip any phase that has nothing in it.
 - The "Copy for the group chat" button in `.tldr` and `<script src="pit.js" defer>`
 - The entire nav ribbon: `‹ No. N Mon D ›` date pager, Latest / Archive / Season
   tabs and the theme toggle, worked out from editions.json
+- Badges inside trader names (🔥 hot streak, 👑 most titles, 💀 wipeout club,
+  🧊 ice cold), computed as of each edition's date
+- `<!-- auto:power:start -->` Sunday Power Rankings section (after the awards)
+  plus its `Power` jump-bar chip
+- `<!-- auto:nextup:start -->` Next up countdown under the 30-second version,
+  from `starts` in `stats.comps`
+
+Anything between `<!-- auto:...:start -->` and `<!-- auto:...:end -->` is
+rebuilt every run and does not count toward the word cap. Leave those blocks
+alone when you copy yesterday's file.
 
 Copying yesterday's file already brings these along. That's fine: build.py
 re-checks them every run.

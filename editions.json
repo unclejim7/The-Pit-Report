@@ -46,12 +46,14 @@
           {
             "name": "College Football Saturday, Dec 19",
             "id": "f4e53741-a0e4-4b76-82d8-4c6d12e263c0",
-            "status": "upcoming"
+            "status": "upcoming",
+            "starts": "2026-12-19T11:00:00-06:00"
           },
           {
             "name": "NFL Saturday, Dec 19",
             "id": "7652508b-b02c-47dd-b529-469e4cfd3235",
-            "status": "upcoming"
+            "status": "upcoming",
+            "starts": "2026-12-19T16:00:00-06:00"
           },
           {
             "name": "Crypto Daily, Sun Dec 20",
