@@ -32,6 +32,32 @@ TYPE_LABEL = {
 TYPE_ORDER = ["crypto-daily", "late-night", "nfl", "cfb", "other"]
 TYPE_DOT = {"crypto-daily": "crypto", "late-night": "night", "nfl": "nfl", "cfb": "cfb", "other": "crew"}
 
+# Seasons, by edition date (the Jan 1 edition recaps Dec 31, so it closes Season 1).
+SEASONS = [
+    (1, "2026-11-25", "2027-01-01"),
+    (2, "2027-01-02", None),
+]
+
+
+def season_of(iso: str) -> tuple[int, str, str | None]:
+    for n, start, end in SEASONS:
+        if iso >= start and (end is None or iso <= end):
+            return n, start, end
+    return SEASONS[-1]
+
+
+def season_label(iso: str) -> str:
+    return f"Season {season_of(iso)[0]}"
+
+
+def season_data(data: dict, as_of: str | None = None) -> dict:
+    """A copy of data holding only the editions in the season that contains as_of (default: newest)."""
+    as_of = as_of or data["editions"][0]["date"]
+    n, start, end = season_of(as_of)
+    eds = [ed for ed in data["editions"] if ed["date"] >= start and (end is None or ed["date"] <= end)]
+    return dict(data, editions=eds or data["editions"][:1], season=n)
+
+
 # Placeholder names PitViper shows for members without a handle. Not real traders.
 NOT_A_TRADER = re.compile(r"^(PitViper member|Member)\b", re.I)
 
@@ -218,6 +244,8 @@ def og_tags(title: str, desc: str, url: str, image: str) -> str:
         "  <!-- og:end -->")
 
 
+CURRENT_SEASON = "Season 1"   # set by build.py from the newest edition
+PAST_SEASONS: list[int] = []   # finished seasons with editions; build.py writes season-N.html for each
 APP_HEAD = ""   # set by build.py (pit_booth.APP_HEAD) so generated pages get the home-screen tags
 
 
@@ -255,7 +283,7 @@ def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: 
 </main>
 
 <footer class="page-footer">
-  <p>The Pit Report · Season 1</p>
+  <p>The Pit Report · {CURRENT_SEASON}</p>
   <p>A Bone Daddy crew column. All money simulated. Not affiliated with PitViper. Roasts are friendly fire.</p>
   <p><a href="index.html">Latest Edition</a> · <a href="archive.html">Archive</a> · <a href="season.html">Season</a> · <a href="receipts.html">The Receipts</a> · <a href="jabs.html">Jab Hall of Fame</a> · <a href="feed.xml">RSS Feed</a></p>
 </footer>
@@ -268,8 +296,10 @@ def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: 
 
 # ---------------------------------------------------------------- season page
 
-def build_season(data: dict, fonts: str, theme_script: str) -> str:
+def build_season(data: dict, fonts: str, theme_script: str, filename: str = "season.html", final: bool = False) -> str:
+    """data should already be one season (season_data)."""
     base = data["site_url"]
+    label = f"Season {data.get('season', 1)}"
     results = all_results(data)
     names = trader_names(data)
     rec_ed, crew_rec = latest_crew_record(data)
@@ -370,12 +400,12 @@ def build_season(data: dict, fonts: str, theme_script: str) -> str:
     n_comps = len(results)
     first = min(ed["date"] for ed in eds)
     import pit_more
-    more_sections = pit_more.season_sections(data)
+    more_sections = pit_more.season_sections(data, final)
     body = f"""
   <section class="top-story">
-    <div class="lead-kicker">Season 1 · since {nice_date(first)}</div>
+    <div class="lead-kicker">{label} · {"final" if final else "since " + nice_date(first)}</div>
     <h2 class="lead-headline">The Standings</h2>
-    <p class="dek">Every comp The Pit Report has recapped: {n_comps} finals across {len(eds)} editions. Tap any name for their card.</p>
+    <p class="dek">Every comp The Pit Report has recapped: {n_comps} final{"" if n_comps == 1 else "s"} across {len(eds)} edition{"" if len(eds) == 1 else "s"}. Tap any name for their card.</p>
     <div class="strip">{''.join(records)}</div>
   </section>
 
@@ -406,10 +436,11 @@ def build_season(data: dict, fonts: str, theme_script: str) -> str:
     {booth_html}
   </section>
 """
-    desc = f"Season 1 standings: titles, crew comp profit, records and the Booth's scorecard across {n_comps} PitViper comps."
-    return page("The Pit Report · Season 1 Standings", desc, base + "season.html", base + "og/default.png",
+    desc = f"{label} standings: titles, crew comp profit, records and the Booth's scorecard across {n_comps} PitViper comp{'' if n_comps == 1 else 's'}."
+    return page(f"The Pit Report · {label} Standings", desc, base + filename, base + "og/default.png",
                 fonts, theme_script, "The Pit Report",
-                ["Season 1", f"{len(eds)} editions", f"{n_comps} comps", "Bone Daddy Crew"], body, here="season")
+                [label + (" (final)" if final else ""), f"{len(eds)} editions", f"{n_comps} comps", "Bone Daddy Crew"], body,
+                here="" if final else "season")
 
 
 # ---------------------------------------------------------------- trader pages
@@ -478,7 +509,7 @@ def build_trader(name: str, data: dict, fonts: str, theme_script: str) -> str:
         f'<li><a class="roast-date" href="{r["ed_file"]}">{e(r["comp"])}</a><p>{e(x["roast"])}</p></li>' for r, x in roasts)
 
     import pit_more
-    head_extra, rivals_sec = pit_more.trader_sections(name, data)
+    head_extra, rivals_sec = pit_more.trader_sections(name, season_data(data))
     body = f"""
   <section class="top-story">
     <div class="lead-kicker">Trader card</div>
@@ -501,7 +532,7 @@ def build_trader(name: str, data: dict, fonts: str, theme_script: str) -> str:
 """
     desc = f"{name}'s Pit Report trader card: record, best and worst comps, and every roast."
     return page(f"{name} · The Pit Report", desc, base + trader_href(name), base + "og/default.png",
-                fonts, theme_script, "The Pit Report", ["Trader card", e(name), "Season 1"], body,
+                fonts, theme_script, "The Pit Report", ["Trader card", e(name), "All-time"], body,
                 back="season.html", back_label="← Season")
 
 
