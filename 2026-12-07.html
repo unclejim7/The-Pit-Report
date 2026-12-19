@@ -28,13 +28,18 @@
 </head>
 <body>
 
-<nav class="edition-nav">
-  <a href="2026-12-06.html">← Dec 6</a>
-  <span class="nav-right">
-    <a href="archive.html" class="nav-archive">📁 Archive</a>
-    <a href="2026-12-08.html">Dec 8 →</a>
-    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
-  </span>
+<nav class="edition-nav" aria-label="The Pit Report">
+  <div class="nav-pager">
+    <a class="nav-arrow prev" href="2026-12-06.html" aria-label="Previous edition, Dec 6">‹</a>
+    <span class="nav-cur"><span class="nav-no">No. 13</span><span class="nav-date">Dec 7</span></span>
+    <a class="nav-arrow next" href="2026-12-08.html" aria-label="Next edition, Dec 8">›</a>
+  </div>
+  <div class="nav-tabs">
+    <a class="nav-tab" href="index.html">Latest</a>
+    <a class="nav-tab" href="archive.html">Archive</a>
+    <a class="nav-tab" href="season.html">Season</a>
+  </div>
+  <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
 </nav>
 
 <div class="ticker-wrap" aria-hidden="true">
