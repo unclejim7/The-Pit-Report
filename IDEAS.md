@@ -6,7 +6,23 @@ file; it's for build sessions.
 
 ## Next up (best bang for the buck)
 
-Empty for now. The weekly idea review (Sundays) refills it.
+1. **A picture with the chat post.** Build writes `og/latest.png` (today's
+   preview card). Add one Shortcut step so the morning iMessage arrives with the
+   image above the text. Posts with pictures get opened; walls of text get
+   skimmed.
+2. **Props.** Over/unders next to the Pit Line: "Uncle_Jim Late Night P&L,
+   over/under −$2,500", "PindaV69er places a trade: yes +900". Built from each
+   trader's history, graded next day in the Receipts alongside the line.
+3. **Revenge games.** The Tape flags matchups with history: "Rematch: SlowPonies
+   beat Jim by $9 last time", "Jim has lost 3 straight to PindaV69er". Gives
+   every on-deck comp a storyline before it starts.
+4. **Comp calendar on trader cards.** A GitHub-style grid of every day this
+   season: green for wins, red for wipeouts, grey for no-shows. One glance tells
+   the story of someone's season.
+5. **Pit Fantasy League.** Each crew member drafts three traders at the start
+   of Season 2 (J writes the picks into `fantasy.json`). Teams score from
+   wins, P&L and power rank; standings update nightly with their own page and
+   a weekly Booth roast of the worst GM.
 
 ## Later
 
@@ -19,6 +35,12 @@ Empty for now. The weekly idea review (Sundays) refills it.
 - **Follow system dark mode.** Default to the phone's light or dark setting
   until someone taps the toggle.
 - **Site search.** Search every edition, roast and jab from the archive page.
+- **Works offline.** A service worker so the home-screen app opens the latest
+  edition with no signal.
+- **Multi-crew site.** One site where any reader picks their crew and every
+  page (masthead, crew board, power, rivalries) switches to it. The hard part
+  is collecting every crew's results each night, not the pages; it means a
+  much bigger nightly run. Needed if the site takes off beyond Bone Daddy.
 
 ## Needs a backend (parked)
 
