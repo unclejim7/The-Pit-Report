@@ -246,6 +246,16 @@ def rivalry_of_week(data: dict, as_of: str) -> tuple[str, str, dict, dict] | Non
     return a, b, rec, season[(a, b)]
 
 
+def past_links() -> str:
+    import pit_extras
+    return "".join(f'<a class="w-chip" href="season-{n}.html">🏆 Season {n} final</a>' for n in pit_extras.PAST_SEASONS)
+
+
+def compare_href(a: str, b: str) -> str:
+    from urllib.parse import quote
+    return f"compare.html?a={quote(a)}&amp;b={quote(b)}"
+
+
 def _rec(rec: dict) -> str:
     return f'{rec["w"]}-{rec["l"]}'
 
@@ -413,7 +423,7 @@ def patch_nextup(text: str, ed: dict) -> str:
 
 # ---------------------------------------------------------------- season + trader additions
 
-def season_sections(data: dict) -> str:
+def season_sections(data: dict, final: bool = False) -> str:
     as_of = data["editions"][0]["date"]
     rows = power_rankings(data, as_of)
     bs = badges(data, as_of)
@@ -421,16 +431,17 @@ def season_sections(data: dict) -> str:
     riv = rivalry_board(h2h)
     riv_html = "".join(
         f'<li><a href="{trader_href(a)}">{e(a)}</a> <span class="riv-rec">{_rec(rec)}</span> '
-        f'<a href="{trader_href(b)}">{e(b)}</a><span class="riv-sub">{rec["w"] + rec["l"]} meetings</span></li>'
+        f'<a href="{trader_href(b)}">{e(b)}</a><span class="riv-sub">{rec["w"] + rec["l"]} meetings · <a href="{compare_href(a, b)}">full matchup</a></span></li>'
         for a, b, rec in riv)
     legend = "".join(f'<li><span class="bdg">{em}</span> {e(t)}</li>' for em, t in BADGE_INFO.values())
     return f"""
   <nav class="w-chips more-links" aria-label="More from the season">
     <a class="w-chip" href="#power">📈 Power Rankings</a><a class="w-chip" href="#rivalries">⚔️ Rivalries</a>
     <a class="w-chip" href="receipts.html">🧾 The Receipts</a><a class="w-chip" href="jabs.html">🗯️ Jab Hall of Fame</a>
+    <a class="w-chip" href="records.html">📕 Record Book</a><a class="w-chip" href="compare.html">🥊 Trader vs Trader</a>{past_links()}
   </nav>
   <section class="comp power" id="power">
-    <div class="comp-top"><h2>📈 Power Rankings</h2><div class="comp-sub">As of {nice_date(as_of)} · updates nightly</div></div>
+    <div class="comp-top"><h2>📈 Power Rankings</h2><div class="comp-sub">{"Final" if final else "As of " + nice_date(as_of) + " · updates nightly"}</div></div>
     <div class="comp-body">
       {power_board(rows, bs) if rows else '<p class="dek">Not enough comps yet.</p>'}
       <p class="fine">{POWER_NOTE}</p>
@@ -471,7 +482,7 @@ def trader_sections(name: str, data: dict) -> tuple[str, str]:
             tag = '<span class="riv-tag up">Owns them</span>'
         cls = "chg-up" if rec["w"] > rec["l"] else "chg-dn" if rec["w"] < rec["l"] else ""
         lis.append(f'<li><span class="nm"><a href="{trader_href(b)}">{e(b)}</a>{tag}</span>'
-                   f'<span class="pl {cls}">{_rec(rec)}</span></li>')
+                   f'<a class="pl {cls}" href="{compare_href(name, b)}" title="Full matchup">{_rec(rec)} ›</a></li>')
     sec = f"""
   <section class="comp night" id="rivals">
     <div class="comp-top"><h2>Head to Head</h2><div class="comp-sub">Finished higher in comps you both played · 3+ meetings</div></div>

@@ -150,10 +150,12 @@ def tape_section(data: dict, ed: dict) -> str | None:
                              rank=p["rank"] if p else None, form=p["form"] if p else None))
         rows.sort(key=lambda t: (-(t["w"] / (t["w"] + t["l"]) if t["w"] + t["l"] else 0), -t["wins"], t["name"].lower()))
         fav = rows[0] if rows and rows[0]["w"] + rows[0]["l"] else None
+        line = {t["name"]: t for t in pit_line(data, as_of, c)}
+        rows.sort(key=lambda t: -line[t["name"]]["p"] if t["name"] in line else 0)
         lis = "".join(
             f'<li><a class="nm" href="{trader_href(t["name"])}">{e(t["name"])}{badge_html(bs.get(t["name"], []))}</a>'
-            f'<span class="pl">{t["w"]}-{t["l"]}</span>'
-            f'<span class="roast">{TYPE_LABEL[ctype]}: {t["wins"]}W in {t["played"]}'
+            f'<span class="pl line">{line[t["name"]]["odds"] if t["name"] in line else ""}</span>'
+            f'<span class="roast">H2H vs field {t["w"]}-{t["l"]} · {TYPE_LABEL[ctype]}: {t["wins"]}W in {t["played"]}'
             + (f' · Power #{t["rank"]}' if t["rank"] else "")
             + (f' · form {t["form"]:.0%}' if t["form"] is not None else "") + "</span></li>"
             for t in rows)
@@ -169,11 +171,11 @@ def tape_section(data: dict, ed: dict) -> str | None:
       <div class="phase">
         <div class="phase-head"><span class="pill next">On deck</span> {e(c["name"])}{when} <span class="phase-meta">{len(field)} crew in</span></div>
         <ol class="board tape">{lis}</ol>
-        {f'<p class="fine">Tape favorite: <strong>{e(fav["name"])}</strong>, best head-to-head record against this field ({fav["w"]}-{fav["l"]}).</p>' if fav else ""}
+        {f'<p class="fine">The Pit Line favorite: <strong>{e(rows[0]["name"])}</strong> at {line[rows[0]["name"]]["odds"]}. Odds from power score, head to head and comp history; the Receipts grade the line. <a href="receipts.html#line">Line record</a>.</p>' if rows and rows[0]["name"] in line else ""}
       </div>""")
     return f"""
   <section class="comp tape" id="tape">
-    <div class="comp-top"><h2>🥊 Tale of the Tape</h2><div class="comp-sub">Head to head vs this field · auto-built</div></div>
+    <div class="comp-top"><h2>🥊 Tale of the Tape</h2><div class="comp-sub">The Pit Line odds · head to head vs this field · auto-built</div></div>
     <div class="comp-body">{''.join(blocks)}
     </div>
   </section>"""
@@ -241,6 +243,20 @@ def build_receipts(data: dict, fonts: str, theme_script: str) -> str:
         for ed, c in reversed(graded))
     pending = "".join(f"<li>{e(c)}</li>" for c in open_calls(data))
     hits = sum(1 for _, c in graded if c["result"] == "hit")
+    lr = line_record(data)
+    if lr:
+        lh = sum(1 for x in lr if x["hit"])
+        lrows = "".join(
+            f'<li class="{"hit" if x["hit"] else "miss"}"><span class="rc-mark">{"✓" if x["hit"] else "✗"}</span>'
+            f'<span class="rc-call">{e(x["fav"])} {x["odds"]} in {e(x["comp"])}'
+            + ("" if x["hit"] else f'. Won by {e(x["winner"] or "?")}' + (f' at {x["winner_odds"]}' if x["winner_odds"] else ""))
+            + f'</span><a class="rc-ed" href="{x["ed"]["filename"]}">{nice_date(x["ed"]["date"])}</a></li>'
+            for x in reversed(lr))
+        line_html = (f'<section id="line"><h3 class="section-head">The Pit Line</h3>'
+                     f'<p class="dek">Favorites are {lh}-{len(lr) - lh} straight up.</p><ol class="receipts">{lrows}</ol></section>')
+    else:
+        line_html = ('<section id="line"><h3 class="section-head">The Pit Line</h3>'
+                     '<p class="dek">The first lines post in tonight\'s Tale of the Tape; they get graded here once those comps finish.</p></section>')
     strip = ""
     if now:
         strip += (f'<div class="strip-item"><div class="strip-label">Season</div><div class="strip-value">'
@@ -268,14 +284,16 @@ def build_receipts(data: dict, fonts: str, theme_script: str) -> str:
     <div class="comp-body"><ol class="board norank">{by_trader}</ol></div>
   </section>
 
+  {line_html}
+
   <section id="log">
     <h3 class="section-head">The Log</h3>
     <ol class="receipts">{log}</ol>
   </section>
 """
-    desc = "The Receipts: every Pit Report prediction, graded. Hits, misses, and the Booth's record on each trader."
+    desc = "The Receipts: every Pit Report prediction and Pit Line, graded. Hits, misses, and the Booth's record on each trader."
     return page("The Receipts · The Pit Report", desc, base + "receipts.html", base + "og/default.png",
-                fonts, theme_script, "The Pit Report", ["The Receipts", f"{len(graded)} calls itemized", "Season 1"], body,
+                fonts, theme_script, "The Pit Report", ["The Receipts", f"{len(graded)} calls itemized", "All-time"], body,
                 here="season")
 
 
@@ -363,7 +381,7 @@ def build_jabs(data: dict, fonts: str, theme_script: str) -> str:
 """
     desc = "Jab Hall of Fame: every Bone Daddy Jab of the Day, ranked by how badly it backfired."
     return page("Jab Hall of Fame · The Pit Report", desc, base + "jabs.html", base + "og/default.png",
-                fonts, theme_script, "The Pit Report", ["Jab Hall of Fame", _plural(len(jabs), "jab"), "Season 1"], body,
+                fonts, theme_script, "The Pit Report", ["Jab Hall of Fame", _plural(len(jabs), "jab"), "All-time"], body,
                 here="season")
 
 
@@ -447,3 +465,206 @@ def build_icons() -> str:
             im = out
         im.save(ROOT / "assets" / name, optimize=True)
     return f"icons: {len(todo)} rendered"
+
+
+# ---------------------------------------------------------------- The Pit Line (odds)
+
+def _norm(name: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", name.lower()).strip()
+
+
+def american(p: float) -> str:
+    p = min(max(p, .01), .99)
+    if p >= .5:
+        v = 100 * p / (1 - p)
+        return f"−{int(round(v / 5) * 5)}"
+    v = 100 * (1 - p) / p
+    step = 100 if v >= 1000 else 50 if v >= 500 else 5
+    return f"+{int(round(v / step) * step)}"
+
+
+def pit_line(data: dict, as_of: str, comp: dict) -> list[dict]:
+    """Win probabilities and American odds for one upcoming comp's crew entrants.
+
+    Strength = 45% power score + 30% head to head vs this field + 25% win rate in this
+    comp type (small samples smoothed), turned into probabilities with a softmax.
+    """
+    import math
+    field = [n for n in comp.get("entrants", []) if is_trader(n)]
+    if len(field) < 2:
+        return []
+    results = results_until(data, as_of)
+    apps = appearances(results)
+    h2h = head_to_head(results)
+    pr = {t["name"]: t["score"] for t in power_rankings(data, as_of, False)}
+    ctype = _ctype(comp["name"])
+    strength = {}
+    for n in field:
+        w = sum(h2h.get((n, o), {}).get("w", 0) for o in field if o != n)
+        l = sum(h2h.get((n, o), {}).get("l", 0) for o in field if o != n)
+        mine = [x for r, x in apps.get(n, []) if r["type"] == ctype]
+        wins = sum(1 for x in mine if x.get("rank") == 1)
+        type_rate = (wins + 1 / len(field) * 3) / (len(mine) + 3)
+        strength[n] = .45 * pr.get(n, 40) / 100 + .30 * (w + 1) / (w + l + 2) + .25 * type_rate
+    k = 9.0
+    z = {n: math.exp(k * s) for n, s in strength.items()}
+    tot = sum(z.values())
+    out = [dict(name=n, p=z[n] / tot, odds=american(z[n] / tot)) for n in field]
+    out.sort(key=lambda t: -t["p"])
+    return out
+
+
+def line_record(data: dict) -> list[dict]:
+    """Every graded Pit Line: the favorite as of the edition that previewed the comp, and who won."""
+    from pit_extras import all_results
+    finals = {_norm(r["comp"]): r for r in all_results(data)}
+    seen, out = set(), []
+    for ed in sorted(data["editions"], key=lambda x: x["date"]):
+        for c in ed.get("stats", {}).get("comps", []):
+            if c.get("status") not in ("upcoming", "live") or len(c.get("entrants", [])) < 2:
+                continue
+            key = _norm(c["name"])
+            if key in seen or key not in finals:
+                continue
+            line = pit_line(data, ed["date"], c)
+            if not line:
+                continue
+            seen.add(key)
+            r = finals[key]
+            winner = next((x["trader"] for x in r.get("rows", []) if x.get("rank") == 1), None)
+            fav = line[0]
+            out.append(dict(comp=c["name"], ed=ed, fav=fav["name"], odds=fav["odds"], winner=winner,
+                            hit=winner == fav["name"],
+                            winner_odds=next((t["odds"] for t in line if t["name"] == winner), None)))
+    return out
+
+
+# ---------------------------------------------------------------- Record Book
+
+def record_book(data: dict) -> list[dict]:
+    """All-time records with their full history: who set each one, when, and whose record it beat."""
+    from pit_extras import all_results
+    results = all_results(data)
+    books: dict[str, dict] = {}
+
+    def offer(key, title, unit, better, value, holder, r, note=""):
+        b = books.setdefault(key, dict(key=key, title=title, unit=unit, history=[], ties=0))
+        h = b["history"]
+        if not h or better(value, h[-1]["value"]):
+            if h and h[-1]["holder"] == holder and key.startswith("streak"):
+                h[-1].update(value=value, comp=r["comp"], ed=r)
+            else:
+                h.append(dict(value=value, holder=holder, comp=r["comp"], ed=r, note=note))
+        elif value == h[-1]["value"] and holder != h[-1]["holder"]:
+            b["ties"] += 1
+
+    streak: dict[str, list] = {}
+    for r in results:
+        rows = {x.get("rank"): x for x in r.get("rows", []) if is_trader(x.get("trader", ""))}
+        for x in r.get("rows", []):
+            if x.get("pnl") is None or not is_trader(x.get("trader", "")):
+                continue
+            offer("best", "Biggest single comp", "money", lambda a, b: a > b, x["pnl"], x["trader"], r)
+            offer("worst", "Biggest crater", "money", lambda a, b: a < b, x["pnl"], x["trader"], r)
+        a, b2 = rows.get(1), rows.get(2)
+        if a and b2 and a.get("pnl") is not None and b2.get("pnl") is not None:
+            m = a["pnl"] - b2["pnl"]
+            if m > 0:
+                offer("blowout", "Biggest winning margin", "money", lambda x, y: x > y, m, a["trader"], r, f"over {b2['trader']}")
+                offer("photo", "Closest finish", "money", lambda x, y: x < y, m, a["trader"], r, f"over {b2['trader']}")
+        w = a["trader"] if a else None
+        cur = streak.get(r["type"])
+        if w:
+            if cur and cur[0] == w:
+                cur[1] += 1
+            else:
+                streak[r["type"]] = cur = [w, 1]
+            if cur[1] >= 2:
+                offer(f"streak-{r['type']}", f"Longest {TYPE_LABEL[r['type']]} win streak", "streak",
+                      lambda x, y: x > y, cur[1], w, r)
+    order = ["best", "worst", "blowout", "photo"] + [f"streak-{t}" for t in TYPE_ORDER]
+    return [books[k] for k in order if k in books]
+
+
+def _rec_val(b: dict, v) -> str:
+    if b["unit"] == "streak":
+        return f"W{v}"
+    return fmt_money(v, sign=b["key"] != "photo" and b["key"] != "blowout")
+
+
+def build_records(data: dict, fonts: str, theme_script: str) -> str:
+    base = data["site_url"]
+    cards = []
+    for b in record_book(data):
+        cur = b["history"][-1]
+        prev = b["history"][-2] if len(b["history"]) > 1 else None
+        cls = "chg-dn" if b["key"] == "worst" else "chg-up" if b["unit"] == "money" else ""
+        hist = "".join(
+            f'<li><span class="rb-v">{_rec_val(b, h["value"])}</span> {_who(h["holder"])}'
+            f'{(" " + e(h["note"])) if h.get("note") else ""} · <a href="{h["ed"]["ed_file"]}">{e(h["comp"])}</a></li>'
+            for h in reversed(b["history"]))
+        cards.append(f"""
+    <article class="rb-card">
+      <div class="rb-title">{e(b["title"])}</div>
+      <div class="rb-value {cls}">{_rec_val(b, cur["value"])}</div>
+      <div class="rb-holder">{_who(cur["holder"])}{(" " + e(cur["note"])) if cur.get("note") else ""}</div>
+      <div class="rb-meta"><a href="{cur["ed"]["ed_file"]}">{e(cur["comp"])}</a>{f' · tied {b["ties"]}×' if b["ties"] else ""}</div>
+      {f'<div class="rb-prev">Broke {_who(prev["holder"])} ({_rec_val(b, prev["value"])}, {e(prev["comp"])})</div>' if prev and prev["holder"] != cur["holder"] else ""}
+      {f'<details class="more"><summary>Record history ({len(b["history"])})</summary><div class="more-body"><ol class="rb-hist">{hist}</ol></div></details>' if len(b["history"]) > 1 else ""}
+    </article>""")
+    body = f"""
+  <section class="top-story">
+    <div class="lead-kicker">All-time · every season</div>
+    <h2 class="lead-headline">The Record Book</h2>
+    <p class="dek">Every record from every comp The Pit Report has recapped: who holds it, when they set it, and whose record they broke.</p>
+  </section>
+  <section class="rb-grid">{''.join(cards)}
+  </section>
+"""
+    desc = "The Pit Report Record Book: biggest comps, worst craters, longest streaks and closest finishes, with who broke whose record."
+    return page("The Record Book · The Pit Report", desc, base + "records.html", base + "og/default.png",
+                fonts, theme_script, "The Pit Report", ["Record Book", "All-time", "Bone Daddy Crew"], body, here="season")
+
+
+# ---------------------------------------------------------------- Trader vs Trader
+
+def build_compare(data: dict, fonts: str, theme_script: str) -> str:
+    import json as _json
+    from pit_extras import all_results, trader_names
+    results = all_results(data)
+    comps = []
+    for r in results:
+        rows = {x["trader"]: [x.get("rank"), x.get("pnl")] for x in r.get("rows", []) if is_trader(x.get("trader", ""))}
+        if len(rows) >= 2:
+            comps.append({"c": r["comp"], "d": r["ed_date"], "t": TYPE_LABEL[r["type"]], "f": r["ed_file"],
+                          "n": r.get("field"), "r": rows})
+    jabs = [{"from": j["from"], "to": j["to"], "text": j["text"], "comp": j.get("comp", ""), "f": j["ed"]["filename"]}
+            for j in all_jabs(data)]
+    names = [n for n in trader_names(data)]
+    h2h = head_to_head(results)
+    from pit_more import rivalry_board
+    top = rivalry_board(h2h, limit=1)
+    default = [top[0][0], top[0][1]] if top else names[:2]
+    blob = _json.dumps({"names": names, "comps": comps, "jabs": jabs, "default": default},
+                       ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    opts = "".join(f'<option value="{e(n)}">{e(n)}</option>' for n in names)
+    body = f"""
+  <section class="top-story">
+    <div class="lead-kicker">Settle it</div>
+    <h2 class="lead-headline">Trader vs Trader</h2>
+    <p class="dek">Pick two handles. Every comp they both played, who finished higher, and who talked trash. Share the link to end the argument.</p>
+    <div class="vs-pick">
+      <select id="vsA" aria-label="First trader">{opts}</select>
+      <span class="vs-x">vs</span>
+      <select id="vsB" aria-label="Second trader">{opts}</select>
+    </div>
+    <button type="button" class="copy-tldr" id="vsShare">Copy link to this matchup</button>
+  </section>
+  <div id="vsOut"></div>
+  <script id="vsData" type="application/json">{blob}</script>
+  <script src="compare.js" defer></script>
+"""
+    desc = "Trader vs Trader: head to head, shared comps and jabs between any two Bone Daddy traders."
+    return page("Trader vs Trader · The Pit Report", desc, data["site_url"] + "compare.html", data["site_url"] + "og/default.png",
+                fonts, theme_script, "The Pit Report", ["Trader vs Trader", f"{len(comps)} shared comps", "All-time"], body,
+                here="season")
