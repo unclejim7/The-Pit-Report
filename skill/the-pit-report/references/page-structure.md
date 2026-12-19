@@ -217,6 +217,10 @@ Skip any phase that has nothing in it.
   plus its `Power` jump-bar chip
 - `<!-- auto:nextup:start -->` Next up countdown under the 30-second version,
   from `starts` in `stats.comps`
+- `<!-- auto:watch:start -->` Milestone watch at the end of the top story
+- `<!-- auto:tape:start -->` Tale of the Tape before Storylines, plus its `Tape`
+  jump-bar chip, from `entrants` in `stats.comps`
+- `<!-- app:start -->` home-screen app tags in `<head>`
 
 Anything between `<!-- auto:...:start -->` and `<!-- auto:...:end -->` is
 rebuilt every run and does not count toward the word cap. Leave those blocks

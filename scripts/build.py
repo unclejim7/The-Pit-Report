@@ -11,9 +11,11 @@ It does these things, and nothing else:
   2. link previews: og/YYYY-MM-DD.png for the newest edition (and any missing),
      plus Open Graph tags in every edition's <head>
   3. v2 editions: trader names link to their card (with badges), copy button,
-     Sunday Power Rankings block, next-up countdown, and the nav ribbon
+     Sunday Power Rankings block, next-up countdown, Milestone watch, Tale of
+     the Tape, home-screen app tags, and the nav ribbon
   4. index.html   <- exact copy of the newest edition's file
-  5. archive.html, feed.xml, season.html, wrapped.html and trader-<name>.html, all
+  5. archive.html, feed.xml, season.html, wrapped.html, receipts.html, jabs.html
+     and trader-<name>.html, all
      regenerated from editions.json
 
 It also fails loudly if any edition HTML contains an em dash, or if the newest
@@ -32,6 +34,7 @@ from zoneinfo import ZoneInfo
 
 import pit_extras
 import pit_more
+import pit_booth
 
 ROOT = Path(__file__).resolve().parent.parent
 CENTRAL = ZoneInfo("America/Chicago")
@@ -234,6 +237,7 @@ def main() -> None:
     length_msg = check_length(data)
 
     pit_extras.SHOW_WRAPPED = pit_more.wrapped_live(data)
+    pit_extras.APP_HEAD = pit_booth.APP_HEAD
     og_msg = pit_extras.build_og_images(data)
     traders = set(pit_extras.trader_names(data))
     navs = pit_extras.edition_navs(data)
@@ -246,14 +250,21 @@ def main() -> None:
             new = pit_more.patch_badges(new, pit_more.badges(data, ed["date"]))
             new = pit_more.patch_power(new, data, ed)
             new = pit_more.patch_nextup(new, ed)
+            new = pit_booth.patch_watch(new, data, ed)
+            new = pit_booth.patch_tape(new, data, ed)
+        new = pit_booth.inject_app(new)
         new = pit_extras.set_nav(new, navs[ed["filename"]])
         if new != text:
             path.write_text(new, encoding="utf-8")
 
     shutil.copyfile(ROOT / eds[0]["filename"], ROOT / "index.html")
-    (ROOT / "archive.html").write_text(build_archive(data), encoding="utf-8")
+    (ROOT / "archive.html").write_text(pit_booth.inject_app(build_archive(data)), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_feed(data), encoding="utf-8")
     (ROOT / "season.html").write_text(pit_extras.build_season(data, FONTS, THEME_SCRIPT), encoding="utf-8")
+    (ROOT / "receipts.html").write_text(pit_booth.build_receipts(data, FONTS, THEME_SCRIPT), encoding="utf-8")
+    (ROOT / "jabs.html").write_text(pit_booth.build_jabs(data, FONTS, THEME_SCRIPT), encoding="utf-8")
+    (ROOT / "manifest.webmanifest").write_text(pit_booth.MANIFEST, encoding="utf-8")
+    icon_msg = pit_booth.build_icons()
     (ROOT / "wrapped.html").write_text(pit_more.build_wrapped(data, FONTS, THEME_SCRIPT), encoding="utf-8")
     for old in ROOT.glob("trader-*.html"):
         old.unlink()
@@ -266,7 +277,9 @@ def main() -> None:
     print(f"feed.xml     <- {len(eds)} item(s)")
     print(f"season.html  <- {len(pit_extras.all_results(data))} comps; {len(traders)} trader cards")
     print(f"wrapped.html <- {'live' if pit_extras.SHOW_WRAPPED else 'preview (unlisted until Dec 31)'}")
+    print(f"receipts.html, jabs.html <- {len(pit_booth.all_graded(data))} graded calls, {len(pit_booth.all_jabs(data))} jabs")
     print(og_msg)
+    print(icon_msg)
     if length_msg:
         print(length_msg)
 

@@ -71,6 +71,27 @@ def _days_before(iso: str, n: int) -> str:
     return (_d(iso) - timedelta(days=n)).isoformat()
 
 
+def win_type_streaks(results: list[dict], ctype: str) -> list[tuple[str, int, bool]]:
+    """(winner, length, active) for each win streak in one comp type, oldest first.
+
+    Only the last streak can be active, and only if that comp type ran in the 3 days
+    before the newest recapped comp.
+    """
+    typed = [r for r in results if r["type"] == ctype and r.get("rows")]
+    if not typed:
+        return []
+    out: list[list] = []
+    for r in typed:
+        w = next((x["trader"] for x in r["rows"] if x.get("rank") == 1), None)
+        if out and out[-1][0] == w:
+            out[-1][1] += 1
+        else:
+            out.append([w, 1, False])
+    newest = max(r["ed_date"] for r in results)
+    out[-1][2] = (_d(newest) - _d(typed[-1]["ed_date"])).days <= 3
+    return [(w, n, a) for w, n, a in out if w]
+
+
 # ---------------------------------------------------------------- power rankings
 
 def power_rankings(data: dict, as_of: str, with_prev: bool = True) -> list[dict]:
@@ -404,6 +425,10 @@ def season_sections(data: dict) -> str:
         for a, b, rec in riv)
     legend = "".join(f'<li><span class="bdg">{em}</span> {e(t)}</li>' for em, t in BADGE_INFO.values())
     return f"""
+  <nav class="w-chips more-links" aria-label="More from the season">
+    <a class="w-chip" href="#power">📈 Power Rankings</a><a class="w-chip" href="#rivalries">⚔️ Rivalries</a>
+    <a class="w-chip" href="receipts.html">🧾 The Receipts</a><a class="w-chip" href="jabs.html">🗯️ Jab Hall of Fame</a>
+  </nav>
   <section class="comp power" id="power">
     <div class="comp-top"><h2>📈 Power Rankings</h2><div class="comp-sub">As of {nice_date(as_of)} · updates nightly</div></div>
     <div class="comp-body">
