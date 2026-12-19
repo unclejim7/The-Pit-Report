@@ -1,8 +1,178 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 23,
+  "latest_edition": 24,
   "editions": [
+    {
+      "edition": 24,
+      "date": "2026-12-19",
+      "day_of_week": "Saturday",
+      "filename": "2026-12-19.html",
+      "headline": "XgonGivIt2ya Wins Late Night by Nine Cents as Uncle_Jim Torches $9,290",
+      "teaser": "Uncle_Jim wins the Bone Daddy Crypto Daily at +$3,229 for crew win No. 24 and a three-day streak, then finishes last in Late Night Crypto at −$9,290. XgonGivIt2ya wins Late Night at +$0.09, and SlowPonies wipes out in the crew comp at −$9,999.",
+      "stats": {
+        "btc": 47024,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 3229.12,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "Uncle_Jim W3 (crew) · XgonGivIt2ya Late Night W1",
+        "crew_comps_finished": 52,
+        "comps": [
+          {
+            "name": "Crypto Daily, Fri Dec 18",
+            "id": "a21c7e1a-dd95-4ebf-ac80-3edeb2e01ca4",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 3229.12,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Fri Dec 18",
+            "id": "b7881cac-97eb-46a1-ab4d-aed182741f72",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 0.09,
+            "field": 4,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Crypto Daily, Sat Dec 19",
+            "id": "5e5a79ce-7484-4bfe-9941-05888cd0d8f2",
+            "status": "live"
+          },
+          {
+            "name": "College Football Saturday, Dec 19",
+            "id": "f4e53741-a0e4-4b76-82d8-4c6d12e263c0",
+            "status": "upcoming"
+          },
+          {
+            "name": "NFL Saturday, Dec 19",
+            "id": "7652508b-b02c-47dd-b529-469e4cfd3235",
+            "status": "upcoming"
+          },
+          {
+            "name": "Crypto Daily, Sun Dec 20",
+            "id": "4c4adc13-09c7-40ce-9d09-a59917586cf2",
+            "status": "upcoming"
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Fri Dec 18",
+            "type": "crypto-daily",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 3229.0,
+                "roast": "Cashed $1,907 by mid-afternoon, then itemized the rest. Clean audit."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 1542.0,
+                "roast": "Showed up at 4 PM, hit \"Above $47,000\" at the buzzer. Still second."
+              },
+              {
+                "rank": 3,
+                "trader": "CrucialTaunt",
+                "pnl": 0.0,
+                "roast": "Got asked \"you gonna trade, or just watch?\" Watched. Finished third. Correct call."
+              },
+              {
+                "rank": 4,
+                "trader": "SlowPonies",
+                "pnl": -9999.0,
+                "roast": "Left one dollar on the table. Tip for the dealer."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Fri Dec 18",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.09,
+                "roast": "Won $2,500 prize money with a profit that can't buy a gumball."
+              },
+              {
+                "rank": 2,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Lost to nine cents. Another night of pure spectating."
+              },
+              {
+                "rank": 3,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Beat Uncle_Jim by $9,290 without touching a button."
+              },
+              {
+                "rank": 4,
+                "trader": "Uncle_Jim",
+                "pnl": -9290.0,
+                "roast": "One good night, then back to the graveyard shift. Fireproof he is not."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256.0
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 24,
+            "profit": 5560.0
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": 2705.0
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188.0
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": 1464.0
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -18511.0
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 14,
+            "profit": -25790.0
+          },
+          {
+            "name": "SlowPonies",
+            "won": 10,
+            "profit": -57624.0
+          }
+        ],
+        "booth": {
+          "day_hits": 2,
+          "day_calls": 3,
+          "season_hits": 47,
+          "season_calls": 88
+        }
+      }
+    },
     {
       "edition": 23,
       "date": "2026-12-18",
