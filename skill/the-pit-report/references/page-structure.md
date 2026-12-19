@@ -30,13 +30,8 @@ Budget: 600 to 800 visible words, hard cap 850 (build.py enforces it).
 ## Nav and ticker
 
 ```html
-<nav class="edition-nav">
-  <a href="[prev-date].html">← [Prev Mon D]</a>
-  <span class="nav-right">
-    <a href="archive.html" class="nav-archive">📁 Archive</a>
-    <span class="nav-disabled">[Next Mon D] →</span>
-    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
-  </span>
+<nav class="edition-nav" aria-label="The Pit Report">
+  <!-- build.py replaces this whole block on every run; keep whatever was copied -->
 </nav>
 
 <div class="ticker-wrap" aria-hidden="true">
@@ -209,7 +204,8 @@ Skip any phase that has nothing in it.
 - Open Graph / Twitter preview tags between `<!-- og:start -->` and `<!-- og:end -->` in `<head>`
 - `<a class="nm" href="trader-<name>.html">` links around trader names in `.board` rows
 - The "Copy for the group chat" button in `.tldr` and `<script src="pit.js" defer>`
-- The `📊 Season` link in the nav
+- The entire nav ribbon: `‹ No. N Mon D ›` date pager, Latest / Archive / Season
+  tabs and the theme toggle, worked out from editions.json
 
 Copying yesterday's file already brings these along. That's fine: build.py
 re-checks them every run.

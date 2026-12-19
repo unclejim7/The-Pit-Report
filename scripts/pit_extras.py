@@ -221,8 +221,6 @@ def og_tags(title: str, desc: str, url: str, image: str) -> str:
 def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: str,
          heading: str, meta: list[str], body: str, back: str = "index.html", back_label: str = "← Latest Edition",
          here: str = "") -> str:
-    nav_season = ('<span class="nav-archive-label">📊 Season</span>' if here == "season"
-                  else '<a href="season.html" class="nav-archive">📊 Season</a>')
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -240,14 +238,7 @@ def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: 
 </head>
 <body>
 
-<nav class="edition-nav">
-  <a href="{back}">{back_label}</a>
-  <span class="nav-right">
-    <a href="archive.html" class="nav-archive">📁 Archive</a>
-    {nav_season}
-    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
-  </span>
-</nav>
+{nav_html(here=here)}
 
 <header class="mast2">
   <h1 class="masthead-title">{heading}</h1>
@@ -526,12 +517,61 @@ def patch_v2(text: str, traders: set[str]) -> str:
     text = re.sub(r'<span class="nm">([^<]+)</span>', link, text)
     if "data-copy-tldr" not in text:
         text = re.sub(r'(<div class="tldr-label">[^<]*</div>)', r'<div class="tldr-head">\1' + COPY_BTN + "</div>", text, count=1)
-    if 'href="season.html"' not in text:
-        text = text.replace('<a href="archive.html" class="nav-archive">📁 Archive</a>',
-                            '<a href="archive.html" class="nav-archive">📁 Archive</a>\n    <a href="season.html" class="nav-archive">📊 Season</a>', 1)
     if 'src="pit.js"' not in text:
         text = text.replace("</body>", '<script src="pit.js" defer></script>\n</body>', 1)
     return text
+
+
+# ---------------------------------------------------------------- nav ribbon
+
+NAV_RE = re.compile(r'<nav class="edition-nav"[^>]*>.*?</nav>', re.S)
+TOGGLE = '<button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>'
+
+
+def nav_html(here: str = "", prev: dict | None = None, cur: dict | None = None, nxt: dict | None = None,
+             is_latest: bool = False) -> str:
+    """One ribbon for every page: a date pager on editions, then Latest / Archive / Season tabs, then the theme toggle."""
+    out = ['<nav class="edition-nav" aria-label="The Pit Report">']
+    if cur is not None:
+        def arrow(ed, cls, glyph, word):
+            if ed is None:
+                return f'<span class="nav-arrow {cls} is-off" aria-hidden="true">{glyph}</span>'
+            return (f'<a class="nav-arrow {cls}" href="{ed["filename"]}" '
+                    f'aria-label="{word} edition, {nice_date(ed["date"])}">{glyph}</a>')
+        out.append('  <div class="nav-pager">')
+        out.append("    " + arrow(prev, "prev", "‹", "Previous"))
+        out.append(f'    <span class="nav-cur"><span class="nav-no">No. {cur["edition"]}</span>'
+                   f'<span class="nav-date">{nice_date(cur["date"])}</span></span>')
+        out.append("    " + arrow(nxt, "next", "›", "Next"))
+        out.append("  </div>")
+    out.append('  <div class="nav-tabs">')
+    for key, href, label in (("latest", "index.html", "Latest"), ("archive", "archive.html", "Archive"),
+                             ("season", "season.html", "Season")):
+        on = key == here or (key == "latest" and is_latest)
+        attrs = ' is-here" aria-current="page' if on else ""
+        out.append(f'    <a class="nav-tab{attrs}" href="{href}">{label}</a>')
+    out.append("  </div>")
+    out.append("  " + TOGGLE)
+    out.append("</nav>")
+    return "\n".join(out)
+
+
+def set_nav(text: str, nav: str) -> str:
+    new, n = NAV_RE.subn(lambda _m: nav, text, count=1)
+    if n != 1:
+        raise SystemExit("ERROR: page has no <nav class=\"edition-nav\">")
+    return new
+
+
+def edition_navs(data: dict) -> dict[str, str]:
+    """filename -> canonical nav, worked out from editions.json so forward arrows never go stale."""
+    eds = sorted(data["editions"], key=lambda x: x["date"])
+    out = {}
+    for i, ed in enumerate(eds):
+        prev = eds[i - 1] if i else None
+        nxt = eds[i + 1] if i + 1 < len(eds) else None
+        out[ed["filename"]] = nav_html(prev=prev, cur=ed, nxt=nxt, is_latest=nxt is None)
+    return out
 
 
 # ---------------------------------------------------------------- preview images

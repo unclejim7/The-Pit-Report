@@ -123,14 +123,7 @@ def build_archive(data: dict) -> str:
 </head>
 <body>
 
-<nav class="edition-nav">
-  <a href="index.html">← Latest Edition</a>
-  <span class="nav-right">
-    <span class="nav-archive-label">📁 Archive</span>
-    <a href="season.html" class="nav-archive">📊 Season</a>
-    <button class="mode-toggle" id="modeToggle" aria-label="Toggle light and dark mode">🌙</button>
-  </span>
-</nav>
+{pit_extras.nav_html(here="archive")}
 
 <header class="masthead">
   <div class="masthead-vol">Vol. I · Est. November 2026 · Bone Daddy Crew</div>
@@ -193,24 +186,6 @@ def build_feed(data: dict) -> str:
 """
 
 
-def patch_previous(data: dict) -> str | None:
-    eds = data["editions"]
-    if len(eds) < 2:
-        return None
-    today, prev = eds[0], eds[1]
-    path = ROOT / prev["filename"]
-    text = path.read_text(encoding="utf-8")
-    label = short_date(date.fromisoformat(today["date"]))
-    link = f'<a href="{today["filename"]}">{label} →</a>'
-    if link in text:
-        return f"{prev['filename']} already links to {today['filename']}"
-    new, n = re.subn(r'<span class="nav-disabled">[^<]*→</span>', link, text, count=1)
-    if n != 1:
-        sys.exit(f"ERROR: no disabled forward arrow found in {prev['filename']}")
-    path.write_text(new, encoding="utf-8")
-    return f"patched {prev['filename']} forward arrow -> {today['filename']}"
-
-
 def check_no_em_dashes(data: dict) -> None:
     bad = []
     for ed in data["editions"]:
@@ -254,15 +229,15 @@ def main() -> None:
     check_no_em_dashes(data)
     length_msg = check_length(data)
 
-    msg = patch_previous(data)
-
     og_msg = pit_extras.build_og_images(data)
     traders = set(pit_extras.trader_names(data))
+    navs = pit_extras.edition_navs(data)
     for ed in eds:
         path = ROOT / ed["filename"]
         text = path.read_text(encoding="utf-8")
         new = pit_extras.inject_og(text, ed, data["site_url"], pit_extras.og_image_for(ed))
         new = pit_extras.patch_v2(new, traders)
+        new = pit_extras.set_nav(new, navs[ed["filename"]])
         if new != text:
             path.write_text(new, encoding="utf-8")
 
@@ -281,8 +256,6 @@ def main() -> None:
     print(f"feed.xml     <- {len(eds)} item(s)")
     print(f"season.html  <- {len(pit_extras.all_results(data))} comps; {len(traders)} trader cards")
     print(og_msg)
-    if msg:
-        print(msg)
     if length_msg:
         print(length_msg)
 
