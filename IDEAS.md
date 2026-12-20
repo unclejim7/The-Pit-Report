@@ -6,6 +6,10 @@ file; it's for build sessions.
 
 ## Next up (best bang for the buck)
 
+**On hold (Dec 20):** the edition got crowded, so PR #13 slimmed it down. No new
+features on the daily edition until it's had a few weeks to breathe; anything
+new goes on its own page or the Season page, not the edition.
+
 1. **A picture with the chat post.** Build writes `og/latest.png` (today's
    preview card). Add one Shortcut step so the morning iMessage arrives with the
    image above the text. Posts with pictures get opened; walls of text get
@@ -50,6 +54,8 @@ file; it's for build sessions.
 
 ## Shipped
 
+- PR #13: slimmer edition (no ticker or stat strip, Tape and odds moved to Season · Tonight, Power as a one-line link)
+- PR #12: Sunday jump-bar fix
 - PR #10: iMessage auto-post (chat.txt + Shortcut), The Pit Line odds, Trader vs Trader, Season 2 rollover and Record Book, data guardrails
 - PR #8: Milestone watch, The Receipts, Jab Hall of Fame, Tale of the Tape, Add to Home Screen
 - PR #6: Power Rankings, rivalries, badges, two-voice booth, Next up countdown, Pit Wrapped

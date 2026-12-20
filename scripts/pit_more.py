@@ -390,15 +390,23 @@ def power_section(data: dict, as_of: str) -> str | None:
   </section>"""
 
 
+def power_line(data: dict, as_of: str) -> str | None:
+    """Sunday one-liner: the top 3 and a link. The full board lives on season.html#power."""
+    rows = power_rankings(data, as_of)
+    if len(rows) < 3:
+        return None
+    top = " · ".join(f'#{i} <a href="{trader_href(t["name"])}">{e(t["name"])}</a>' for i, t in enumerate(rows[:3], 1))
+    return (f'<p class="slim-link"><span class="sl-label">📈 Power Rankings updated</span> {top} · '
+            f'<a href="season.html#power">Full rankings ›</a></p>')
+
+
 def patch_power(text: str, data: dict, ed: dict) -> str:
-    """Sunday v2 editions get the weekly Power Rankings (after the awards, or after the top story)."""
+    """Sunday v2 editions get a one-line Power Rankings link (after the awards, or after the top story)."""
     is_sunday = _d(ed["date"]).weekday() == 6
-    sec = power_section(data, ed["date"]) if is_sunday else None
+    sec = power_line(data, ed["date"]) if is_sunday else None
     anchor = r'<section class="awards".*?</section>' if '<section class="awards"' in text else r'<section class="top-story">.*?</section>'
     text = _set_auto(text, "power", sec, anchor)
-    chip = '<a href="#power"><span class="dot power"></span>Power</a>' if sec else None
-    return _set_auto(text, "power-chip", chip,
-                     r'<a href="#awards">.*?</a>' if '<a href="#awards">' in text else r'<div class="jumpbar-inner">')
+    return _set_auto(text, "power-chip", None, "")
 
 
 def next_up(ed: dict) -> list[tuple[str, str]]:
@@ -436,7 +444,7 @@ def season_sections(data: dict, final: bool = False) -> str:
     legend = "".join(f'<li><span class="bdg">{em}</span> {e(t)}</li>' for em, t in BADGE_INFO.values())
     return f"""
   <nav class="w-chips more-links" aria-label="More from the season">
-    <a class="w-chip" href="#power">📈 Power Rankings</a><a class="w-chip" href="#rivalries">⚔️ Rivalries</a>
+    {'<a class="w-chip" href="#tonight">🎯 Tonight</a>' if not final else ''}<a class="w-chip" href="#power">📈 Power Rankings</a><a class="w-chip" href="#rivalries">⚔️ Rivalries</a>
     <a class="w-chip" href="receipts.html">🧾 The Receipts</a><a class="w-chip" href="jabs.html">🗯️ Jab Hall of Fame</a>
     <a class="w-chip" href="records.html">📕 Record Book</a><a class="w-chip" href="compare.html">🥊 Trader vs Trader</a>{past_links()}
   </nav>

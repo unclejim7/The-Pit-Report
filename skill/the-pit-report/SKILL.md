@@ -34,8 +34,8 @@ Rivalries), every `trader-<name>.html` (with head-to-head records),
 `compare.html` (Trader vs Trader), `chat.txt` (the group chat post an iPhone
 Shortcut sends to iMessage), `season-N.html` for each finished season, the home-screen app files, the link-preview
 images in `og/`, and inside each edition: preview tags, trader-name links with
-badges, the copy button, Milestone watch, Tale of the Tape with The Pit Line odds, the Sunday Power
-Rankings block, the Next up countdown and the whole nav ribbon.
+badges, the copy button, a one-line Tonight link (to Milestone watch and Tale of the Tape with The Pit Line odds on season.html), the Sunday Power
+Rankings link, the Next up countdown and the whole nav ribbon.
 
 Never hand-edit `index.html`, `archive.html`, `feed.xml`, `season.html`,
 `wrapped.html`, `receipts.html`, `jabs.html`, `records.html`, `compare.html`,
@@ -64,7 +64,7 @@ daily run.
    biggest story across the whole gap; The Call scores every call made in the
    previous edition. Same word cap; cut roasts, never results.
 5. **Sunday check.** If today is Sunday, this is the **Sunday Awards** edition
-   (see Step 3). build.py adds the weekly Power Rankings block on its own.
+   (see Step 3). build.py adds a one-line Power Rankings link on its own; the full board is on season.html.
 6. **Wrapped check.** Dec 31: tease Pit Wrapped in the 30-second version
    ("Pit Wrapped drops tomorrow"). Jan 1: the top story's last bullet links it:
    `<a href="wrapped.html">Pit Wrapped 2026</a> is live: find your cards, post
@@ -109,12 +109,12 @@ than guessing, and keep it on the list so tomorrow's edition retries it.
 ## Step 3 · Write `YYYY-MM-DD.html` (v2 condensed format)
 
 **Readers skim. The whole edition must read in about 3 minutes: 600 to 800
-visible words, hard cap 850 (ticker not counted).** Count before you publish.
+visible words, hard cap 850.** Count before you publish.
 If you're over, cut roasts and storylines, never numbers in the result rows.
 
 Start from the newest edition that uses `<main class="pit2">` (No. 22, Dec 17,
 2026 is the first). Copy it and change content only: same `<head>`, nav,
-ticker, `.mast2` masthead, `.jumpbar`, comp sections, footer and theme script.
+`.mast2` masthead, `.jumpbar`, comp sections, footer and theme script.
 Older editions use the retired v1 layout; never copy them. Read
 `references/page-structure.md` for every block's markup.
 
@@ -123,11 +123,13 @@ Update:
 - Nav: leave the `<nav class="edition-nav">` block exactly as copied. build.py
   rewrites it on every page (date pager, Latest / Archive / Season tabs, theme
   toggle) from editions.json, so never edit it by hand.
-- Ticker: 5 to 7 short ALL CAPS items, then the exact same items again.
+- **No ticker and no stat strip.** They were cut to keep the edition lean (the
+  30-second version already says who won). build.py strips them if they appear.
 - `.mast2-meta`: `No. [N]`, `[Weekday], [Month D, YYYY]`, `Bone Daddy Crew`,
   and the read time (`[words ÷ 250, rounded to nearest] min read`; build.py prints the number).
 - `.jumpbar`: one chip per comp section on the page, then Crew Board and The
-  Call. Only link sections that exist today.
+  Call (Awards first on Sundays). Only link sections that exist today. Add no
+  other chips; the bar should stay short.
 - Footer: `The Pit Report · Vol. I, No. [N] · [Month D, YYYY]`.
 
 Page order:
@@ -136,8 +138,6 @@ Page order:
    - **The 30-second version** (`.tldr`): exactly 3 or 4 bullets, each one line
      on a phone where possible. Whole story here; someone who reads only this
      box knows what happened and what's on tonight.
-   - **Strip** (`.strip`): 4 tiles: each finished comp's winner (Crypto Daily
-     first), crew comps finished or a streak, and BTC.
 1a. **Sunday only: Sunday Awards** (`<section class="awards" id="awards">`),
    right after the top story, with an `Awards` chip first in the jump bar
    (`<span class="dot awards"></span>`). Exactly 4 awards for the week that
@@ -167,9 +167,10 @@ Page order:
    - `Tonight` / upcoming phase: time, matchup, who from the crew is entered.
    - Optional `.fine` line for carryovers or missing data.
    A comp with nothing finished, live or upcoming today does not get a section.
-   build.py adds **Milestone watch** inside the top story and **Tale of the
-   Tape** before Storylines on its own. Feel free to riff on a milestone in a
-   roast, but don't restate the block.
+   Milestone watch and Tale of the Tape (with odds) live on the Season page's
+   Tonight section, not the edition; build.py adds a one-line "Tonight" link
+   under the 30-second version. Riff on a milestone or the line in a roast if
+   it's good, but don't rebuild those blocks in the edition.
 3. **Storylines** (`.stories`): exactly 2 cards, 45 words max each. Usually
    streaks (`gold`) and Jab of the Day (`hot`, quote the jab).
 4. **Crew Board** (`.comp.crew`): crew comp profit, best to worst, one roast
@@ -303,8 +304,8 @@ python3 scripts/build.py
 
 It rewrites the nav ribbon on every edition (so yesterday's forward arrow goes
 live), renders today's link-preview image, adds preview tags, trader links,
-badges, the copy button, Milestone watch, Tale of the Tape, the Next up
-countdown and (Sundays) the Power Rankings to the edition, copies it to
+badges, the copy button, the Tonight link, the Next up countdown and (Sundays)
+the one-line Power Rankings link to the edition, strips any ticker or stat strip, copies it to
 `index.html`, regenerates `archive.html`, `feed.xml`, `season.html`,
 `wrapped.html`, `receipts.html`, `jabs.html`, `records.html`, `compare.html`,
 `chat.txt` and the trader cards, and checks for em dashes, missing files and
