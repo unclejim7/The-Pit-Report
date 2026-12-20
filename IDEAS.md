@@ -4,7 +4,26 @@ A running list of upgrades. Newest thinking at the top of each section. When
 one ships, move it to "Shipped" with the PR number. Daily runs never touch this
 file; it's for build sessions.
 
-## Next up (best bang for the buck)
+## Simplify (weekly review, Dec 20)
+
+1. **One "Today" box instead of three mentions.** The 30-second version's
+   "Today:" bullet, the Next up countdown and the Tonight link all say what's on
+   tonight. Fold the Tonight link into the Next up box and drop the "Today:"
+   bullet. Removes one box and one bullet from the top of every edition.
+2. **Crew Board: roast only who moved.** It's the longest section every day
+   (135 to 163 words) and the inactive four (StankGravy, nagurski,
+   PoliticallyCorrect, PindaV69er) get a fresh "does nothing" joke daily. Give
+   non-movers a plain row, and cut the Global board paragraph to changes only
+   ("CrucialTaunt #1, Nth straight edition" repeats every day). Saves about 60
+   words a day.
+3. **Storylines down to Jab of the Day.** The "Streaks" card repeats the
+   30-second version and the Crew Board (crew streak, board position). Keep the
+   jab card, which is the best-read thing on the page, and drop Streaks.
+   Removes one card and about 35 words.
+
+No bugs found: newest edition, season.html and a trader card are clean at
+390px (no sideways scroll, no script errors).
+
 
 **On hold (Dec 20):** the edition got crowded, so PR #13 slimmed it down. No new
 features on the daily edition until it's had a few weeks to breathe; anything
