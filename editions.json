@@ -1,8 +1,340 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 24,
+  "latest_edition": 25,
   "editions": [
+    {
+      "edition": 25,
+      "date": "2026-12-20",
+      "day_of_week": "Sunday",
+      "filename": "2026-12-20.html",
+      "headline": "\"Talk to Me at the Close\": SlowPonies Talks, Wins Crew Comp by $14,336",
+      "teaser": "SlowPonies wins the Bone Daddy Crypto Daily at +$4,413 hours after Uncle_Jim told him \"Talk to me at the close,\" snapping Jim's crew streak at W3. Jim wipes out in College Football at −$10,000, then wins NFL Saturday at +$3,992 and Late Night. XgonGivIt2ya takes CFB and the Sunday MVP.",
+      "stats": {
+        "btc": 46480,
+        "winner": "SlowPonies",
+        "winner_pnl": 4412.65,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "SlowPonies W1 (crew) · Uncle_Jim NFL W1 · Uncle_Jim Late Night W1",
+        "crew_comps_finished": 53,
+        "comps": [
+          {
+            "name": "Crypto Daily, Sat Dec 19",
+            "id": "5e5a79ce-7484-4bfe-9941-05888cd0d8f2",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 4412.65,
+            "field": 3,
+            "uncle_jim_rank": 3
+          },
+          {
+            "name": "College Football Saturday, Dec 19",
+            "id": "f4e53741-a0e4-4b76-82d8-4c6d12e263c0",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 921,
+            "field": 5,
+            "uncle_jim_rank": 5
+          },
+          {
+            "name": "NFL Saturday, Dec 19",
+            "id": "7652508b-b02c-47dd-b529-469e4cfd3235",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 3992,
+            "field": 6,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Sat Dec 19",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Sun Dec 20",
+            "id": "4c4adc13-09c7-40ce-9d09-a59917586cf2",
+            "status": "live",
+            "starts": "2026-12-20T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim",
+              "CrucialTaunt"
+            ]
+          },
+          {
+            "name": "NFL Sunday, Dec 20",
+            "id": "ab87439a-9bdc-456d-bfb6-4cd7d623b841",
+            "status": "upcoming",
+            "starts": "2026-12-20T12:00:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Sun Dec 20",
+            "id": "2f41b66e-e3fa-41ce-8e14-5f5241e812f9",
+            "status": "upcoming",
+            "starts": "2026-12-20T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Mon Dec 21",
+            "id": "95cf0c73-2521-4f73-b8ca-4cc59e038deb",
+            "status": "upcoming",
+            "starts": "2026-12-21T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Sat Dec 19",
+            "type": "crypto-daily",
+            "field": 3,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "SlowPonies",
+                "pnl": 4413,
+                "roast": "\"Below $47,000,\" cashed by 3 PM. Then just waited for the close. As requested."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": -250,
+                "roast": "Entered at 1:37 PM to lose $250 and lecture Jim. Worth it."
+              },
+              {
+                "rank": 3,
+                "trader": "Uncle_Jim",
+                "pnl": -9923,
+                "roast": "Asked for a meeting at the close. Showed up with $77."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Sat Dec 19",
+            "type": "late-night",
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": null,
+                "roast": "The $2,500 prize posted at midnight. Night Jim covered a fraction of Day Jim's tab."
+              }
+            ]
+          },
+          {
+            "comp": "NFL Saturday, Dec 19",
+            "type": "nfl",
+            "field": 6,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 3992,
+                "roast": "Bills money line, cashed. \"Just when I thought I was out.\" Not out. Never out."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 394,
+                "roast": "Sent seven chirps, earned $394. About $56 apiece."
+              },
+              {
+                "rank": 3,
+                "trader": "SlowPonies",
+                "pnl": 91,
+                "roast": "Green. Barely. Avoided last, which the Booth bet against."
+              },
+              {
+                "rank": 4,
+                "trader": "StankGravy",
+                "pnl": 0,
+                "roast": "Signed in. Stared. Signed out."
+              },
+              {
+                "rank": 5,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0,
+                "roast": "Flavorless."
+              },
+              {
+                "rank": 6,
+                "trader": "PindaV69er",
+                "pnl": 0,
+                "roast": "Tied with the furniture, lost the tiebreak."
+              }
+            ]
+          },
+          {
+            "comp": "College Football Saturday, Dec 19",
+            "type": "cfb",
+            "field": 5,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 921,
+                "roast": "Traded first place with Jim all day, then Jim left the building."
+              },
+              {
+                "rank": 2,
+                "trader": "SlowPonies",
+                "pnl": 452,
+                "roast": "Snuck in unannounced. Cashed. Rare double-green Saturday."
+              },
+              {
+                "rank": 3,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0,
+                "roast": "Third place for being present. Participation ribbon earned."
+              },
+              {
+                "rank": 4,
+                "trader": "PindaV69er",
+                "pnl": 0,
+                "roast": "See above, minus the ribbon."
+              },
+              {
+                "rank": 5,
+                "trader": "Uncle_Jim",
+                "pnl": -10000,
+                "roast": "Every dollar. To the penny. The accountant balanced it to zero."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": 2705
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": 1464
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 24,
+            "profit": -4363
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -18511
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 14,
+            "profit": -26040
+          },
+          {
+            "name": "SlowPonies",
+            "won": 11,
+            "profit": -53211
+          }
+        ],
+        "booth": {
+          "day_hits": 1,
+          "day_calls": 4,
+          "season_hits": 48,
+          "season_calls": 92
+        },
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Saturday crew comp. Third of three at −$9,923",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim finishes CFB Saturday green. −$10,000",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "XgonGivIt2ya finishes NFL Saturday green despite the pregame hole. +$394",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies finishes NFL Saturday last. He was third at +$91",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Talk to me at the close.",
+            "comp": "Crypto Daily, Sat Dec 19",
+            "time": "6:42 PM"
+          },
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Selling higher is also allowed.",
+            "comp": "Crypto Daily, Sat Dec 19"
+          }
+        ],
+        "awards": [
+          {
+            "award": "MVP",
+            "winner": "XgonGivIt2ya",
+            "note": "Five titles in six days: three Late Nights, NFL Thursday, CFB Saturday. Net −$1,693, the best week among the regulars. Bar is on the floor."
+          },
+          {
+            "award": "Bust of the Week",
+            "winner": "Uncle_Jim",
+            "note": "Seven titles AND six near-total wipeouts. Roughly −$37,926 before Saturday's Late Night. Most decorated bankruptcy in crew history."
+          },
+          {
+            "award": "Jab of the Week",
+            "winner": "Uncle_Jim",
+            "note": "\"Talk to me at the close.\" SlowPonies did: +$4,413 to Jim's −$9,923. Call your shot, then miss the building."
+          },
+          {
+            "award": "Biggest Choke",
+            "winner": "SlowPonies",
+            "note": "Thursday: led the crew comp at +$875 by 11 AM, finished −$3,525. Led NFL Thursday early, finished last at −$7,431."
+          }
+        ]
+      }
+    },
     {
       "edition": 24,
       "date": "2026-12-19",
