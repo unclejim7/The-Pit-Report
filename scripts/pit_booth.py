@@ -103,6 +103,54 @@ def patch_watch(text: str, data: dict, ed: dict) -> str:
     return _set_auto(text, "watch", inner, r'<section class="top-story">.*?(?=\n\s*</section>)')
 
 
+TICKER_RE = re.compile(r'\n?<div class="ticker-wrap".*?</div>\s*</div>\n?', re.S)
+STRIP_RE = re.compile(r'\n[ \t]*<div class="strip">\n(?:[ \t]*<div class="strip-item">.*?</div></div>\n)+[ \t]*</div>')
+
+
+def slim(text: str, ed: dict, newest: bool) -> str:
+    """v2 editions: drop the ticker and the top-story stat strip (the 30-second version covers both), move
+    Milestone watch and Tale of the Tape off the edition (season.html#tonight has them), and on the newest
+    edition only, link there under the 30-second version."""
+    text = TICKER_RE.sub("\n", text, count=1)
+    top = re.search(r'<section class="top-story">.*?</section>', text, re.S)
+    if top:
+        text = text[:top.start()] + STRIP_RE.sub("", top.group(0), count=1) + text[top.end():]
+    for key in ("watch", "tape", "tape-chip"):
+        text = _set_auto(text, key, None, "")
+    link = None
+    if newest and has_upcoming(ed):
+        link = ('<p class="slim-link"><span class="sl-label">🎯 Tonight</span> Odds, matchups and milestones to watch · '
+                '<a href="season.html#tonight">See the line ›</a></p>')
+    return _set_auto(text, "tonight-link", link, r'<!-- auto:nextup:end -->' if "auto:nextup:end" in text
+                     else r'<div class="tldr">.*?</ul>\s*</div>')
+
+
+def has_upcoming(ed: dict) -> bool:
+    return any(c.get("status") in ("upcoming", "live") for c in ed.get("stats", {}).get("comps", []))
+
+
+def tonight_section(data: dict) -> str:
+    """Season page block: Milestone watch plus Tale of the Tape for the newest edition's upcoming comps."""
+    ed = data["editions"][0]
+    lines = milestones(data, ed["date"])
+    tape = tape_section(data, ed) or ""
+    tape = tape.replace('id="tape"', 'id="tape-board"')
+    if not lines and not tape:
+        return ""
+    watch = ""
+    if lines:
+        watch = ('<div class="watch"><div class="watch-label">Milestone watch</div><ul>'
+                 + "".join(f"<li>{x}</li>" for x in lines) + "</ul></div>")
+    return f"""
+  <section id="tonight">
+    <h3 class="section-head">🎯 Tonight</h3>
+    <p class="dek">As of <a href="{ed["filename"]}">No. {ed["edition"]}</a>. Odds, head to head and what's on the line.</p>
+    {watch}
+    {tape}
+  </section>
+"""
+
+
 # ---------------------------------------------------------------- Tale of the Tape
 
 def tape_comps(ed: dict) -> list[dict]:

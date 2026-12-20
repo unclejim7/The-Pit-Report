@@ -14,7 +14,7 @@ PitViper sim trading competitions. All money is simulated.
 | `archive.html` | Searchable list of every edition |
 | `editions.json` | Edition index: number, date, headline, teaser, stats |
 | `feed.xml` | RSS feed |
-| `season.html` | Season standings: Power Rankings, rivalries, titles, crew profit, records, awards, Booth scorecard |
+| `season.html` | Season standings: Tonight (odds, Tale of the Tape, Milestone watch), Power Rankings, rivalries, titles, crew profit, records, awards, Booth scorecard |
 | `trader-<name>.html` | One card per trader: badges, power rank, head to head, record, results, roasts |
 | `wrapped.html` | Pit Wrapped: year-in-review story cards per trader, saved as images (tab goes live Dec 31) |
 | `receipts.html` | The Receipts: every graded call, the Booth's record by trader |

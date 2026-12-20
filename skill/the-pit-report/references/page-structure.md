@@ -27,19 +27,14 @@ Budget: 600 to 800 visible words, hard cap 850 (build.py enforces it).
 <link rel="alternate" type="application/rss+xml" title="The Pit Report RSS Feed" href="feed.xml">
 ```
 
-## Nav and ticker
+## Nav
 
 ```html
 <nav class="edition-nav" aria-label="The Pit Report">
   <!-- build.py replaces this whole block on every run; keep whatever was copied -->
 </nav>
 
-<div class="ticker-wrap" aria-hidden="true">
-  <div class="ticker-track">
-    <span>[SHORT ALL CAPS ITEM]</span><span class="ticker-dot">◆</span>
-    <!-- 5 to 7 items, then the SAME items again for a seamless loop -->
-  </div>
-</div>
+No ticker. (Retired Dec 2026 to keep the edition lean; build.py strips it.)
 ```
 
 ## Masthead and jump bar
@@ -71,7 +66,7 @@ Only include chips for sections that exist on the page today.
 
 Everything below lives in `<main class="pit2">`.
 
-### Top story, 30-second version, strip
+### Top story and 30-second version
 
 ```html
 <section class="top-story">
@@ -87,10 +82,7 @@ Everything below lives in `<main class="pit2">`.
     </ul>
   </div>
 
-  <div class="strip">
-    <div class="strip-item"><div class="strip-label">Crypto Daily</div><div class="strip-value">[Winner]</div><div class="strip-sub chg-up">+$X</div></div>
-    <!-- 4 tiles: comp winners first, then a crew stat or streak, then Bitcoin -->
-  </div>
+  <!-- no stat strip: retired, build.py strips it -->
 </section>
 ```
 
@@ -213,13 +205,12 @@ Skip any phase that has nothing in it.
   tabs and the theme toggle, worked out from editions.json
 - Badges inside trader names (🔥 hot streak, 👑 most titles, 💀 wipeout club,
   🧊 ice cold), computed as of each edition's date
-- `<!-- auto:power:start -->` Sunday Power Rankings section (after the awards)
-  plus its `Power` jump-bar chip
+- `<!-- auto:power:start -->` Sunday one-line Power Rankings link (after the awards)
 - `<!-- auto:nextup:start -->` Next up countdown under the 30-second version,
   from `starts` in `stats.comps`
-- `<!-- auto:watch:start -->` Milestone watch at the end of the top story
-- `<!-- auto:tape:start -->` Tale of the Tape before Storylines, plus its `Tape`
-  jump-bar chip, from `entrants` in `stats.comps`
+- `<!-- auto:tonight-link:start -->` newest edition only: one line linking to
+  season.html#tonight, where Milestone watch and Tale of the Tape (from
+  `entrants` in `stats.comps`) now live
 - `<!-- app:start -->` home-screen app tags in `<head>`
 
 Anything between `<!-- auto:...:start -->` and `<!-- auto:...:end -->` is

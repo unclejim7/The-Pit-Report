@@ -324,8 +324,7 @@ def main() -> None:
             new = pit_more.patch_badges(new, pit_more.badges(sd, ed["date"]))
             new = pit_more.patch_power(new, sd, ed)
             new = pit_more.patch_nextup(new, ed)
-            new = pit_booth.patch_watch(new, sd, ed)
-            new = pit_booth.patch_tape(new, sd, ed)
+            new = pit_booth.slim(new, ed, ed is eds[0])
         new = pit_booth.inject_app(new)
         new = pit_extras.set_nav(new, navs[ed["filename"]])
         if new != text:
@@ -335,7 +334,8 @@ def main() -> None:
     (ROOT / "archive.html").write_text(pit_booth.inject_app(build_archive(data)), encoding="utf-8")
     (ROOT / "feed.xml").write_text(build_feed(data), encoding="utf-8")
     (ROOT / "season.html").write_text(
-        pit_extras.build_season(pit_extras.season_data(data), FONTS, THEME_SCRIPT), encoding="utf-8")
+        pit_extras.build_season(pit_extras.season_data(data), FONTS, THEME_SCRIPT,
+                                tonight=pit_booth.tonight_section(pit_extras.season_data(data))), encoding="utf-8")
     for n in pit_extras.PAST_SEASONS:
         start = next(st for k, st, _ in pit_extras.SEASONS if k == n)
         (ROOT / f"season-{n}.html").write_text(

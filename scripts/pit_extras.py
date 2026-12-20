@@ -296,7 +296,8 @@ def page(title: str, desc: str, url: str, image: str, fonts: str, theme_script: 
 
 # ---------------------------------------------------------------- season page
 
-def build_season(data: dict, fonts: str, theme_script: str, filename: str = "season.html", final: bool = False) -> str:
+def build_season(data: dict, fonts: str, theme_script: str, filename: str = "season.html", final: bool = False,
+                 tonight: str = "") -> str:
     """data should already be one season (season_data)."""
     base = data["site_url"]
     label = f"Season {data.get('season', 1)}"
@@ -408,7 +409,7 @@ def build_season(data: dict, fonts: str, theme_script: str, filename: str = "sea
     <p class="dek">Every comp The Pit Report has recapped: {n_comps} final{"" if n_comps == 1 else "s"} across {len(eds)} edition{"" if len(eds) == 1 else "s"}. Tap any name for their card.</p>
     <div class="strip">{''.join(records)}</div>
   </section>
-
+{tonight}
 {more_sections}
   <section class="comp crew" id="crew-record">
     <div class="comp-top"><h2>Crew Comp Profit</h2><div class="comp-sub">Bone Daddy all-time{f" · record as of No. {rec_ed}" if rec_ed else ""}</div></div>
