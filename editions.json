@@ -1,8 +1,306 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 25,
+  "latest_edition": 26,
   "editions": [
+    {
+      "edition": 26,
+      "date": "2026-12-21",
+      "day_of_week": "Monday",
+      "filename": "2026-12-21.html",
+      "headline": "Uncle_Jim Wins Two, but King Kong SlowPonies Steals NFL Sunday by $1,604",
+      "teaser": "Uncle_Jim comes from behind at 10:43 PM to win the Bone Daddy Crypto Daily at +$2,749, then takes Late Night at +$209 over three people who never moved. SlowPonies wins NFL Sunday at +$3,951, declares himself King Kong, and runs his green streak to five comps.",
+      "stats": {
+        "btc": 45815,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 2748.97,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "Uncle_Jim W1 (crew) · Uncle_Jim Late Night W2 · SlowPonies NFL W1",
+        "crew_comps_finished": 54,
+        "comps": [
+          {
+            "name": "Crypto Daily, Sun Dec 20",
+            "id": "4c4adc13-09c7-40ce-9d09-a59917586cf2",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 2748.97,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "NFL Sunday, Dec 20",
+            "id": "ab87439a-9bdc-456d-bfb6-4cd7d623b841",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 3951,
+            "field": 6,
+            "uncle_jim_rank": 2
+          },
+          {
+            "name": "Late Night Crypto, Sun Dec 20",
+            "id": "2f41b66e-e3fa-41ce-8e14-5f5241e812f9",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 209,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Mon Dec 21",
+            "id": "95cf0c73-2521-4f73-b8ca-4cc59e038deb",
+            "status": "live",
+            "starts": "2026-12-21T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "NFL Monday, Dec 21",
+            "id": "cefa3d43-07f9-4068-8003-99fc7bbe2289",
+            "status": "upcoming",
+            "starts": "2026-12-21T19:15:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Mon Dec 21",
+            "id": "d1d7ecfd-db7d-4d21-8a9d-f2ff6167db53",
+            "status": "upcoming",
+            "starts": "2026-12-21T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 22",
+            "id": "19f6f93d-ef71-45cd-b5d8-003eed0ef50b",
+            "status": "upcoming",
+            "starts": "2026-12-22T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Sun Dec 20",
+            "type": "crypto-daily",
+            "field": 3,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 2749,
+                "roast": "Trailed from 2:41 PM to 10:43 PM. Then the accountant remembered the deadline."
+              },
+              {
+                "rank": 2,
+                "trader": "SlowPonies",
+                "pnl": 600,
+                "roast": "Jim jabbed him over a $20 trade while trailing. Then Jim stopped trailing."
+              },
+              {
+                "rank": 3,
+                "trader": "CrucialTaunt",
+                "pnl": -250,
+                "roast": "One early ticket, then a vow of silence. The monastery is hiring."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Sun Dec 20",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 209,
+                "roast": "Beat three empty chairs. Collected $2,500. Took a bow anyway."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0,
+                "roast": "Second by sitting still. Usually that wins him the prize."
+              },
+              {
+                "rank": 3,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0,
+                "roast": "Bronze medal in furniture."
+              },
+              {
+                "rank": 4,
+                "trader": "PindaV69er",
+                "pnl": 0,
+                "roast": "Lost to a man who made $209 by doing nothing about it."
+              }
+            ]
+          },
+          {
+            "comp": "NFL Sunday, Dec 20",
+            "type": "nfl",
+            "field": 6,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "SlowPonies",
+                "pnl": 3951,
+                "roast": "Called Green Bay to 28 points first, called himself King Kong, called the bank."
+              },
+              {
+                "rank": 2,
+                "trader": "Uncle_Jim",
+                "pnl": 2347,
+                "roast": "Took the lead in the evening. Gave it back before bed. Very polite."
+              },
+              {
+                "rank": 3,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0,
+                "roast": "Won this comp last Sunday. Defended the belt from a locked car."
+              },
+              {
+                "rank": 4,
+                "trader": "StankGravy",
+                "pnl": 0,
+                "roast": "The Booth begged for ONE trade. He left us on read."
+              },
+              {
+                "rank": 5,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0,
+                "roast": "A screensaver with a username."
+              },
+              {
+                "rank": 6,
+                "trader": "PindaV69er",
+                "pnl": 0,
+                "roast": "Jim asked him, \"You alive?\" The board says no."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": 2705
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": 1214
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 25,
+            "profit": -1614
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -18511
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 14,
+            "profit": -26040
+          },
+          {
+            "name": "SlowPonies",
+            "won": 11,
+            "profit": -52611
+          }
+        ],
+        "booth": {
+          "day_hits": 1,
+          "day_calls": 4,
+          "season_hits": 49,
+          "season_calls": 96
+        },
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Sunday crew comp over CrucialTaunt",
+            "about": [
+              "Uncle_Jim",
+              "CrucialTaunt"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "XgonGivIt2ya finishes NFL Sunday ahead of Uncle_Jim",
+            "about": [
+              "XgonGivIt2ya",
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "StankGravy places a trade in NFL Sunday",
+            "about": [
+              "StankGravy"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Late Night Sunday is won by someone other than Uncle_Jim",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "Somebody had to take it.",
+            "comp": "NFL Sunday, Dec 20"
+          },
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Somebody had to take it.",
+            "comp": "NFL Sunday, Dec 20"
+          },
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "+$794. Your move.",
+            "comp": "NFL Sunday, Dec 20"
+          },
+          {
+            "from": "Uncle_Jim",
+            "to": "PindaV69er",
+            "text": "You alive?",
+            "comp": "NFL Sunday, Dec 20"
+          }
+        ]
+      }
+    },
     {
       "edition": 25,
       "date": "2026-12-20",
