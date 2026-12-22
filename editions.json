@@ -1,8 +1,284 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 26,
+  "latest_edition": 27,
   "editions": [
+    {
+      "edition": 27,
+      "date": "2026-12-22",
+      "day_of_week": "Tuesday",
+      "filename": "2026-12-22.html",
+      "headline": "Uncle_Jim Wins Two Trophies, Loses $5,606 Doing It",
+      "teaser": "Uncle_Jim wins the Bone Daddy Crypto Daily by $9.39 and NFL Monday at +$3,876, then finishes last in Late Night at −$9,491 to three traders who never moved. SlowPonies wipes out $10,000 in the crew comp one day after crowning himself King Kong.",
+      "stats": {
+        "btc": 44775,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 9.39,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "Uncle_Jim W2 (crew) · Uncle_Jim NFL W1 · XgonGivIt2ya Late Night W1",
+        "crew_comps_finished": 55,
+        "comps": [
+          {
+            "name": "Crypto Daily, Mon Dec 21",
+            "id": "95cf0c73-2521-4f73-b8ca-4cc59e038deb",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 9.39,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "NFL Monday, Dec 21",
+            "id": "cefa3d43-07f9-4068-8003-99fc7bbe2289",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 3876,
+            "field": 6,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Mon Dec 21",
+            "id": "d1d7ecfd-db7d-4d21-8a9d-f2ff6167db53",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 0,
+            "field": 4,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 22",
+            "id": "19f6f93d-ef71-45cd-b5d8-003eed0ef50b",
+            "status": "live",
+            "starts": "2026-12-22T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Tue Dec 22",
+            "id": "4a6d01ac-01cf-4376-b43b-fdc35067349d",
+            "status": "upcoming",
+            "starts": "2026-12-22T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Wed Dec 23",
+            "id": "d5473b61-bab7-49a5-9154-13ba088453ef",
+            "status": "upcoming",
+            "starts": "2026-12-23T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Mon Dec 21",
+            "type": "crypto-daily",
+            "field": 3,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 9.39,
+                "roast": "A crew title worth less than a Chipotle bowl. Crew title No. 26."
+              },
+              {
+                "rank": 2,
+                "trader": "CrucialTaunt",
+                "pnl": 0.0,
+                "roast": "Entered at 5:56 PM, never traded, held first for six minutes."
+              },
+              {
+                "rank": 3,
+                "trader": "SlowPonies",
+                "pnl": -10000.0,
+                "roast": "Up $1,289 at 5:52 PM. King Kong fell off the building."
+              }
+            ]
+          },
+          {
+            "comp": "NFL Monday, Dec 21",
+            "type": "nfl",
+            "field": 6,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 3876.0,
+                "roast": "Patriots at Chiefs, balanced to the penny. Then he went to Late Night."
+              },
+              {
+                "rank": 2,
+                "trader": "SlowPonies",
+                "pnl": 2228.0,
+                "roast": "Two straight Monday titles. The third one got audited."
+              },
+              {
+                "rank": 3,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Saved his energy for winning Late Night at nothing."
+              },
+              {
+                "rank": 4,
+                "trader": "StankGravy",
+                "pnl": 0.0,
+                "roast": "Still guarding the crew lead by refusing to play."
+              },
+              {
+                "rank": 5,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Flavorless."
+              },
+              {
+                "rank": 6,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Last by alphabet, not effort. There was no effort."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Mon Dec 21",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Fourth Late Night title in eight days. Never touched a button."
+              },
+              {
+                "rank": 2,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Silver in competitive sitting. Up from bronze Sunday."
+              },
+              {
+                "rank": 3,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Fourth straight $0. The man is a rounding error with a login."
+              },
+              {
+                "rank": 4,
+                "trader": "Uncle_Jim",
+                "pnl": -9491.0,
+                "roast": "Briefly in first. Finished last to three empty chairs."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": 2705
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": 1214
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 26,
+            "profit": -1605
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -18511
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 14,
+            "profit": -26040
+          },
+          {
+            "name": "SlowPonies",
+            "won": 11,
+            "profit": -62611
+          }
+        ],
+        "booth": {
+          "day_hits": 1,
+          "day_calls": 4,
+          "season_hits": 50,
+          "season_calls": 100
+        },
+        "calls_graded": [
+          {
+            "call": "SlowPonies wins NFL Monday for the third straight week",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim finishes NFL Monday in the red",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night again for W3",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "PindaV69er finishes both of tonight's comps at exactly $0",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "hit"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Rough day.",
+            "comp": "Crypto Daily, Mon Dec 21"
+          },
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "Good one.",
+            "comp": "Crypto Daily, Mon Dec 21",
+            "time": "9:26 PM"
+          }
+        ]
+      }
+    },
     {
       "edition": 26,
       "date": "2026-12-21",
