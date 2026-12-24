@@ -1,8 +1,265 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 28,
+  "latest_edition": 29,
   "editions": [
+    {
+      "edition": 29,
+      "date": "2026-12-24",
+      "day_of_week": "Thursday",
+      "filename": "2026-12-24.html",
+      "headline": "XgonGivIt2ya Wins the Crew Comp at +$234 While Four Rivals Burn $30,997",
+      "teaser": "XgonGivIt2ya enters the Bone Daddy Crypto Daily at 7:04 PM and wins at +$234 while SlowPonies, Uncle_Jim and nagurski all wipe out. Uncle_Jim goes from +$666 to −$9,999, then wins Late Night at +$638 for W2.",
+      "stats": {
+        "btc": 47576,
+        "winner": "XgonGivIt2ya",
+        "winner_pnl": 234.42,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "XgonGivIt2ya W1 (crew) · Uncle_Jim Late Night W2 · Uncle_Jim NFL W1",
+        "crew_comps_finished": 57,
+        "comps": [
+          {
+            "name": "Crypto Daily, Wed Dec 23",
+            "id": "d5473b61-bab7-49a5-9154-13ba088453ef",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 234.42,
+            "field": 5,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Late Night Crypto, Wed Dec 23",
+            "id": "d2e3298a-8719-4e08-aa30-be57f398dd38",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 638,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Thu Dec 24",
+            "id": "161242d1-2903-447e-8727-bf9e5592f0e8",
+            "status": "live",
+            "starts": "2026-12-24T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "NFL Thursday, Dec 24",
+            "id": "aa19d493-3989-4ffb-b024-13535551f104",
+            "status": "upcoming",
+            "starts": "2026-12-24T19:15:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Thu Dec 24",
+            "id": "dfe13e74-9d54-475a-b771-5de465bf74fc",
+            "status": "upcoming",
+            "starts": "2026-12-24T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Fri Dec 25",
+            "id": "85de8e23-c978-42a5-bc6a-4adbd951ff97",
+            "status": "upcoming",
+            "starts": "2026-12-25T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Wed Dec 23",
+            "type": "crypto-daily",
+            "field": 5,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 234.42,
+                "roast": "Entered at 7:04 PM, won with lunch money. Crew title No. 15."
+              },
+              {
+                "rank": 2,
+                "trader": "CrucialTaunt",
+                "pnl": -1000,
+                "roast": "Lost a grand and got silver. Granny found reverse."
+              },
+              {
+                "rank": 3,
+                "trader": "SlowPonies",
+                "pnl": -9998,
+                "roast": "Third straight crew wipeout. Saved two dollars this time. Growth."
+              },
+              {
+                "rank": 4,
+                "trader": "Uncle_Jim",
+                "pnl": -9999,
+                "roast": "Up $666 at 8:41 PM. Kept one dollar. The CPA calls it a reserve."
+              },
+              {
+                "rank": 5,
+                "trader": "nagurski",
+                "pnl": -10000,
+                "roast": "Entered at 3:23 PM. Left at exactly zero. A very clean audit."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Wed Dec 23",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 638,
+                "roast": "Lost $9,999 at dinner, won $2,500 prize money by midnight. Tax-loss harvesting."
+              },
+              {
+                "rank": 2,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0,
+                "roast": "Silver without a single click. Peak efficiency, zero flavor."
+              },
+              {
+                "rank": 3,
+                "trader": "PindaV69er",
+                "pnl": 0,
+                "roast": "Sixth straight $0. The laptop is a paperweight now."
+              },
+              {
+                "rank": 4,
+                "trader": "XgonGivIt2ya",
+                "pnl": -62,
+                "roast": "Told Jim \"We miss you on the board.\" Then finished below the empty chairs."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": 261
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 27,
+            "profit": -4862
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -7295
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -18511
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 15,
+            "profit": -25805
+          },
+          {
+            "name": "SlowPonies",
+            "won": 11,
+            "profit": -82609
+          }
+        ],
+        "booth": {
+          "day_hits": 4,
+          "day_calls": 4,
+          "season_hits": 56,
+          "season_calls": 108
+        },
+        "calls_graded": [
+          {
+            "call": "XgonGivIt2ya places a trade in Late Night for the second straight night",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim wins Late Night again for W2",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "PindaV69er finishes Late Night at exactly $0",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies enters the Wednesday Crypto Daily",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "You gonna trade, or just watch?",
+            "comp": "Crypto Daily, Wed Dec 23",
+            "time": "8:05 PM"
+          },
+          {
+            "from": "Uncle_Jim",
+            "to": "SlowPonies",
+            "text": "Cannonball!",
+            "comp": "Crypto Daily, Wed Dec 23",
+            "time": "9:44 PM"
+          },
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "We miss you on the board.",
+            "comp": "Late Night Crypto, Wed Dec 23"
+          }
+        ]
+      }
+    },
     {
       "edition": 28,
       "date": "2026-12-23",
