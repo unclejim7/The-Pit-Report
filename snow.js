@@ -1,4 +1,4 @@
-/* The Pit Report: holiday snow, plus Santa and his reindeer flying across the masthead. Falls Dec 1 through Jan 1 (Central time), then turns itself off.
+/* The Pit Report: holiday snow, plus Christmas lights along the top and Santa and his reindeer flying across the masthead. Falls Dec 1 through Jan 1 (Central time), then turns itself off.
    Skipped for anyone with "reduce motion" on. Never blocks taps or scrolling. */
 (function () {
   var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }));
@@ -52,8 +52,8 @@
     if (!head) return;
     var css = document.createElement('style');
     css.textContent =
-      'header.has-santa{position:relative;padding-top:70px}' +
-      '.santa-sky{position:absolute;left:0;right:0;top:4px;height:66px;overflow:hidden;pointer-events:none}' +
+      'header.has-santa{position:relative;padding-top:96px}' +
+      '.santa-sky{position:absolute;left:0;right:0;top:30px;height:66px;overflow:hidden;pointer-events:none}' +
       '.santa-fly{position:absolute;top:24px;left:100%;display:flex;align-items:flex-end;gap:2px;white-space:nowrap;' +
         'font-size:26px;line-height:1;animation:santa-cross 16s linear infinite}' +
       '.santa-fly .deer{display:inline-block;animation:santa-bob 0.9s ease-in-out infinite alternate}' +
@@ -73,6 +73,40 @@
     head.classList.add('has-santa');
     head.insertBefore(sky, head.firstChild);
   }
-  function go() { start(); santa(); }
+  function lights() {
+    var head = document.querySelector('header.mast2, header.masthead');
+    if (!head) return;
+    var css = document.createElement('style');
+    css.textContent =
+      '.xmas-lights{position:absolute;left:0;right:0;top:0;height:38px;pointer-events:none;overflow:hidden}' +
+      '.xmas-lights svg{position:absolute;left:0;top:0;width:100%;height:30px}' +
+      '.xmas-lights .bulb{position:absolute;width:9px;height:13px;margin-left:-4.5px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;' +
+        'background:currentColor;box-shadow:0 0 8px 2px currentColor;animation:xmas-tw 1.6s ease-in-out infinite alternate}' +
+      '.xmas-lights .bulb::before{content:"";position:absolute;left:2px;top:-4px;width:5px;height:5px;border-radius:1px;background:#3a3f4b}' +
+      '@keyframes xmas-tw{0%{opacity:1}100%{opacity:.35;box-shadow:0 0 2px 0 currentColor}}';
+    document.head.appendChild(css);
+    var box = document.createElement('div');
+    box.className = 'xmas-lights';
+    box.setAttribute('aria-hidden', 'true');
+    head.insertBefore(box, head.firstChild);
+    var colors = ['#e8323c', '#2fb35a', '#f5c518', '#3d7bff', '#ff7ad9'];
+    function draw() {
+      var w = head.clientWidth, gap = 34, n = Math.max(6, Math.floor(w / gap)), step = w / n, pts = [], html = '';
+      for (var i = 0; i <= n; i++) {
+        var x = i * step, y = 4 + (i % 2 ? 0 : 6);
+        pts.push(x.toFixed(1) + ',' + y);
+        if (i < n) {
+          var bx = x + step / 2, by = 4 + 3 + 5;
+          html += '<span class="bulb" style="left:' + bx.toFixed(1) + 'px;top:' + by + 'px;color:' + colors[i % colors.length] +
+            ';animation-delay:' + ((i * 0.37) % 1.6).toFixed(2) + 's"></span>';
+        }
+      }
+      box.innerHTML = '<svg viewBox="0 0 ' + w + ' 30" preserveAspectRatio="none"><polyline points="' + pts.join(' ') +
+        '" fill="none" stroke="#555b68" stroke-width="1.5"/></svg>' + html;
+    }
+    draw();
+    window.addEventListener('resize', draw);
+  }
+  function go() { start(); lights(); santa(); }
   if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
