@@ -1,4 +1,4 @@
-/* The Pit Report: holiday snow. Falls Dec 1 through Jan 1 (Central time), then turns itself off.
+/* The Pit Report: holiday snow, plus Santa and his reindeer flying across the masthead. Falls Dec 1 through Jan 1 (Central time), then turns itself off.
    Skipped for anyone with "reduce motion" on. Never blocks taps or scrolling. */
 (function () {
   var now = new Date(new Date().toLocaleString('en-US', { timeZone: 'America/Chicago' }));
@@ -47,5 +47,32 @@
     window.addEventListener('resize', size);
     requestAnimationFrame(frame);
   }
-  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+  function santa() {
+    var head = document.querySelector('header.mast2, header.masthead');
+    if (!head) return;
+    var css = document.createElement('style');
+    css.textContent =
+      'header.has-santa{position:relative;padding-top:70px}' +
+      '.santa-sky{position:absolute;left:0;right:0;top:4px;height:66px;overflow:hidden;pointer-events:none}' +
+      '.santa-fly{position:absolute;top:24px;left:100%;display:flex;align-items:flex-end;gap:2px;white-space:nowrap;' +
+        'font-size:26px;line-height:1;animation:santa-cross 16s linear infinite}' +
+      '.santa-fly .deer{display:inline-block;animation:santa-bob 0.9s ease-in-out infinite alternate}' +
+      '.santa-fly .deer:nth-child(2){animation-delay:.3s}.santa-fly .deer:nth-child(3){animation-delay:.6s}' +
+      '.santa-fly .rein{width:18px;height:2px;margin:0 2px 10px;background:#b3202c;border-radius:2px}' +
+      '.santa-fly .ride{position:relative;display:inline-block;font-size:34px;animation:santa-bob 1.1s ease-in-out infinite alternate}' +
+      '.santa-fly .ride .claus{position:absolute;left:6px;top:-18px;font-size:26px}' +
+      '@keyframes santa-cross{0%{transform:translateX(0)}70%{transform:translateX(calc(-100vw - 320px))}100%{transform:translateX(calc(-100vw - 320px))}}' +
+      '@keyframes santa-bob{from{transform:translateY(0)}to{transform:translateY(-5px)}}';
+    document.head.appendChild(css);
+    var sky = document.createElement('div');
+    sky.className = 'santa-sky';
+    sky.setAttribute('aria-hidden', 'true');
+    sky.innerHTML = '<div class="santa-fly"><span class="deer">\ud83e\udd8c</span><span class="deer">\ud83e\udd8c</span>' +
+      '<span class="deer">\ud83e\udd8c</span><span class="rein"></span>' +
+      '<span class="ride"><span class="claus">\ud83c\udf85</span>\ud83d\udef7</span></div>';
+    head.classList.add('has-santa');
+    head.insertBefore(sky, head.firstChild);
+  }
+  function go() { start(); santa(); }
+  if (document.body) go(); else document.addEventListener('DOMContentLoaded', go);
 })();
