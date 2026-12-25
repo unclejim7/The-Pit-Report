@@ -40,7 +40,7 @@ Rankings link, the Next up countdown and the whole nav ribbon.
 Never hand-edit `index.html`, `archive.html`, `feed.xml`, `season.html`,
 `wrapped.html`, `receipts.html`, `jabs.html`, `records.html`, `compare.html`,
 `chat.txt`, `season-*.html`, `manifest.webmanifest`, `trader-*.html`, the icons in `assets/`, anything in `og/`, or anything between
-`<!-- auto:...:start -->` and `<!-- auto:...:end -->` markers. Never edit `pit.js` or `scripts/` on a
+`<!-- auto:...:start -->` and `<!-- auto:...:end -->` markers. Never edit `pit.js`, `snow.js` or `scripts/` on a
 daily run.
 
 ---
