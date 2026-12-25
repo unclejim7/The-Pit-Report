@@ -27,7 +27,7 @@ PitViper sim trading competitions. All money is simulated.
 | `og/` | Link-preview images (one per edition, plus `default.png`) |
 | `style.css` | Shared styles, matched to the PitViper app's colors and fonts |
 | `pit.js` | "Copy for the group chat" button, Next up countdown, Wrapped card saving |
-| `snow.js` | Holiday snow, Christmas lights plus Santa and reindeer over the masthead, Dec 1 through Jan 1 (Central), off for "reduce motion" |
+| `snow.js` | New Year and Season 2 countdown, holiday snow, Christmas lights plus Santa and reindeer over the masthead, Dec 1 through Jan 1 (Central), off for "reduce motion" |
 | `scripts/build.py` | Regenerates everything generated (index, archive, feed, season, trader cards, previews) |
 | `scripts/pit_extras.py` | Season page, trader cards, preview images and tags, nav ribbon |
 | `scripts/pit_more.py` | Power Rankings, rivalries, badges, Next up countdown, Pit Wrapped |
