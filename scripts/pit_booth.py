@@ -443,6 +443,7 @@ APP_HEAD = ('<!-- app:start -->\n'
             '  <meta name="mobile-web-app-capable" content="yes">\n'
             '  <meta name="apple-mobile-web-app-title" content="Pit Report">\n'
             '  <meta name="apple-mobile-web-app-status-bar-style" content="default">\n'
+            '  <script src="snow.js" defer></script>\n'
             '  <!-- app:end -->')
 
 
