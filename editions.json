@@ -1,8 +1,318 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 30,
+  "latest_edition": 31,
   "editions": [
+    {
+      "edition": 31,
+      "date": "2026-12-26",
+      "day_of_week": "Saturday",
+      "filename": "2026-12-26.html",
+      "headline": "SlowPonies Steals Christmas at +$2,139 While Uncle_Jim Wipes Out, Then Wins Twice",
+      "teaser": "SlowPonies wins the Christmas Crypto Daily at +$2,139 and kills XgonGivIt2ya's W2, while Uncle_Jim and CrucialTaunt wipe out. Jim bounces back to win NFL Christmas at +$3,427 and Late Night at +$385.",
+      "stats": {
+        "btc": 48930,
+        "winner": "SlowPonies",
+        "winner_pnl": 2138.76,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 0,
+        "uncle_jim_rank": 1,
+        "streak": "SlowPonies W1 (crew) · Uncle_Jim NFL W1 · Uncle_Jim Late Night W1",
+        "crew_comps_finished": 59,
+        "comps": [
+          {
+            "name": "Crypto Daily, Fri Dec 25",
+            "id": "85de8e23-c978-42a5-bc6a-4adbd951ff97",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 2138.76,
+            "field": 4,
+            "uncle_jim_rank": 3
+          },
+          {
+            "name": "NFL Christmas, Dec 25",
+            "id": "519c3a52-64fd-4ebf-914d-a4b6551f9d3e",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 3427,
+            "field": 7,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Fri Dec 25",
+            "id": "5b3ffa26-f3df-480c-a4f8-d7d6250b994a",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 385,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Sat Dec 26",
+            "id": "1245d2d7-e430-496e-a17a-184a6b3f2bcd",
+            "status": "live",
+            "starts": "2026-12-26T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "College Football Saturday, Dec 26",
+            "id": "b6fc1b11-d5b0-426f-aa86-159f6f105887",
+            "status": "upcoming",
+            "starts": "2026-12-26T11:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "NFL Saturday, Dec 26",
+            "id": "aea3c555-bf9d-4e55-8e34-051b4d35456b",
+            "status": "upcoming",
+            "starts": "2026-12-26T15:30:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Sun Dec 27",
+            "id": "87e63d47-1ddb-4096-a31b-12a4e06e97ec",
+            "status": "upcoming",
+            "starts": "2026-12-27T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Fri Dec 25",
+            "type": "crypto-daily",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "SlowPonies",
+                "pnl": 2138.76,
+                "roast": "Back-to-back profits. The pony found a second gear AND a calendar."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": -218.0,
+                "roast": "Entered first for once. Lost the habit of winning instead."
+              },
+              {
+                "rank": 3,
+                "trader": "Uncle_Jim",
+                "pnl": -9999.0,
+                "roast": "Led at 12:14 AM. Kept one dollar. Santa took the rest."
+              },
+              {
+                "rank": 4,
+                "trader": "CrucialTaunt",
+                "pnl": -10000.0,
+                "roast": "Jim asked \"Sanka, ya ded?\" Turns out, yes. Fully."
+              }
+            ]
+          },
+          {
+            "comp": "NFL Christmas, Dec 25",
+            "type": "nfl",
+            "field": 7,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 3427.0,
+                "roast": "Last place Thursday, first place Friday. Amended return filed."
+              },
+              {
+                "rank": 2,
+                "trader": "SlowPonies",
+                "pnl": 1009.0,
+                "roast": "Swapped the lead with Jim all afternoon. Settled for the Christmas card."
+              },
+              {
+                "rank": 3,
+                "trader": "StankGravy",
+                "pnl": 0.0,
+                "roast": "Third place by sitting. The board leader's whole strategy."
+              },
+              {
+                "rank": 4,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Three comps, three zeros. Hat trick of nothing."
+              },
+              {
+                "rank": 5,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "The Booth called exactly $0. He delivered. Reliable, at least."
+              },
+              {
+                "rank": 6,
+                "trader": "CrucialTaunt",
+                "pnl": 0.0,
+                "roast": "Kept $10,000 here. Lost $10,000 next door. Balanced books."
+              },
+              {
+                "rank": 7,
+                "trader": "XgonGivIt2ya",
+                "pnl": -250.0,
+                "roast": "Only man in the red. Below four guys who never clicked."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Fri Dec 25",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 385.0,
+                "roast": "Finally pressed a button. Somebody alert the Booth, the call hit."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Defending champ of the $0 tie. Title defense skipped."
+              },
+              {
+                "rank": 3,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Bronze for showing up. Unseasoned, as always."
+              },
+              {
+                "rank": 4,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Another $0. A screensaver with a handle."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -7295
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": -9739
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 27,
+            "profit": -12724
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -18511
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 16,
+            "profit": -22613
+          },
+          {
+            "name": "SlowPonies",
+            "won": 12,
+            "profit": -80248
+          }
+        ],
+        "booth": {
+          "day_hits": 3,
+          "day_calls": 4,
+          "season_hits": 60,
+          "season_calls": 116
+        },
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Christmas Crypto Daily",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "PindaV69er finishes NFL Christmas at exactly $0",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Somebody places a trade in Friday Late Night",
+            "about": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies finishes NFL Christmas in the top 2",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "hit"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "Somebody had to take it.",
+            "comp": "Crypto Daily, Fri Dec 25"
+          },
+          {
+            "from": "SlowPonies",
+            "to": "Uncle_Jim",
+            "text": "Just when I thought I was out, they pull me back in!",
+            "comp": "Crypto Daily, Fri Dec 25"
+          },
+          {
+            "from": "Uncle_Jim",
+            "to": "CrucialTaunt",
+            "text": "Sanka, ya ded?",
+            "comp": "Crypto Daily, Fri Dec 25"
+          }
+        ]
+      }
+    },
     {
       "edition": 30,
       "date": "2026-12-25",
