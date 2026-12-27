@@ -4,26 +4,37 @@ A running list of upgrades. Newest thinking at the top of each section. When
 one ships, move it to "Shipped" with the PR number. Daily runs never touch this
 file; it's for build sessions.
 
-## Simplify (weekly review, Dec 20)
+## Simplify (weekly review, Dec 27)
 
-1. **One "Today" box instead of three mentions.** The 30-second version's
-   "Today:" bullet, the Next up countdown and the Tonight link all say what's on
-   tonight. Fold the Tonight link into the Next up box and drop the "Today:"
-   bullet. Removes one box and one bullet from the top of every edition.
-2. **Crew Board: roast only who moved.** It's the longest section every day
-   (135 to 163 words) and the inactive four (StankGravy, nagurski,
-   PoliticallyCorrect, PindaV69er) get a fresh "does nothing" joke daily. Give
-   non-movers a plain row, and cut the Global board paragraph to changes only
-   ("CrucialTaunt #1, Nth straight edition" repeats every day). Saves about 60
-   words a day.
-3. **Storylines down to Jab of the Day.** The "Streaks" card repeats the
-   30-second version and the Crew Board (crew streak, board position). Keep the
-   jab card, which is the best-read thing on the page, and drop Streaks.
-   Removes one card and about 35 words.
+Last week's three are still open and still hold, rechecked against Dec 21 to 27:
 
-No bugs found: newest edition, season.html and a trader card are clean at
-390px (no sideways scroll, no script errors).
+1. **One "Today" box instead of three mentions.** All seven editions carried
+   a "Today:" bullet plus the Next up countdown, and the newest adds the Tonight
+   link too. Fold the Tonight link into the Next up box and drop the bullet.
+   Removes one box and one bullet from the top of every edition.
+2. **Crew Board: roast only who moved.** Still the longest or second-longest
+   section every day (137 to 151 words). StankGravy, PoliticallyCorrect and
+   nagurski got a new "never shows up" joke all seven days. Give non-movers a
+   plain row, and cut the Global board paragraph to changes only ("CrucialTaunt
+   #1 at +$19,130.23" ran all seven days). Saves about 60 words a day.
+3. **Storylines down to Jab of the Day.** The Streaks card restated the
+   30-second version again (Dec 27: Pinda's two titles, Xgon's crew win, both
+   already bullets). Keep the jab card, drop Streaks. About 35 words.
 
+New this week:
+
+4. **Merge three side pages into one.** The Receipts, Jab Hall of Fame and
+   Record Book are all "the history books" and each gets its own chip on the
+   Season page (7 chips). One `books.html` with three sections and one chip
+   would cut the Season chips to 5 and two pages from the site.
+
+Bugs: none on the site (newest edition, season.html and PindaV69er's card are
+clean at 390px, no script errors). In this file, the "Next up" heading went
+missing in the Dec 20 review; restored below. Note for the next few days: with
+the lights, countdown and sleigh, the headline starts about halfway down a
+phone screen. That clears on its own on Jan 2.
+
+## Next up (best bang for the buck)
 
 **On hold (Dec 20):** the edition got crowded, so PR #13 slimmed it down. No new
 features on the daily edition until it's had a few weeks to breathe; anything
