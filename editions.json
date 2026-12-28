@@ -1,8 +1,298 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 32,
+  "latest_edition": 33,
   "editions": [
+    {
+      "edition": 33,
+      "date": "2026-12-28",
+      "day_of_week": "Monday",
+      "filename": "2026-12-28.html",
+      "headline": "Uncle_Jim Sweeps Sunday: Crypto Daily at +$2,239, NFL Sunday at +$1,132",
+      "teaser": "A day after winning nothing, Uncle_Jim takes the Crypto Daily at +$2,239 and NFL Sunday at +$1,132. SlowPonies cashes out at +$3,305 and still finishes −$8,695, and XgonGivIt2ya wins Late Night on a four-way $0 tie.",
+      "stats": {
+        "btc": 48350,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 2239.4,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 2239.4,
+        "uncle_jim_rank": 1,
+        "streak": "Uncle_Jim W1 (crew) · Uncle_Jim NFL W1 · XgonGivIt2ya Late Night W1",
+        "crew_comps_finished": 61,
+        "comps": [
+          {
+            "name": "Crypto Daily, Sun Dec 27",
+            "id": "87e63d47-1ddb-4096-a31b-12a4e06e97ec",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 2239.4,
+            "field": 4,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Sun Dec 27",
+            "id": "b482fff1-4048-40b9-972d-39eac71384d1",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 0,
+            "field": 4,
+            "uncle_jim_rank": 3
+          },
+          {
+            "name": "NFL Sunday, Dec 27",
+            "id": "873e8cc1-e681-4bfd-a0f5-20363dca804e",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 1132,
+            "field": 6,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Mon Dec 28",
+            "id": "47bcaca3-a29e-4635-9247-119068d65606",
+            "status": "live",
+            "starts": "2026-12-28T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "NFL Monday, Dec 28",
+            "id": "f6037cea-314f-411a-9e0f-e1af4a4f935f",
+            "status": "upcoming",
+            "starts": "2026-12-28T19:15:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Mon Dec 28",
+            "id": "c0972069-d2cc-48f9-a1b3-b937cc07879c",
+            "status": "upcoming",
+            "starts": "2026-12-28T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Tue Dec 29",
+            "id": "b30f3238-ea8d-4baa-9261-b403249bca02",
+            "status": "upcoming",
+            "starts": "2026-12-29T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Sun Dec 27",
+            "type": "crypto-daily",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 2239.4,
+                "roast": "Cashed out and STAYED cashed out. Growth, in the ledger."
+              },
+              {
+                "rank": 2,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Lost ten grand Saturday. Sunday he wisely touched nothing."
+              },
+              {
+                "rank": 3,
+                "trader": "XgonGivIt2ya",
+                "pnl": -502.0,
+                "roast": "Bragged about +$189 at 8:30 PM. Kept bragging rights, lost the $189."
+              },
+              {
+                "rank": 4,
+                "trader": "SlowPonies",
+                "pnl": -8695.0,
+                "roast": "Yelled \"Cannonball!\" Forgot to check for water."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Sun Dec 27",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Won the nap. Tiebreaker went to whoever snored first."
+              },
+              {
+                "rank": 2,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Two comps Sunday, two zeros. Bland is a lifestyle."
+              },
+              {
+                "rank": 3,
+                "trader": "Uncle_Jim",
+                "pnl": 0.0,
+                "roast": "Booth picked him. He picked the couch."
+              },
+              {
+                "rank": 4,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Last place at $0. Even his nothing ranks last."
+              }
+            ]
+          },
+          {
+            "comp": "NFL Sunday, Dec 27",
+            "type": "nfl",
+            "field": 6,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 1132.0,
+                "roast": "Last Saturday, first Sunday. Amortized the pain over one day."
+              },
+              {
+                "rank": 2,
+                "trader": "StankGravy",
+                "pnl": 0.0,
+                "roast": "Booth said $0. Stank delivered. The most reliable man in sports."
+              },
+              {
+                "rank": 3,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Bronze for not trading. Podium by default."
+              },
+              {
+                "rank": 4,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Booth called the NFL W2. He called in sick."
+              },
+              {
+                "rank": 5,
+                "trader": "SlowPonies",
+                "pnl": -2016.0,
+                "roast": "Lost twice on one Sunday. Efficient, at least."
+              },
+              {
+                "rank": 6,
+                "trader": "XgonGivIt2ya",
+                "pnl": -2132.0,
+                "roast": "Last of six. Three guys who never clicked beat him."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -7295
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": -9739
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 28,
+            "profit": -20366
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 17,
+            "profit": -23038
+          },
+          {
+            "name": "PindaV69er",
+            "won": 0,
+            "profit": -28457
+          },
+          {
+            "name": "SlowPonies",
+            "won": 12,
+            "profit": -98637
+          }
+        ],
+        "booth": {
+          "day_hits": 2,
+          "day_calls": 4,
+          "season_hits": 64,
+          "season_calls": 124
+        },
+        "calls_graded": [
+          {
+            "call": "PindaV69er wins NFL Sunday for the NFL W2",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "StankGravy finishes NFL Sunday at exactly $0",
+            "about": [
+              "StankGravy"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes the Sunday Crypto Daily in the green",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim wins Sunday Late Night",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "+$189. Your move.",
+            "comp": "Crypto Daily, Sun Dec 27",
+            "time": "8:30 PM"
+          }
+        ]
+      }
+    },
     {
       "edition": 32,
       "date": "2026-12-27",
