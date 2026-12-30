@@ -1,8 +1,230 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 34,
+  "latest_edition": 35,
   "editions": [
+    {
+      "edition": 35,
+      "date": "2026-12-30",
+      "day_of_week": "Wednesday",
+      "filename": "2026-12-30.html",
+      "headline": "PindaV69er Sweeps the Night: +$17,328 Crypto Daily, +$19,515 Late Night",
+      "teaser": "PindaV69er enters the Tuesday Crypto Daily at 9:34 PM and wins it at +$17,328, then takes Late Night at +$19,515. Uncle_Jim and XgonGivIt2ya trade jabs and both get zeroed in both comps.",
+      "stats": {
+        "btc": 48609,
+        "winner": "PindaV69er",
+        "winner_pnl": 17328.01,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": -10000,
+        "uncle_jim_rank": 4,
+        "streak": "PindaV69er W2 (Crypto Daily + Late Night)",
+        "crew_comps_finished": 63,
+        "comps": [
+          {
+            "name": "Crypto Daily, Tue Dec 29",
+            "id": "b30f3238-ea8d-4baa-9261-b403249bca02",
+            "status": "final",
+            "winner": "PindaV69er",
+            "winner_pnl": 17328.01,
+            "field": 4,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Late Night Crypto, Tue Dec 29",
+            "id": "207efc46-4fb1-48c4-a7f6-a4136417b9fd",
+            "status": "final",
+            "winner": "PindaV69er",
+            "winner_pnl": 19515,
+            "field": 4,
+            "uncle_jim_rank": 3
+          },
+          {
+            "name": "Crypto Daily, Wed Dec 30",
+            "id": "fbf7e213-ed41-4155-bc61-904026e0cf91",
+            "status": "live",
+            "starts": "2026-12-30T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Wed Dec 30",
+            "id": "77cba699-88d3-4fa5-a2ad-4cfde98acffb",
+            "status": "upcoming",
+            "starts": "2026-12-30T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Thu Dec 31",
+            "id": "8756af8f-038c-4d55-8a85-45303d2af949",
+            "status": "upcoming",
+            "starts": "2026-12-31T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Tue Dec 29",
+            "type": "crypto-daily",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "PindaV69er",
+                "pnl": 17328.01,
+                "roast": "Walked in at 9:34 PM, walked out with everybody's lunch money."
+              },
+              {
+                "rank": 2,
+                "trader": "SlowPonies",
+                "pnl": 0,
+                "roast": "Second place by not trading. Ponies finally found his edge."
+              },
+              {
+                "rank": 3,
+                "trader": "XgonGivIt2ya",
+                "pnl": -9996,
+                "roast": "\"Put that on the board.\" The board says four dollars left."
+              },
+              {
+                "rank": 4,
+                "trader": "Uncle_Jim",
+                "pnl": -10000,
+                "roast": "Led at +$782.97. Then expensed the ENTIRE stack."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Tue Dec 29",
+            "type": "late-night",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "PindaV69er",
+                "pnl": 19515,
+                "roast": "Nearly tripled the stack. Two titles before the ball drops."
+              },
+              {
+                "rank": 2,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0,
+                "roast": "Four nights, four zeros. Silver medal for being furniture."
+              },
+              {
+                "rank": 3,
+                "trader": "Uncle_Jim",
+                "pnl": -9859,
+                "roast": "Chased five dollars, lost $9,859. Kept $141 for the tip jar."
+              },
+              {
+                "rank": 4,
+                "trader": "XgonGivIt2ya",
+                "pnl": -10000,
+                "roast": "Booth called the W3. He called it quits on his stack."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -7295
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": -9739
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "PindaV69er",
+            "won": 1,
+            "profit": -11129
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 29,
+            "profit": -23295
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 17,
+            "profit": -31195
+          },
+          {
+            "name": "SlowPonies",
+            "won": 12,
+            "profit": -98111
+          }
+        ],
+        "booth": {
+          "day_hits": 1,
+          "day_calls": 4,
+          "season_hits": 68,
+          "season_calls": 132
+        },
+        "calls_graded": [
+          {
+            "call": "XgonGivIt2ya wins Tuesday Late Night for the Late Night W3",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Somebody besides Uncle_Jim enters the Tuesday Crypto Daily",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes the Tuesday Crypto Daily in the green",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "MmmmFlavorfulFlavors places a trade in Tuesday Late Night",
+            "about": [
+              "MmmmFlavorfulFlavors"
+            ],
+            "result": "miss"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "Uncle_Jim",
+            "to": "XgonGivIt2ya",
+            "text": "Nice trading out there. Keep up.",
+            "comp": "Crypto Daily, Tue Dec 29",
+            "time": "9:45 PM"
+          }
+        ]
+      }
+    },
     {
       "edition": 34,
       "date": "2026-12-29",
