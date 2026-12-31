@@ -1,8 +1,246 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 35,
+  "latest_edition": 36,
   "editions": [
+    {
+      "edition": 36,
+      "date": "2026-12-31",
+      "day_of_week": "Thursday",
+      "filename": "2026-12-31.html",
+      "headline": "XgonGivIt2ya Sweeps Wednesday: +$8,014 Crypto Daily, +$7,032 Late Night",
+      "teaser": "XgonGivIt2ya wins the Wednesday Crypto Daily at +$8,014 and Late Night at +$7,032. Uncle_Jim cashes a +$10,386 winner, tells Xgon \"Talk to me at the close,\" and finishes last at −$9,959.",
+      "stats": {
+        "btc": 50923,
+        "winner": "XgonGivIt2ya",
+        "winner_pnl": 8014,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": -9959,
+        "uncle_jim_rank": 4,
+        "streak": "XgonGivIt2ya W2 (Crypto Daily + Late Night)",
+        "crew_comps_finished": 64,
+        "comps": [
+          {
+            "name": "Crypto Daily, Wed Dec 30",
+            "id": "fbf7e213-ed41-4155-bc61-904026e0cf91",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 8014,
+            "field": 4,
+            "uncle_jim_rank": 4
+          },
+          {
+            "name": "Late Night Crypto, Wed Dec 30",
+            "id": "77cba699-88d3-4fa5-a2ad-4cfde98acffb",
+            "status": "final",
+            "winner": "XgonGivIt2ya",
+            "winner_pnl": 7032,
+            "field": 2,
+            "uncle_jim_rank": 2
+          },
+          {
+            "name": "Crypto Daily, Thu Dec 31",
+            "id": "8756af8f-038c-4d55-8a85-45303d2af949",
+            "status": "live",
+            "starts": "2026-12-31T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim",
+              "XgonGivIt2ya"
+            ]
+          },
+          {
+            "name": "NFL Thursday, Dec 31",
+            "id": "21d7748f-3acc-42ae-a5a5-2cd567c9d3cd",
+            "status": "upcoming",
+            "starts": "2026-12-31T19:15:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Thu Dec 31",
+            "id": "209c3649-2d3c-41f0-83a1-eaad267aa981",
+            "status": "upcoming",
+            "starts": "2026-12-31T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Fri Jan 1",
+            "id": "a58c4454-2406-4c2f-a507-300d6ee7c580",
+            "status": "upcoming",
+            "starts": "2027-01-01T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Wed Dec 30",
+            "type": "crypto-daily",
+            "field": 4,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 8014,
+                "roast": "Entered at 8:28 PM. Took 1st at 11:33 PM. Kept it."
+              },
+              {
+                "rank": 2,
+                "trader": "CrucialTaunt",
+                "pnl": -100,
+                "roast": "Led at 2:56 PM, then vanished. Global #1, crew ghost."
+              },
+              {
+                "rank": 3,
+                "trader": "nagurski",
+                "pnl": -9620,
+                "roast": "Back from the milk carton just to light it on fire."
+              },
+              {
+                "rank": 4,
+                "trader": "Uncle_Jim",
+                "pnl": -9959,
+                "roast": "Cashed +$10,386. Still lost ten grand. GAAP cannot explain this."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Wed Dec 30",
+            "type": "late-night",
+            "field": 2,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "XgonGivIt2ya",
+                "pnl": 7032,
+                "roast": "\"King Kong ain't got nothing on me!\" Tonight, fair."
+              },
+              {
+                "rank": 2,
+                "trader": "Uncle_Jim",
+                "pnl": 4436,
+                "roast": "Made $4,436 and still lost a two-man race. Silver, technically last."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": -9839
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "PindaV69er",
+            "won": 1,
+            "profit": -11129
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -16915
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 18,
+            "profit": -23180
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 29,
+            "profit": -33254
+          },
+          {
+            "name": "SlowPonies",
+            "won": 12,
+            "profit": -98111
+          }
+        ],
+        "booth": {
+          "day_hits": 1,
+          "day_calls": 4,
+          "season_hits": 69,
+          "season_calls": 136
+        },
+        "calls_graded": [
+          {
+            "call": "PindaV69er enters Wednesday Late Night",
+            "about": [
+              "PindaV69er"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim finishes ahead of XgonGivIt2ya in Wednesday Late Night",
+            "about": [
+              "Uncle_Jim",
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Somebody besides Uncle_Jim enters the Wednesday Crypto Daily",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes the Wednesday Crypto Daily in the green",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "You set a great pace. Thanks.",
+            "comp": "Crypto Daily, Wed Dec 30"
+          },
+          {
+            "from": "Uncle_Jim",
+            "to": "XgonGivIt2ya",
+            "text": "Talk to me at the close.",
+            "comp": "Crypto Daily, Wed Dec 30",
+            "time": "11:16 PM"
+          },
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "King Kong ain't got nothing on me!",
+            "comp": "Late Night Crypto, Wed Dec 30"
+          }
+        ]
+      }
+    },
     {
       "edition": 35,
       "date": "2026-12-30",
