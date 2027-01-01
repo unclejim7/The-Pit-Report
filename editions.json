@@ -1,8 +1,282 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 36,
+  "latest_edition": 37,
   "editions": [
+    {
+      "edition": 37,
+      "date": "2027-01-01",
+      "day_of_week": "Friday",
+      "filename": "2027-01-01.html",
+      "headline": "Uncle_Jim Loses NFL Thursday to Five People Who Never Clicked a Button",
+      "teaser": "Uncle_Jim was the only trader in a six-man NFL Thursday and finished sixth at −$8,646. He won the Crypto Daily at +$359, lost Late Night at −$3,180, and SlowPonies took home two trophies worth $190.",
+      "stats": {
+        "btc": 49339,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 359,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 359,
+        "uncle_jim_rank": 1,
+        "streak": "SlowPonies W2 (NFL Thursday + Late Night)",
+        "crew_comps_finished": 65,
+        "comps": [
+          {
+            "name": "Crypto Daily, Thu Dec 31",
+            "id": "8756af8f-038c-4d55-8a85-45303d2af949",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 359,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "NFL Thursday, Dec 31",
+            "id": "21d7748f-3acc-42ae-a5a5-2cd567c9d3cd",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 0,
+            "field": 6,
+            "uncle_jim_rank": 6
+          },
+          {
+            "name": "Late Night Crypto, Thu Dec 31",
+            "id": "209c3649-2d3c-41f0-83a1-eaad267aa981",
+            "status": "final",
+            "winner": "SlowPonies",
+            "winner_pnl": 190,
+            "field": 3,
+            "uncle_jim_rank": 3
+          },
+          {
+            "name": "Crypto Daily, Fri Jan 1",
+            "id": "a58c4454-2406-4c2f-a507-300d6ee7c580",
+            "status": "live",
+            "starts": "2027-01-01T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim",
+              "SlowPonies"
+            ]
+          },
+          {
+            "name": "Late Night Crypto, Fri Jan 1",
+            "id": "610bbf5e-a498-4759-abfb-492892665e67",
+            "status": "upcoming",
+            "starts": "2027-01-01T21:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Sat Jan 2",
+            "id": "bf440439-500c-47a3-9319-195bb46f436d",
+            "status": "upcoming",
+            "starts": "2027-01-02T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Thu Dec 31",
+            "type": "crypto-daily",
+            "field": 3,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 359.0,
+                "roast": "Title number 30. Smallest trophy in the case, still a trophy."
+              },
+              {
+                "rank": 2,
+                "trader": "SlowPonies",
+                "pnl": -761.0,
+                "roast": "Entered at 11:47 PM. Lost $761 in thirteen minutes. Efficient."
+              },
+              {
+                "rank": 3,
+                "trader": "XgonGivIt2ya",
+                "pnl": -1377.0,
+                "roast": "Asked if Jim was dead. Finished below a guy who showed up at 11:47."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Thu Dec 31",
+            "type": "late-night",
+            "field": 3,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "SlowPonies",
+                "pnl": 190.0,
+                "roast": "Crashed the party uninvited, left with the trophy and a $190 tip."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Took 1st twice, then sat on zero. New Year's resolution: nothing."
+              },
+              {
+                "rank": 3,
+                "trader": "Uncle_Jim",
+                "pnl": -3180.0,
+                "roast": "Took 1st at one point. Rang in 2027 down $3,180."
+              }
+            ]
+          },
+          {
+            "comp": "NFL Thursday, Dec 31",
+            "type": "nfl",
+            "field": 6,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "SlowPonies",
+                "pnl": 0.0,
+                "roast": "Won an NFL comp by doing nothing. Best strategy he's found all year."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Second place for a nap. Silver medal in spectating."
+              },
+              {
+                "rank": 3,
+                "trader": "StankGravy",
+                "pnl": 0.0,
+                "roast": "The crew profit leader's method, on full display."
+              },
+              {
+                "rank": 4,
+                "trader": "MmmmFlavorfulFlavors",
+                "pnl": 0.0,
+                "roast": "Still buffering."
+              },
+              {
+                "rank": 5,
+                "trader": "PindaV69er",
+                "pnl": 0.0,
+                "roast": "Showed up, watched Ravens at Bengals, kept his money. Smart man."
+              },
+              {
+                "rank": 6,
+                "trader": "Uncle_Jim",
+                "pnl": -8646.0,
+                "roast": "Only man to trade. Lost to five screensavers. No prize awarded."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": -9839
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "PindaV69er",
+            "won": 1,
+            "profit": -11129
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -16915
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 18,
+            "profit": -24558
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 30,
+            "profit": -32895
+          },
+          {
+            "name": "SlowPonies",
+            "won": 12,
+            "profit": -98873
+          }
+        ],
+        "booth": {
+          "day_hits": 2,
+          "day_calls": 4,
+          "season_hits": 71,
+          "season_calls": 140
+        },
+        "calls_graded": [
+          {
+            "call": "XgonGivIt2ya wins the Thursday Crypto Daily for the W3",
+            "about": [
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Uncle_Jim finishes ahead of XgonGivIt2ya in Thursday Late Night",
+            "about": [
+              "Uncle_Jim",
+              "XgonGivIt2ya"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "At least three crew members finish NFL Thursday at exactly $0",
+            "about": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "StankGravy",
+              "MmmmFlavorfulFlavors",
+              "PindaV69er"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Somebody besides Uncle_Jim enters the Friday Crypto Daily",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "Uncle_Jim",
+            "text": "Sanka, ya ded?",
+            "comp": "Crypto Daily, Thu Dec 31"
+          },
+          {
+            "from": "Uncle_Jim",
+            "to": "XgonGivIt2ya",
+            "text": "I am in the arena!",
+            "comp": "Crypto Daily, Thu Dec 31",
+            "time": "4:12 PM"
+          }
+        ]
+      }
+    },
     {
       "edition": 36,
       "date": "2026-12-31",
