@@ -1,8 +1,226 @@
 {
   "publication": "The Pit Report",
   "site_url": "https://unclejim7.github.io/The-Pit-Report/",
-  "latest_edition": 37,
+  "latest_edition": 38,
   "editions": [
+    {
+      "edition": 38,
+      "date": "2027-01-02",
+      "day_of_week": "Saturday",
+      "filename": "2027-01-02.html",
+      "headline": "Uncle_Jim Closes Season 1 With a Sweep, Half of It Worth Nothing",
+      "teaser": "Uncle_Jim won the Friday Crypto Daily at +$1,270 and Late Night at +$439, but Late Night paid no prize because XgonGivIt2ya never traded. Xgon and SlowPonies both lost over $3,000 in the crew comp. Season 2 starts now.",
+      "stats": {
+        "btc": 46873,
+        "winner": "Uncle_Jim",
+        "winner_pnl": 1270,
+        "leader": "Uncle_Jim",
+        "uncle_jim_pnl": 1270,
+        "uncle_jim_rank": 1,
+        "streak": "Uncle_Jim W2 (Late Night + Crypto Daily)",
+        "crew_comps_finished": 66,
+        "comps": [
+          {
+            "name": "Crypto Daily, Fri Jan 1",
+            "id": "a58c4454-2406-4c2f-a507-300d6ee7c580",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 1270,
+            "field": 3,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Late Night Crypto, Fri Jan 1",
+            "id": "610bbf5e-a498-4759-abfb-492892665e67",
+            "status": "final",
+            "winner": "Uncle_Jim",
+            "winner_pnl": 439,
+            "field": 2,
+            "uncle_jim_rank": 1
+          },
+          {
+            "name": "Crypto Daily, Sat Jan 2",
+            "id": "bf440439-500c-47a3-9319-195bb46f436d",
+            "status": "live",
+            "starts": "2027-01-02T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          },
+          {
+            "name": "College Football Saturday, Jan 2",
+            "id": "c2832133-dd3c-4e51-a6f8-a49de09edc77",
+            "status": "upcoming",
+            "starts": "2027-01-02T11:00:00-06:00",
+            "entrants": [
+              "XgonGivIt2ya",
+              "MmmmFlavorfulFlavors",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "NFL Saturday, Jan 2",
+            "id": "47f8722b-b871-4334-8492-9ef36e3fc048",
+            "status": "upcoming",
+            "starts": "2027-01-02T15:30:00-06:00",
+            "entrants": [
+              "SlowPonies",
+              "XgonGivIt2ya",
+              "Uncle_Jim",
+              "PindaV69er"
+            ]
+          },
+          {
+            "name": "Crypto Daily, Sun Jan 3",
+            "id": "199d161f-be18-4af2-af4a-b6173ec1e9e1",
+            "status": "upcoming",
+            "starts": "2027-01-03T00:00:00-06:00",
+            "entrants": [
+              "Uncle_Jim"
+            ]
+          }
+        ],
+        "results": [
+          {
+            "comp": "Crypto Daily, Fri Jan 1",
+            "type": "crypto-daily",
+            "field": 3,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 1270.0,
+                "roast": "Up $1,270 by 12:32 AM, then sat still all day. Growth."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": -3100.0,
+                "roast": "Entered at 4:29 PM to lose $3,100 on a holiday."
+              },
+              {
+                "rank": 3,
+                "trader": "SlowPonies",
+                "pnl": -3153.0,
+                "roast": "Logged a +$4,347 cash-out and still finished last. Impressive math."
+              }
+            ]
+          },
+          {
+            "comp": "Late Night Crypto, Fri Jan 1",
+            "type": "late-night",
+            "field": 2,
+            "rows": [
+              {
+                "rank": 1,
+                "trader": "Uncle_Jim",
+                "pnl": 439.0,
+                "roast": "Won the last comp of Season 1. Prize: a receipt."
+              },
+              {
+                "rank": 2,
+                "trader": "XgonGivIt2ya",
+                "pnl": 0.0,
+                "roast": "Swapped first with Jim twice, never traded, killed the purse."
+              }
+            ]
+          }
+        ],
+        "crew_board": [
+          {
+            "name": "StankGravy",
+            "won": 0,
+            "profit": 9256
+          },
+          {
+            "name": "PoliticallyCorrect",
+            "won": 0,
+            "profit": 2188
+          },
+          {
+            "name": "CrucialTaunt",
+            "won": 4,
+            "profit": -9839
+          },
+          {
+            "name": "MmmmFlavorfulFlavors",
+            "won": 0,
+            "profit": -10000
+          },
+          {
+            "name": "PindaV69er",
+            "won": 1,
+            "profit": -11129
+          },
+          {
+            "name": "nagurski",
+            "won": 0,
+            "profit": -16915
+          },
+          {
+            "name": "XgonGivIt2ya",
+            "won": 18,
+            "profit": -27658
+          },
+          {
+            "name": "Uncle_Jim",
+            "won": 31,
+            "profit": -31624
+          },
+          {
+            "name": "SlowPonies",
+            "won": 12,
+            "profit": -102026
+          }
+        ],
+        "booth": {
+          "day_hits": 2,
+          "day_calls": 4,
+          "season_hits": 73,
+          "season_calls": 144
+        },
+        "calls_graded": [
+          {
+            "call": "Uncle_Jim wins the Friday Crypto Daily",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "Uncle_Jim finishes ahead of XgonGivIt2ya in Friday Late Night",
+            "about": [
+              "Uncle_Jim",
+              "XgonGivIt2ya"
+            ],
+            "result": "hit"
+          },
+          {
+            "call": "SlowPonies enters Friday Late Night uninvited again",
+            "about": [
+              "SlowPonies"
+            ],
+            "result": "miss"
+          },
+          {
+            "call": "Somebody besides Uncle_Jim enters the Saturday Crypto Daily",
+            "about": [
+              "Uncle_Jim"
+            ],
+            "result": "miss"
+          }
+        ],
+        "jabs": [
+          {
+            "from": "XgonGivIt2ya",
+            "to": "SlowPonies",
+            "text": "Shake it off. Plenty of windows left.",
+            "comp": "Crypto Daily, Fri Jan 1"
+          }
+        ]
+      }
+    },
     {
       "edition": 37,
       "date": "2027-01-01",
